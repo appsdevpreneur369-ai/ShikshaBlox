@@ -171,6 +171,12 @@ const FEATURE_LABEL: Record<string, string> = {
   immunisations: "Immunisation records",
   health_checks: "Periodic health checks",
   health_notices: "Health room notices to parents",
+  catalogue: "Library catalogue",
+  circulation: "Book issue & return",
+  reservations: "Book reservations",
+  library_fines: "Library fines",
+  barcode_labels: "Accession labels",
+  e_resources: "Online learning resources",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -200,6 +206,7 @@ const MODULE_LABEL: Record<string, string> = {
   TRANSPORT: "Transport",
   GATE_SAFETY: "Gate & visitor safety",
   HEALTH_ROOM: "Health room",
+  LIBRARY: "Library",
 };
 
 function formatValue(key: string, value: number) {

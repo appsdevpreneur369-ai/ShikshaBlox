@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40, M14, M15 and M17 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40, M14, M15, M17 and M18 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -70,7 +70,7 @@ docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress n
 
 `platform/identity/Role.java`, `Permission.java`. Roles: PLATFORM_SUPER_ADMIN, SCHOOL_ADMIN, CONTENT_APPROVER,
 CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT, HR_MANAGER,
-TRANSPORT_MANAGER, TRANSPORT_STAFF, SECURITY, NURSE.
+TRANSPORT_MANAGER, TRANSPORT_STAFF, SECURITY, NURSE, LIBRARIAN.
 
 ## Modules done (coded, on `main`, deployed to staging)
 
@@ -195,6 +195,16 @@ add-on (spec §22.5), which has no purchase mechanism yet.
 Not in M17 yet: health-check campaigns for a whole class, immunisation schedules and due reminders, document
 uploads, medicine stock (M21), showing allergies to teachers beyond the SIS medical alert.
 
+**M18 Library** (Standard/Global): package `library`, `V2026_11_30_0030`, Studio `/library`,
+`/print/library-labels`, "My library" on `/my-work`, "Library" on the parent portal, check `library-check.mjs`. Needs
+M04; uses M05 (staff borrowers), M06 (fines to fees) and M13 (overdue reminders) when present; M32 transfer
+certificates are held while a book is out or a fine is due (`ReaderService.clearance`). Role `LIBRARIAN`; permission
+`library:manage` (librarian, school admin); adding a fine to fees needs `fees:manage`. Rules: a copy is with one
+borrower at a time (unique index); out / held is derived from loans and reservations; free copies are held for the
+oldest reservation; limits and overdue books block lending; titles with lending history are not deleted.
+Not in M18 yet: RFID, ISBN lookup, camera scanning (a keyboard scanner or typing is used), stock-taking, periodical
+issue tracking, MARC import.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -203,7 +213,7 @@ uploads, medicine stock (M21), showing allergies to teachers beyond the SIS medi
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
 - Welfare & safety: M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
-- Campus: M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
+- Campus: M16 Meals, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets, M44 Digital ID cards.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 

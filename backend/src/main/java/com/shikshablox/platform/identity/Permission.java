@@ -77,6 +77,8 @@ public enum Permission {
   GATE_MANAGE("gate:manage"),
   /** Student health records, nurse visits and medicines (M17). */
   HEALTH_MANAGE("health:manage"),
+  /** Library catalogue, lending and fines (M18). */
+  LIBRARY_MANAGE("library:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

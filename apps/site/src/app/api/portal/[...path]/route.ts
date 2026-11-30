@@ -21,7 +21,9 @@ const READS = new Set([
   "transport",
   "pickups",
   "health",
+  "library",
 ]);
+const BOOK_CANCEL = /^library\/reservations\/[0-9a-f-]{36}\/cancel$/;
 const MEDICINE = /^medicines\/[0-9a-f-]{36}\/(answer|withdraw)$/;
 const PICKUP_CANCEL = /^pickups\/[0-9a-f-]{36}\/cancel$/;
 const HW_FILE = /^homework\/files\/[0-9a-f-]{36}$/;
@@ -51,6 +53,9 @@ async function handle(request: NextRequest, ctx: { params: Promise<{ path: strin
         action === "pickups" ||
         LEAVE_CANCEL.test(action) ||
         PICKUP_CANCEL.test(action) ||
+        action === "library/search" ||
+        action === "library/reserve" ||
+        BOOK_CANCEL.test(action) ||
         MEDICINE.test(action)));
   if (!host || !allowed) return NextResponse.json({ detail: "Not found" }, { status: 404 });
   if (method !== "GET" && request.headers.get("x-portal") !== "1") {

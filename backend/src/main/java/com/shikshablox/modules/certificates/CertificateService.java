@@ -3,6 +3,7 @@ package com.shikshablox.modules.certificates;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shikshablox.modules.comms.BroadcastService;
+import com.shikshablox.modules.library.ReaderService;
 import com.shikshablox.platform.audit.AuditService;
 import com.shikshablox.platform.entitlement.EntitlementService;
 import com.shikshablox.platform.identity.CurrentUser;
@@ -169,6 +170,7 @@ public class CertificateService {
   private final TenantResolver resolver;
   private final RateLimiter limiter;
   private final ObjectMapper json;
+  private final ReaderService library;
 
   CertificateService(
       JdbcClient jdbc,
@@ -178,7 +180,8 @@ public class CertificateService {
       BroadcastService broadcasts,
       TenantResolver resolver,
       RateLimiter limiter,
-      ObjectMapper json) {
+      ObjectMapper json,
+      @org.springframework.context.annotation.Lazy ReaderService library) {
     this.jdbc = jdbc;
     this.tx = tx;
     this.audit = audit;
@@ -187,6 +190,7 @@ public class CertificateService {
     this.resolver = resolver;
     this.limiter = limiter;
     this.json = json;
+    this.library = library;
   }
 
   // ------------------------------------------------------------------ access
@@ -508,6 +512,7 @@ public class CertificateService {
         out.add(
             "A TC has already been issued for this student. Issue a duplicate from the register instead.");
       }
+      out.addAll(library.clearance(studentId));
     } else if (!"ENROLLED".equals(status) && !"CHARACTER".equals(t.kind())) {
       out.add("This student is no longer enrolled.");
     }

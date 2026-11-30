@@ -12,6 +12,7 @@ import com.shikshablox.modules.fees.PaymentService;
 import com.shikshablox.modules.gate.ReleaseService;
 import com.shikshablox.modules.health.RecordService;
 import com.shikshablox.modules.homework.HomeworkService;
+import com.shikshablox.modules.library.ReaderService;
 import com.shikshablox.modules.timetable.TimetableService;
 import com.shikshablox.modules.transport.TripService;
 import com.shikshablox.platform.audit.AuditService;
@@ -134,6 +135,7 @@ public class PortalService {
   private final TripService trips;
   private final ReleaseService releases;
   private final RecordService health;
+  private final ReaderService library;
   private final PaymentService fees;
   private final String dummyHash;
 
@@ -158,7 +160,8 @@ public class PortalService {
       PaymentService fees,
       TripService trips,
       ReleaseService releases,
-      RecordService health) {
+      RecordService health,
+      ReaderService library) {
     this.resolver = resolver;
     this.jdbc = jdbc;
     this.tx = tx;
@@ -180,6 +183,7 @@ public class PortalService {
     this.trips = trips;
     this.releases = releases;
     this.health = health;
+    this.library = library;
     this.dummyHash = passwords.encode("no-account-" + token(8));
   }
 
@@ -681,6 +685,57 @@ public class PortalService {
     return health(host, token);
   }
 
+  public record ChildLibrary(UUID studentId, String name, ReaderService.Mine library) {}
+
+  /** Each child's library books, fines and reservations (empty when not in the plan). */
+  public List<ChildLibrary> library(String host, String token) {
+    return asParent(
+        host,
+        token,
+        c ->
+            children(c.guardianId()).stream()
+                .map(ch -> new ChildLibrary(ch.id(), ch.name(), library.forStudent(ch.id())))
+                .filter(l -> l.library() != null)
+                .toList());
+  }
+
+  public List<ReaderService.Found> librarySearch(String host, String token, String q) {
+    return asParent(host, token, c -> library.search(q));
+  }
+
+  public List<ChildLibrary> reserveBook(String host, String token, UUID studentId, UUID titleId) {
+    asParent(
+        host,
+        token,
+        c -> {
+          requireChild(c.guardianId(), studentId);
+          library.reserveForStudent(studentId, titleId);
+          return null;
+        });
+    return library(host, token);
+  }
+
+  public List<ChildLibrary> cancelBook(String host, String token, UUID reservationId) {
+    asParent(
+        host,
+        token,
+        c -> {
+          UUID owner =
+              children(c.guardianId()).stream()
+                  .filter(ch -> {
+                    ReaderService.Mine m = library.forStudent(ch.id());
+                    return m != null
+                        && m.reservations().stream().anyMatch(r -> r.id().equals(reservationId));
+                  })
+                  .map(ch -> ch.id())
+                  .findFirst()
+                  .orElseThrow(() -> ApiException.notFound("Reservation"));
+          library.cancelForStudent(owner, reservationId);
+          return null;
+        });
+    return library(host, token);
+  }
+
   public List<LeaveService.Leave> leave(String host, String token) {
     return asParent(host, token, c -> leave.forGuardian(c.guardianId()));
   }
@@ -727,6 +782,12 @@ public class PortalService {
     return p == null
         ? new Preferences(false, false, false, false, false, "en")
         : new Preferences(true, p.whatsapp(), p.sms(), p.email(), p.hasEmail(), p.language());
+  }
+
+  private void requireChild(UUID guardianId, UUID studentId) {
+    if (children(guardianId).stream().noneMatch(ch -> ch.id().equals(studentId))) {
+      throw ApiException.notFound("Student");
+    }
   }
 
   private List<Child> children(UUID guardianId) {

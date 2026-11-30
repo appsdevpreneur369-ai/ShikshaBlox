@@ -241,6 +241,44 @@ class PortalController {
 
   record ConsentAnswer(String decision) {}
 
+  record BookSearch(String q) {}
+
+  record BookRequest(UUID studentId, UUID titleId) {}
+
+  @GetMapping(P + "/library")
+  @Operation(operationId = "portalLibrary", summary = "Library books and reservations")
+  List<PortalService.ChildLibrary> library(
+      @RequestParam String host, @RequestHeader(value = H, required = false) String token) {
+    return portal.library(host, token);
+  }
+
+  @PostMapping(P + "/library/search")
+  @Operation(operationId = "portalLibrarySearch", summary = "Search the catalogue")
+  List<com.shikshablox.modules.library.ReaderService.Found> librarySearch(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @RequestBody BookSearch r) {
+    return portal.librarySearch(host, token, r.q());
+  }
+
+  @PostMapping(P + "/library/reserve")
+  @Operation(operationId = "portalReserveBook", summary = "Reserve a book")
+  List<PortalService.ChildLibrary> reserveBook(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @RequestBody BookRequest r) {
+    return portal.reserveBook(host, token, r.studentId(), r.titleId());
+  }
+
+  @PostMapping(P + "/library/reservations/{id}/cancel")
+  @Operation(operationId = "portalCancelBook", summary = "Cancel a book reservation")
+  List<PortalService.ChildLibrary> cancelBook(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @PathVariable UUID id) {
+    return portal.cancelBook(host, token, id);
+  }
+
   @GetMapping(P + "/health")
   @Operation(operationId = "portalHealth", summary = "Health visits and medicines")
   List<PortalService.ChildHealth> health(

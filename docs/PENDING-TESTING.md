@@ -17,6 +17,7 @@ before it).
 | 5 | M14 Transport | `feat/m14-transport` | [ ] | [ ] | [ ] |
 | 6 | M15 Gate & visitor safety | `feat/m15-gate` | [ ] | [ ] | [ ] |
 | 7 | M17 Health room | `feat/m17-health` | [ ] | [ ] | [ ] |
+| 8 | M18 Library | `feat/m18-library` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -297,5 +298,39 @@ hour, so leave a gap after the `gate` check).
 - [ ] Decide who may see health records. Today: the nurse and the school administrator.
 - [ ] Have the school's rules on giving medicines checked (what staff may give, and what consent is needed locally).
 - [ ] For notices on WhatsApp, approve the `health_room_notice` template under **Messages** > templates.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 8. M18 Library
+
+### Automated check
+
+```
+node e2e/staging-check.mjs library
+```
+
+Expected last line: `All checks passed.` It sets up one test parent account (leave a gap after the `gate` and `health`
+checks). It changes the lending rules while it runs and puts them back.
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes; try a USB or Bluetooth barcode / QR scanner if you have one)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `librarian@greenfield.test` | **Library** > **Catalogue** > **Add a title** with 3 copies, then **Print labels** | Copies numbered `LIB-…`; labels with QR codes |
+| `librarian@greenfield.test` | **Issue & return**: find a student, type or scan an accession number, **Lend** | Listed with a due date; stops at the limit |
+| `librarian@greenfield.test` | **Return** the same number | Returned; fine shown if late |
+| `librarian@greenfield.test` | **Overdue & fines** > **Remind families**, settle the sample fine | Result of the reminder shown; fine paid, waived or added to fees (accountant / admin) |
+| `teacher@greenfield.test` | **My work** > **My library**: search and reserve | "Ready for you" if a copy is free |
+| Parent portal (demo parent) | **Library**: search and **Reserve** | Appears under the child |
+| `admin@greenfield.test` | Try a transfer certificate for a student who still has a book | Blocked with the accession number |
+| `librarian@greenfield.test` | **Catalogue** > **Import a spreadsheet** with a small CSV | Titles and copies added; bad rows listed |
+
+- [ ] Set your lending limits, loan days and fine rate under **Lending rules** (the sample school charges ₹1 a day).
+- [ ] If you have an existing book list, try importing it (columns: title, authors, isbn, publisher, year, category,
+      language, shelf, copies).
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

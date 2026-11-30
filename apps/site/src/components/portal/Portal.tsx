@@ -328,6 +328,7 @@ export function ParentPortal() {
   const [buses, setBuses] = useState<BusChild[]>([]);
   const [pickups, setPickups] = useState<PickupChild[]>([]);
   const [healthItems, setHealth] = useState<HealthChild[]>([]);
+  const [books, setBooks] = useState<LibraryChild[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -338,7 +339,7 @@ export function ParentPortal() {
       return;
     }
     setMe(r.data!);
-    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr, pu, he] = await Promise.all([
+    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr, pu, he, lib] = await Promise.all([
       call<Circular[]>("circulars"),
       call<Req[]>("requests"),
       call<Ptm[]>("ptm"),
@@ -355,9 +356,11 @@ export function ParentPortal() {
       call<BusChild[]>("transport"),
       call<PickupChild[]>("pickups"),
       call<HealthChild[]>("health"),
+      call<LibraryChild[]>("library"),
     ]);
     setPickups(pu.data ?? []);
     setHealth(he.data ?? []);
+    setBooks(lib.data ?? []);
     setBuses(tr.data ?? []);
     setFees(fe.data ?? []);
     setBoards(be.data ?? []);
@@ -458,6 +461,8 @@ export function ParentPortal() {
       {pickups.length > 0 && <PickupSection items={pickups} onChanged={setPickups} />}
 
       {healthItems.length > 0 && <HealthSection items={healthItems} onChanged={setHealth} />}
+
+      {books.length > 0 && <LibrarySection items={books} onChanged={setBooks} />}
 
       {early.length > 0 && <EarlyYearsSection items={early} />}
 
@@ -1840,6 +1845,170 @@ function HealthSection({
           )}
         </div>
       ))}
+      {error && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+type LibraryChild = {
+  studentId: string;
+  name: string;
+  library: {
+    loans: { id: string; title: string; dueOn: string; daysLate: number }[];
+    fines: { id: string; title: string; finePaise: number }[];
+    reservations: {
+      id: string;
+      title: string;
+      status: "WAITING" | "READY";
+      readyUntil?: string | null;
+    }[];
+  };
+};
+
+type FoundBook = {
+  id: string;
+  title: string;
+  authors?: string | null;
+  resourceUrl?: string | null;
+  available: number;
+};
+
+function LibrarySection({
+  items,
+  onChanged,
+}: {
+  items: LibraryChild[];
+  onChanged: (items: LibraryChild[]) => void;
+}) {
+  const [q, setQ] = useState("");
+  const [child, setChild] = useState(items[0]?.studentId ?? "");
+  const [found, setFound] = useState<FoundBook[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const send = async (path: string, body?: unknown) => {
+    setBusy(true);
+    setError(null);
+    const r = await call<LibraryChild[]>(path, "POST", body);
+    setBusy(false);
+    if (r.ok && r.data) onChanged(r.data);
+    else setError(r.message ?? "Something went wrong.");
+  };
+  return (
+    <section aria-labelledby="libr" className="grid gap-3">
+      <h3 id="libr" className="text-lg font-bold">
+        Library
+      </h3>
+      {items.map((c) => (
+        <div key={c.studentId} className="sb-card grid gap-2 p-5 text-sm">
+          <p className="text-base font-bold">{c.name}</p>
+          {c.library.loans.length === 0 && <p className="sb-muted">No books taken.</p>}
+          {c.library.loans.map((l) => (
+            <p key={l.id}>
+              <span className="font-medium">{l.title}</span> · return by {dateLong(l.dueOn)}
+              {l.daysLate > 0 && <strong className="text-red-700"> · overdue</strong>}
+            </p>
+          ))}
+          {c.library.fines.map((l) => (
+            <p key={l.id} className="font-semibold">
+              Fine to pay: ₹{(l.finePaise / 100).toFixed(2)} ({l.title})
+            </p>
+          ))}
+          {c.library.reservations.map((r) => (
+            <p key={r.id}>
+              Reserved: <span className="font-medium">{r.title}</span> ·{" "}
+              {r.status === "READY" && r.readyUntil
+                ? `ready to collect until ${dateLong(r.readyUntil)}`
+                : "waiting"}{" "}
+              <button
+                type="button"
+                className="text-primary font-semibold underline"
+                disabled={busy}
+                aria-label={`Cancel reservation of ${r.title}`}
+                onClick={() => void send(`library/reservations/${r.id}/cancel`)}
+              >
+                Cancel
+              </button>
+            </p>
+          ))}
+        </div>
+      ))}
+      <form
+        className="sb-card grid gap-3 p-5"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setError(null);
+          const r = await call<FoundBook[]>("library/search", "POST", { q });
+          if (r.ok) setFound(r.data ?? []);
+          else setError(r.message ?? "Something went wrong.");
+        }}
+      >
+        {items.length > 1 && (
+          <label className="block text-sm font-semibold">
+            Reserve for
+            <select
+              className="sb-input mt-1"
+              value={child}
+              onChange={(e) => setChild(e.target.value)}
+            >
+              {items.map((c) => (
+                <option key={c.studentId} value={c.studentId}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label className="block text-sm font-semibold">
+          Find a book
+          <input
+            className="sb-input mt-1"
+            minLength={2}
+            maxLength={80}
+            required
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </label>
+        <div>
+          <button type="submit" className="sb-btn sb-btn-primary sb-focus">
+            Search
+          </button>
+        </div>
+        {found?.length === 0 && <p className="sb-muted text-sm">No books found.</p>}
+        {found?.map((b) => (
+          <p key={b.id} className="text-sm">
+            <span className="font-medium">{b.title}</span>
+            {b.authors ? ` · ${b.authors}` : ""} ·{" "}
+            {b.resourceUrl ? (
+              <a
+                className="text-primary font-semibold underline"
+                href={b.resourceUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open online
+              </a>
+            ) : (
+              <>
+                {b.available > 0 ? "on the shelf" : "all copies out"}{" "}
+                <button
+                  type="button"
+                  className="text-primary font-semibold underline"
+                  disabled={busy}
+                  aria-label={`Reserve ${b.title}`}
+                  onClick={() => void send("library/reserve", { studentId: child, titleId: b.id })}
+                >
+                  Reserve
+                </button>
+              </>
+            )}
+          </p>
+        ))}
+      </form>
       {error && (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
           {error}
