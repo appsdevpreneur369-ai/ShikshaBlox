@@ -323,6 +323,7 @@ export function ParentPortal() {
   const [homework, setHomework] = useState<Hw[]>([]);
   const [timetables, setTimetables] = useState<ChildTt[]>([]);
   const [early, setEarly] = useState<EyFeed[]>([]);
+  const [boards, setBoards] = useState<BoardChild[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -333,7 +334,7 @@ export function ParentPortal() {
       return;
     }
     setMe(r.data!);
-    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey] = await Promise.all([
+    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be] = await Promise.all([
       call<Circular[]>("circulars"),
       call<Req[]>("requests"),
       call<Ptm[]>("ptm"),
@@ -345,7 +346,9 @@ export function ParentPortal() {
       call<Hw[]>("homework"),
       call<ChildTt[]>("timetable"),
       call<EyFeed[]>("early-years"),
+      call<BoardChild[]>("board-exams"),
     ]);
+    setBoards(be.data ?? []);
     setEarly(ey.data ?? []);
     setTimetables(tt.data ?? []);
     setHomework(hw.data ?? []);
@@ -464,6 +467,8 @@ export function ParentPortal() {
       )}
 
       {cards.length > 0 && <ReportCards cards={cards} />}
+
+      {boards.length > 0 && <BoardExamsSection items={boards} />}
 
       {certs &&
         me.children.length > 0 &&
@@ -1383,6 +1388,68 @@ function EarlyYearsSection({ items }: { items: EyFeed[] }) {
           )}
         </div>
       ))}
+    </section>
+  );
+}
+
+type BoardChild = {
+  studentId: string;
+  name: string;
+  entries: {
+    title: string;
+    board: string;
+    status: "OPEN" | "SUBMITTED" | "RESULTS";
+    subjects: string[];
+    rollNo?: string | null;
+    result?: string | null;
+    results: Record<string, string>;
+  }[];
+};
+const BOARD_STATUS = {
+  OPEN: "Being prepared",
+  SUBMITTED: "Sent to the board",
+  RESULTS: "Results out",
+};
+
+function BoardExamsSection({ items }: { items: BoardChild[] }) {
+  return (
+    <section aria-labelledby="be" className="grid gap-3">
+      <h3 id="be" className="text-lg font-bold">
+        Board &amp; external exams
+      </h3>
+      {items.flatMap((c) =>
+        c.entries.map((e) => (
+          <div key={`${c.studentId}-${e.title}`} className="sb-card grid gap-2 p-5">
+            <p className="font-bold">
+              {e.title}
+              <span className="sb-muted text-sm font-normal"> · {c.name}</span>
+            </p>
+            <p className="text-sm">
+              {BOARD_STATUS[e.status]}
+              {e.rollNo ? ` · Roll number ${e.rollNo}` : ""}
+              {e.result ? ` · ${e.result}` : ""}
+            </p>
+            {e.subjects.length > 0 && (
+              <p className="sb-muted text-sm">Subjects: {e.subjects.join(", ")}</p>
+            )}
+            {Object.keys(e.results).length > 0 && (
+              <ul className="grid gap-1 text-sm">
+                {Object.entries(e.results).map(([code, mark]) => (
+                  <li key={code}>
+                    {e.subjects.find((s) => s.startsWith(`${code} `)) ?? code}: {mark}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {e.status === "OPEN" && (
+              <p className="sb-muted text-xs">
+                Please tell the school if a name, date of birth or subject is wrong before it is
+                sent.
+              </p>
+            )}
+          </div>
+        )),
+      )}
     </section>
   );
 }

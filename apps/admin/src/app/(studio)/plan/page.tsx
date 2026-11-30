@@ -113,6 +113,9 @@ const FEATURE_LABEL: Record<string, string> = {
   photos: "Photos",
   learning_stories: "Learning stories",
   pickup: "Pickup authorisation",
+  entries: "Board registration & candidate lists",
+  entry_file: "Entry file download",
+  results_import: "Roll number & results import",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -133,6 +136,7 @@ const MODULE_LABEL: Record<string, string> = {
   TIMETABLE: "Timetable",
   CURRICULUM: "Curriculum & lesson plans",
   EARLY_YEARS: "Early years",
+  EXTERNAL_EXAMS: "Board exam entries",
 };
 
 function formatValue(key: string, value: number) {
