@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (16 of 46 modules on `main`). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (16 of 46 modules on `main`; M06 built on a branch). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -69,7 +69,7 @@ docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress n
 ## Roles and permissions
 
 `platform/identity/Role.java`, `Permission.java`. Roles: PLATFORM_SUPER_ADMIN, SCHOOL_ADMIN, CONTENT_APPROVER,
-CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL.
+CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT.
 
 ## Modules done (coded, on `main`, deployed to staging)
 
@@ -105,7 +105,23 @@ email notification (no SMTP on staging).
 | M31 | Early years | `earlyyears` | 0020 | Early years | "Today at school" | `early-years-check.mjs` |
 | M45 | External exam entries (Standard/Global) | `externalexams` | 0021 | Board entries | "Board & external exams" | `external-exams-check.mjs` |
 
-Latest staging release: v49 (M45), staging check passed and merged on 2026-11-30.
+Latest merged staging release: v49 (M45), staging check passed on 2026-11-30.
+
+### Built, awaiting the staging check (branch `feat/m06-fees`)
+
+| ID | Module | Package | Flyway | Studio | Portal | Check |
+|---|---|---|---|---|---|---|
+| M06 | Fees & finance | `fees` | V2026_11_30_0022 | Fees, `/print/fee-receipt` | "Fees" | `fees-check.mjs` |
+
+Plans: LITE has plans, collection, dues, reminders and the UPI link; STANDARD/GLOBAL add late fees, concessions,
+refunds, cashier closing and the accounting export. Permissions `fees:collect`, `fees:manage`, `fees:approve`; role
+`ACCOUNTANT` (no approvals). Money rules: whole paise; `fee_charge` has a database check that concession + paid never
+exceeds the amount; collection locks the student's charges and is idempotent by `requestId`; receipts are cancelled,
+never deleted (DELETE is revoked); students with receipts can't be deleted. Late fee is fixed at the first payment
+after the grace days. Concessions apply only to unpaid money.
+
+Not in M06 yet: online payment gateway and auto-reconciliation (UPI payments are confirmed by staff), split
+settlement, GST, TC / report-card holds for dues, Tally XML (CSV export only), deposits, multi-currency (international).
 
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
@@ -113,7 +129,7 @@ Latest staging release: v49 (M45), staging check passed and merged on 2026-11-30
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Finance & admin: M06 Fees & finance, M21 Procurement & inventory, M22 Accounting & payroll, M46 School store.
+- Finance & admin: M21 Procurement & inventory, M22 Accounting & payroll, M46 School store.
 - People: M05 Staff & HR, M39 Recruitment (stub package only), M40 Staff appraisal.
 - Welfare & safety: M15 Gate & visitor, M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
 - Campus: M14 Transport, M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
@@ -121,7 +137,7 @@ Latest staging release: v49 (M45), staging check passed and merged on 2026-11-30
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
-**Next: M06 Fees & Finance** (decided 2026-11-30). M38 International Programmes is parked until last, unless another
+M06 Fees & Finance was chosen next (2026-11-30). M38 International Programmes is parked until last, unless another
 module depends on it.
 
 Test-mode placeholders the owner is arranging (do not treat as blockers): WhatsApp Business + DLT SMS (comms runs

@@ -47,6 +47,12 @@ public enum Permission {
   TIMETABLE_MANAGE("timetable:manage"),
   /** Syllabus, coverage overview, lesson-plan review and classroom observations (M09). */
   CURRICULUM_MANAGE("curriculum:manage"),
+  /** Take fee payments, issue receipts and close the day's cash (M06). */
+  FEES_COLLECT("fees:collect"),
+  /** Fee plans, charges, receipt cancellation, concession and refund requests, reports (M06). */
+  FEES_MANAGE("fees:manage"),
+  /** Approve fee concessions and refunds (M06). */
+  FEES_APPROVE("fees:approve"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

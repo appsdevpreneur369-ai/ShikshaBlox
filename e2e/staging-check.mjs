@@ -19,7 +19,9 @@ const value = execSync(`gcloud secrets versions access latest --secret=seed-pass
   encoding: "utf8",
   stdio: ["ignore", "pipe", "inherit"],
 }).trim();
-const run = spawnSync(process.execPath, [script, SITE, STUDIO, `test-results/staging-${module}`], {
+// A few older checks take only the Studio address.
+const urls = /^const \[studio/m.test(fs.readFileSync(script, "utf8")) ? [STUDIO] : [SITE, STUDIO];
+const run = spawnSync(process.execPath, [script, ...urls, `test-results/staging-${module}`], {
   cwd: fileURLToPath(new URL(".", import.meta.url)),
   env: { ...process.env, SEED_PASSWORD: value },
   stdio: "inherit",

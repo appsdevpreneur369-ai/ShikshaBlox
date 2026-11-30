@@ -16,6 +16,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/enquiries", label: "Enquiries" });
     if (permissions.includes("students:manage"))
       items.push({ href: "/students", label: "Students" });
+    if (["fees:collect", "fees:manage", "fees:approve"].some((p) => permissions.includes(p)))
+      items.push({ href: "/fees", label: "Fees" });
     if (permissions.includes("attendance:mark") || permissions.includes("attendance:manage"))
       items.push({ href: "/attendance", label: "Attendance" });
     if (permissions.includes("marks:enter") || permissions.includes("exams:manage"))
@@ -63,6 +65,7 @@ const ROLE_LABEL: Record<string, string> = {
   FRONT_OFFICE: "Front office",
   TEACHER: "Teacher",
   EXAM_CELL: "Exam cell",
+  ACCOUNTANT: "Accounts",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };
