@@ -31,6 +31,8 @@ import static com.shikshablox.platform.identity.Permission.SCHOOL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.STAFF_SELF;
 import static com.shikshablox.platform.identity.Permission.STUDENTS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TIMETABLE_MANAGE;
+import static com.shikshablox.platform.identity.Permission.TRANSPORT_MANAGE;
+import static com.shikshablox.platform.identity.Permission.TRANSPORT_RIDE;
 
 import java.util.EnumSet;
 import java.util.Set;
@@ -72,6 +74,8 @@ public enum Role {
           RECRUITMENT_MANAGE,
           RECRUITMENT_APPROVE,
           APPRAISAL_MANAGE,
+          TRANSPORT_MANAGE,
+          TRANSPORT_RIDE,
           STAFF_SELF,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
@@ -105,6 +109,8 @@ public enum Role {
           RECRUITMENT_MANAGE,
           RECRUITMENT_APPROVE,
           APPRAISAL_MANAGE,
+          TRANSPORT_MANAGE,
+          TRANSPORT_RIDE,
           STAFF_SELF,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
@@ -145,7 +151,11 @@ public enum Role {
           RECRUITMENT_MANAGE,
           APPRAISAL_MANAGE,
           STAFF_SELF,
-          CONTENT_VIEW));
+          CONTENT_VIEW)),
+  /** Transport office: vehicles, routes, seats and every route's trips. */
+  TRANSPORT_MANAGER(false, EnumSet.of(TRANSPORT_MANAGE, TRANSPORT_RIDE, STAFF_SELF, CONTENT_VIEW)),
+  /** Driver or bus attendant: runs the trips of their own routes. */
+  TRANSPORT_STAFF(false, EnumSet.of(TRANSPORT_RIDE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

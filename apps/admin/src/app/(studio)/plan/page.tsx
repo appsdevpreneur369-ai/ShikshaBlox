@@ -152,6 +152,13 @@ const FEATURE_LABEL: Record<string, string> = {
   appraisal_cycles: "Appraisal cycles with sign-off",
   staff_goals: "Goals",
   peer_reviews: "Peer comments",
+  routes: "Routes, stops, vehicles & crew",
+  seat_allocation: "Student seats with capacity check",
+  vehicle_compliance: "Vehicle & driver expiry alerts",
+  boarding: "Boarding on the attendant's phone",
+  boarding_alerts: "Bus alerts to parents",
+  tracking_link: "Tracking link during trips",
+  route_billing: "Route fees into Fees",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -178,6 +185,7 @@ const MODULE_LABEL: Record<string, string> = {
   PAYROLL: "Payroll",
   RECRUITMENT: "Recruitment & onboarding",
   STAFF_GROWTH: "Training & appraisal",
+  TRANSPORT: "Transport",
 };
 
 function formatValue(key: string, value: number) {

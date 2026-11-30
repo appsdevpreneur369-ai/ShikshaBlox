@@ -14,6 +14,7 @@ before it).
 | 2 | M22 Payroll | `feat/m22-payroll` | [ ] | [ ] | [ ] |
 | 3 | M39 Recruitment | `feat/m39-recruitment` | [ ] | [ ] | [ ] |
 | 4 | M40 Staff growth & appraisal | `feat/m40-growth` | [ ] | [ ] | [ ] |
+| 5 | M14 Transport | `feat/m14-transport` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -191,3 +192,39 @@ The demo school has this as an add-on, with sample courses, training records and
 - Notes:
 
 The Standard add-on price decision under M39 applies to this module too.
+
+---
+
+## 5. M14 Transport
+
+### Automated check
+
+```
+node e2e/staging-check.mjs transport
+```
+
+Expected last line: `All checks passed.` It sets up one test parent account, which the website allows only a few times
+in a quarter of an hour.
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes, use a real phone for the attendant)
+
+The demo school has two routes, vehicles, drivers, an attendant sign-in and seats (including the demo parent's
+children on route R1). The sample driver for R2 has no police verification, to show the alert.
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `transport@greenfield.test` | **Transport** > **Today** | Alerts for expiring insurance, licence and missing police check |
+| `transport@greenfield.test` | **Routes & stops**, **Vehicles & crew**, **Children**: move a child to another stop | Saves; a full vehicle refuses another child |
+| `attendant@greenfield.test` (phone) | **My trips** > **Start to school** on R1, mark children **Boarded** / **Not travelling** | Counts update |
+| same phone | Turn on **aeroplane mode**, mark two more, then turn it off | Marks are kept on the phone and sent when signal returns |
+| same phone | Try **Finish trip** early | Refused until every child has got off or is not travelling and you tick the empty-vehicle box |
+| Parent portal (demo parent) | During and after the trip | Bus status for the child; no delay or tracking link once they are off |
+| `transport@greenfield.test` | **Today** | The trip with counts |
+| `accounts@greenfield.test` | **Transport** > **Route fees**, name a period, show the list, raise | Charges appear under **Fees**; running again adds none |
+
+- [ ] Before real use: confirm your vehicle compliance list (fitness, permit, insurance, pollution, tax) matches your
+      state's school bus rules.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:

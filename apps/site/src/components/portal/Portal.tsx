@@ -325,6 +325,7 @@ export function ParentPortal() {
   const [early, setEarly] = useState<EyFeed[]>([]);
   const [boards, setBoards] = useState<BoardChild[]>([]);
   const [fees, setFees] = useState<FeeChild[]>([]);
+  const [buses, setBuses] = useState<BusChild[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -335,7 +336,7 @@ export function ParentPortal() {
       return;
     }
     setMe(r.data!);
-    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe] = await Promise.all([
+    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr] = await Promise.all([
       call<Circular[]>("circulars"),
       call<Req[]>("requests"),
       call<Ptm[]>("ptm"),
@@ -349,7 +350,9 @@ export function ParentPortal() {
       call<EyFeed[]>("early-years"),
       call<BoardChild[]>("board-exams"),
       call<FeeChild[]>("fees"),
+      call<BusChild[]>("transport"),
     ]);
+    setBuses(tr.data ?? []);
     setFees(fe.data ?? []);
     setBoards(be.data ?? []);
     setEarly(ey.data ?? []);
@@ -441,6 +444,8 @@ export function ParentPortal() {
           </ul>
         )}
       </section>
+
+      {buses.length > 0 && <TransportSection items={buses} />}
 
       {fees.length > 0 && <FeesSection items={fees} />}
 
@@ -1389,6 +1394,109 @@ function EarlyYearsSection({ items }: { items: EyFeed[] }) {
             <p className="sb-muted text-xs">
               Also allowed to collect:{" "}
               {c.pickups.map((p) => `${p.name}${p.relation ? ` (${p.relation})` : ""}`).join(", ")}
+            </p>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+type BusChild = {
+  studentId: string;
+  name: string;
+  transport: {
+    route: string;
+    stop: string;
+    pickupTime?: string | null;
+    dropTime?: string | null;
+    direction: "BOTH" | "PICKUP" | "DROP";
+    vehicle?: string | null;
+    driver?: string | null;
+    driverPhone?: string | null;
+    attendant?: string | null;
+    attendantPhone?: string | null;
+    today: {
+      direction: "PICKUP" | "DROP";
+      tripStatus: "RUNNING" | "ENDED";
+      state: "EXPECTED" | "BOARDED" | "ALIGHTED" | "ABSENT";
+      boardedAt?: string | null;
+      alightedAt?: string | null;
+      delayMinutes?: number | null;
+      trackingUrl?: string | null;
+    }[];
+  };
+};
+
+const timeOfDay = (iso: string) =>
+  new Intl.DateTimeFormat("en-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(iso));
+
+function busStatus(t: BusChild["transport"]["today"][number]) {
+  if (t.state === "ALIGHTED" && t.alightedAt)
+    return t.direction === "PICKUP"
+      ? `Reached school at ${timeOfDay(t.alightedAt)}`
+      : `Got off the bus at ${timeOfDay(t.alightedAt)}`;
+  if (t.state === "BOARDED" && t.boardedAt) return `On the bus since ${timeOfDay(t.boardedAt)}`;
+  if (t.state === "ABSENT") return "Did not travel";
+  return t.tripStatus === "RUNNING" ? "Bus on the way; not yet on board" : "Not marked";
+}
+
+function TransportSection({ items }: { items: BusChild[] }) {
+  return (
+    <section aria-labelledby="bus" className="grid gap-3">
+      <h3 id="bus" className="text-lg font-bold">
+        School transport
+      </h3>
+      {items.map(({ studentId, name, transport: t }) => (
+        <div key={studentId} className="sb-card grid gap-2 p-5">
+          <p className="font-bold">
+            {name}
+            <span className="sb-muted text-sm font-normal"> · route {t.route}</span>
+          </p>
+          <p className="text-sm">
+            {t.stop}
+            {t.pickupTime && t.direction !== "DROP" ? ` · pick-up ${t.pickupTime.slice(0, 5)}` : ""}
+            {t.dropTime && t.direction !== "PICKUP" ? ` · drop ${t.dropTime.slice(0, 5)}` : ""}
+          </p>
+          {t.today.map((d) => (
+            <div key={d.direction} className="rounded-xl bg-black/[0.03] px-3 py-2 text-sm">
+              <p className="font-medium">
+                Today, {d.direction === "PICKUP" ? "to school" : "going home"}: {busStatus(d)}
+              </p>
+              {d.delayMinutes ? <p>Running about {d.delayMinutes} minutes late.</p> : null}
+              {d.trackingUrl && (
+                <a
+                  href={d.trackingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-semibold underline"
+                >
+                  See where the bus is
+                </a>
+              )}
+            </div>
+          ))}
+          <p className="sb-muted text-sm">
+            {t.vehicle ? `Vehicle ${t.vehicle}` : ""}
+            {t.driver ? ` · driver ${t.driver}` : ""}{" "}
+            {t.driverPhone && (
+              <a className="underline" href={`tel:${t.driverPhone.replace(/\s/g, "")}`}>
+                {t.driverPhone}
+              </a>
+            )}
+          </p>
+          {t.attendant && (
+            <p className="sb-muted text-sm">
+              Attendant {t.attendant}{" "}
+              {t.attendantPhone && (
+                <a className="underline" href={`tel:${t.attendantPhone.replace(/\s/g, "")}`}>
+                  {t.attendantPhone}
+                </a>
+              )}
             </p>
           )}
         </div>

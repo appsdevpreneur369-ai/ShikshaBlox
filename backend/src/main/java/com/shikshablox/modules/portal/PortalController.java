@@ -239,6 +239,13 @@ class PortalController {
     return portal.earlyYears(host, token);
   }
 
+  @GetMapping(P + "/transport")
+  @Operation(operationId = "portalTransport", summary = "The children's bus route and trips")
+  List<PortalService.ChildTransport> transport(
+      @RequestParam String host, @RequestHeader(value = H, required = false) String token) {
+    return portal.transport(host, token);
+  }
+
   @GetMapping(P + "/fees")
   @Operation(operationId = "portalFees", summary = "The children's fees and receipts")
   List<PortalService.ChildFees> fees(

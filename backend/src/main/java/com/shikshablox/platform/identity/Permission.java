@@ -67,6 +67,10 @@ public enum Permission {
   RECRUITMENT_APPROVE("recruitment:approve"),
   /** Training catalogue and records, appraisal cycles and who reviews whom (M40). */
   APPRAISAL_MANAGE("appraisal:manage"),
+  /** Vehicles, crew, routes, seats and the day's trips (M14). */
+  TRANSPORT_MANAGE("transport:manage"),
+  /** Run trips and mark boarding on one's own routes (M14). */
+  TRANSPORT_RIDE("transport:ride"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39 and M40 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40 and M14 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -69,7 +69,8 @@ docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress n
 ## Roles and permissions
 
 `platform/identity/Role.java`, `Permission.java`. Roles: PLATFORM_SUPER_ADMIN, SCHOOL_ADMIN, CONTENT_APPROVER,
-CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT, HR_MANAGER.
+CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT, HR_MANAGER,
+TRANSPORT_MANAGER, TRANSPORT_STAFF.
 
 ## Modules done (coded, on `main`, deployed to staging)
 
@@ -166,6 +167,15 @@ and shown only when at least two replied; a closed cycle is deleted only by a sc
 Not in M40 yet: training sessions with enrolment, reminders by message, 360-degree questionnaires, IB workshop
 categories (international).
 
+**M14 Transport** (Standard/Global): package `transport`, `V2026_11_30_0027`, Studio `/transport` and `/my-trips`
+(attendant's phone, marks queued offline in `localStorage`), "School transport" on the parent portal, check
+`transport-check.mjs`. Needs M04; uses M06 (`FeeService.addCharge`) and M13 (`BroadcastService.alert`) when present.
+Roles `TRANSPORT_MANAGER`, `TRANSPORT_STAFF`; permissions `transport:manage`, `transport:ride` (own routes only);
+route fees need `fees:manage`. Rules: seats within vehicle capacity; expired fitness, permit, insurance or licence
+stops a trip unless a manager gives a reason; a trip ends only when every child is accounted for and the vehicle is
+confirmed empty; delay and tracking link are shown to a parent only while their child is waiting or on board.
+Not in M14 yet: live GPS (only a vendor tracking link), RFID, speed / route alerts, route optimisation.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -174,7 +184,7 @@ categories (international).
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
 - Welfare & safety: M15 Gate & visitor, M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
-- Campus: M14 Transport, M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
+- Campus: M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets, M44 Digital ID cards.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 

@@ -11,6 +11,7 @@ import com.shikshablox.modules.externalexams.ExternalExamService;
 import com.shikshablox.modules.fees.PaymentService;
 import com.shikshablox.modules.homework.HomeworkService;
 import com.shikshablox.modules.timetable.TimetableService;
+import com.shikshablox.modules.transport.TripService;
 import com.shikshablox.platform.audit.AuditService;
 import com.shikshablox.platform.entitlement.EntitlementService;
 import com.shikshablox.platform.shared.RateLimiter;
@@ -128,6 +129,7 @@ public class PortalService {
   private final TimetableService timetable;
   private final EarlyYearsService earlyYears;
   private final ExternalExamService externalExams;
+  private final TripService trips;
   private final PaymentService fees;
   private final String dummyHash;
 
@@ -149,7 +151,8 @@ public class PortalService {
       TimetableService timetable,
       EarlyYearsService earlyYears,
       ExternalExamService externalExams,
-      PaymentService fees) {
+      PaymentService fees,
+      TripService trips) {
     this.resolver = resolver;
     this.jdbc = jdbc;
     this.tx = tx;
@@ -168,6 +171,7 @@ public class PortalService {
     this.earlyYears = earlyYears;
     this.externalExams = externalExams;
     this.fees = fees;
+    this.trips = trips;
     this.dummyHash = passwords.encode("no-account-" + token(8));
   }
 
@@ -576,6 +580,20 @@ public class PortalService {
             children(c.guardianId()).stream()
                 .map(ch -> new ChildFees(ch.id(), ch.name(), fees.familyView(ch.id())))
                 .filter(f -> f.fees() != null)
+                .toList());
+  }
+
+  public record ChildTransport(UUID studentId, String name, TripService.FamilyView transport) {}
+
+  /** Each child's bus route and today's trips (children without a seat are left out). */
+  public List<ChildTransport> transport(String host, String token) {
+    return asParent(
+        host,
+        token,
+        c ->
+            children(c.guardianId()).stream()
+                .map(ch -> new ChildTransport(ch.id(), ch.name(), trips.forStudent(ch.id())))
+                .filter(t -> t.transport() != null)
                 .toList());
   }
 
