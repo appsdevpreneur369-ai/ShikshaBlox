@@ -685,6 +685,45 @@ public class TimetableService {
     return new SubDay(d, DAY_NAMES[dow], absences, needs);
   }
 
+  static final String ON_LEAVE = "On approved leave";
+
+  /**
+   * Called by Staff &amp; HR (M05) when leave is approved or withdrawn: marks the teacher away on
+   * those days so substitutions can be arranged. Does nothing when the school has no substitutions
+   * or the person is not in the timetable's teacher list. Withdrawing only removes marks made from
+   * leave. The caller has already checked who may do this.
+   */
+  public void leaveAway(UUID userId, java.util.List<LocalDate> dates, boolean away) {
+    if (!entitlements.hasFeature(MODULE, "substitutions")
+        || staff().stream().noneMatch(s -> s.id().equals(userId))) {
+      return;
+    }
+    tx.executeWithoutResult(s -> {
+      for (LocalDate date : dates) {
+        if (away) {
+          jdbc.sql(
+                  "insert into teacher_absence (organization_id, date, user_id, note, created_by) values (?, ?, ?, ?, ?)"
+                      + " on conflict (organization_id, date, user_id) do nothing")
+              .params(
+                  TenantContext.requireOrganizationId(),
+                  date,
+                  userId,
+                  ON_LEAVE,
+                  TenantContext.userId().orElse(null))
+              .update();
+        } else if (jdbc.sql(
+                    "delete from teacher_absence where date = ? and user_id = ? and note = ?")
+                .params(date, userId, ON_LEAVE)
+                .update()
+            > 0) {
+          jdbc.sql("delete from substitution where date = ? and absent_teacher_id = ?")
+              .params(date, userId)
+              .update();
+        }
+      }
+    });
+  }
+
   public SubDay markAway(LocalDate date, UUID userId, String note, boolean away) {
     requireModule();
     requireManage();

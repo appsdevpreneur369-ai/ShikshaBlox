@@ -53,6 +53,10 @@ public enum Permission {
   FEES_MANAGE("fees:manage"),
   /** Approve fee concessions and refunds (M06). */
   FEES_APPROVE("fees:approve"),
+  /** Staff records, staff attendance, leave approval and registers (M05). */
+  HR_MANAGE("hr:manage"),
+  /** Own attendance check-in, leave balance and leave applications (M05). */
+  STAFF_SELF("staff:self"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

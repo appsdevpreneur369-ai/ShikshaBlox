@@ -93,6 +93,7 @@ class DemoSeeder implements ApplicationRunner {
       seedUser(org, "counsellor", "Admissions Counsellor", Role.ADMISSIONS_COUNSELLOR);
       seedUser(org, "reception", "Front Office", Role.FRONT_OFFICE);
       seedUser(org, "accounts", "Accounts Office", Role.ACCOUNTANT);
+      seedUser(org, "hr", "HR Office", Role.HR_MANAGER);
     }
 
     for (String pair : extraDomains.split(",")) {

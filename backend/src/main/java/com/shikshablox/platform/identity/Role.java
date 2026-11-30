@@ -19,9 +19,11 @@ import static com.shikshablox.platform.identity.Permission.FEES_COLLECT;
 import static com.shikshablox.platform.identity.Permission.FEES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.FRONT_OFFICE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
+import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
 import static com.shikshablox.platform.identity.Permission.PLATFORM_MANAGE;
 import static com.shikshablox.platform.identity.Permission.SCHOOL_MANAGE;
+import static com.shikshablox.platform.identity.Permission.STAFF_SELF;
 import static com.shikshablox.platform.identity.Permission.STUDENTS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TIMETABLE_MANAGE;
 
@@ -59,6 +61,8 @@ public enum Role {
           FEES_COLLECT,
           FEES_MANAGE,
           FEES_APPROVE,
+          HR_MANAGE,
+          STAFF_SELF,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
       false,
@@ -85,23 +89,36 @@ public enum Role {
           FEES_COLLECT,
           FEES_MANAGE,
           FEES_APPROVE,
+          HR_MANAGE,
+          STAFF_SELF,
           AUDIT_VIEW)),
-  CONTENT_APPROVER(false, EnumSet.of(CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
-  CONTENT_EDITOR(false, EnumSet.of(CONTENT_EDIT, CONTENT_VIEW)),
+  CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
+  CONTENT_EDITOR(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_VIEW)),
   VIEWER(false, EnumSet.of(CONTENT_VIEW)),
   /** Works admission leads and the enquiry inbox; read-only elsewhere. */
-  ADMISSIONS_COUNSELLOR(false, EnumSet.of(ADMISSIONS_MANAGE, ENQUIRY_MANAGE, CONTENT_VIEW)),
+  ADMISSIONS_COUNSELLOR(
+      false, EnumSet.of(STAFF_SELF, ADMISSIONS_MANAGE, ENQUIRY_MANAGE, CONTENT_VIEW)),
   /** Reception: front desk registers, appointments, post, lost & found. */
   FRONT_OFFICE(
-      false, EnumSet.of(FRONT_OFFICE_MANAGE, ENGAGEMENT_MANAGE, CERTIFICATES_MANAGE, CONTENT_VIEW)),
+      false,
+      EnumSet.of(
+          STAFF_SELF, FRONT_OFFICE_MANAGE, ENGAGEMENT_MANAGE, CERTIFICATES_MANAGE, CONTENT_VIEW)),
   /** Teacher: attendance and leave for their assigned sections. */
-  TEACHER(false, EnumSet.of(ATTENDANCE_MARK, MARKS_ENTER, HOMEWORK_POST, CONTENT_VIEW)),
+  TEACHER(false, EnumSet.of(STAFF_SELF, ATTENDANCE_MARK, MARKS_ENTER, HOMEWORK_POST, CONTENT_VIEW)),
   /** Exam cell / exams officer: exams, marks moderation, publishing, report cards. */
   EXAM_CELL(
       false,
-      EnumSet.of(EXAMS_MANAGE, MARKS_ENTER, TIMETABLE_MANAGE, CURRICULUM_MANAGE, CONTENT_VIEW)),
+      EnumSet.of(
+          STAFF_SELF,
+          EXAMS_MANAGE,
+          MARKS_ENTER,
+          TIMETABLE_MANAGE,
+          CURRICULUM_MANAGE,
+          CONTENT_VIEW)),
   /** Accounts office: fee plans, collection and reports; approvals stay with the school admin. */
-  ACCOUNTANT(false, EnumSet.of(FEES_COLLECT, FEES_MANAGE, CONTENT_VIEW));
+  ACCOUNTANT(false, EnumSet.of(STAFF_SELF, FEES_COLLECT, FEES_MANAGE, CONTENT_VIEW)),
+  /** HR office: staff records, attendance and leave. */
+  HR_MANAGER(false, EnumSet.of(HR_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

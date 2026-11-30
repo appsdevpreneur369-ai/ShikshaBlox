@@ -35,6 +35,9 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/curriculum", label: "Curriculum" });
     if (permissions.includes("homework:post") || permissions.includes("school:manage"))
       items.push({ href: "/early-years", label: "Early years" });
+    if (permissions.includes("hr:manage")) items.push({ href: "/staff", label: "Staff" });
+    if (permissions.includes("staff:self"))
+      items.push({ href: "/my-work", label: "My leave" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))
@@ -66,6 +69,7 @@ const ROLE_LABEL: Record<string, string> = {
   TEACHER: "Teacher",
   EXAM_CELL: "Exam cell",
   ACCOUNTANT: "Accounts",
+  HR_MANAGER: "HR",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };

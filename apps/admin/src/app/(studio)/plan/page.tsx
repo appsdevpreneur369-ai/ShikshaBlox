@@ -125,6 +125,14 @@ const FEATURE_LABEL: Record<string, string> = {
   refunds: "Refunds with approval",
   cashier_closing: "Cashier day closing",
   accounting_export: "Accounting export",
+  directory: "Staff records & qualifications",
+  staff_documents: "Private staff documents",
+  staff_attendance: "Staff attendance & register",
+  staff_leave: "Leave with balances & approval",
+  self_checkin: "Self check-in near school",
+  verifications: "Verification checks with expiry",
+  leave_substitutions: "Leave feeds substitutions",
+  payroll_inputs: "Payroll inputs export",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -147,6 +155,7 @@ const MODULE_LABEL: Record<string, string> = {
   EARLY_YEARS: "Early years",
   EXTERNAL_EXAMS: "Board exam entries",
   FEES: "Fees & finance",
+  STAFF_HR: "Staff & HR",
 };
 
 function formatValue(key: string, value: number) {

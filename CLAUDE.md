@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05 built on a branch). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -69,7 +69,7 @@ docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress n
 ## Roles and permissions
 
 `platform/identity/Role.java`, `Permission.java`. Roles: PLATFORM_SUPER_ADMIN, SCHOOL_ADMIN, CONTENT_APPROVER,
-CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT.
+CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT, HR_MANAGER.
 
 ## Modules done (coded, on `main`, deployed to staging)
 
@@ -123,6 +123,20 @@ after the grace days. Concessions apply only to unpaid money.
 Not in M06 yet: online payment gateway and auto-reconciliation (UPI payments are confirmed by staff), split
 settlement, GST, TC / report-card holds for dues, Tally XML (CSV export only), deposits, multi-currency (international).
 
+### Built, awaiting the staging check (branch `feat/m05-staff-hr`)
+
+| ID | Module | Package | Flyway | Studio | Check |
+|---|---|---|---|---|---|
+| M05 | Staff & HR (Standard/Global) | `staffhr` | V2026_11_30_0023 | Staff (`/staff`), My leave (`/my-work`) | `staff-check.mjs` |
+
+Permissions `hr:manage` (HR office, school admin) and `staff:self` (every school role except VIEWER). Staff records
+may or may not be linked to a Studio sign-in. Approved full-day leave marks a teacher away in the timetable. The
+monthly register and its CSV are the attendance/leave inputs for M22 payroll. Self check-in compares the phone's
+location with the school's (it can be faked; biometrics are not connected). Lite gets HR only as a paid add-on
+(spec §22.5), which has no purchase mechanism yet.
+
+Not in M05 yet: biometric devices, geofence anti-spoofing, expat visas/permits (international), appraisal (M40).
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -130,14 +144,14 @@ settlement, GST, TC / report-card holds for dues, Tally XML (CSV export only), d
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M22 Accounting & payroll, M46 School store.
-- People: M05 Staff & HR, M39 Recruitment (stub package only), M40 Staff appraisal.
+- People: M39 Recruitment (stub package only), M40 Staff appraisal.
 - Welfare & safety: M15 Gate & visitor, M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
 - Campus: M14 Transport, M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets, M44 Digital ID cards.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
-M06 Fees & Finance was chosen next (2026-11-30). M38 International Programmes is parked until last, unless another
+Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another
 module depends on it.
 
 Test-mode placeholders the owner is arranging (do not treat as blockers): WhatsApp Business + DLT SMS (comms runs
