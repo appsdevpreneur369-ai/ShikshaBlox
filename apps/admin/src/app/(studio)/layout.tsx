@@ -20,6 +20,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/attendance", label: "Attendance" });
     if (permissions.includes("marks:enter") || permissions.includes("exams:manage"))
       items.push({ href: "/exams", label: "Exams" });
+    if (permissions.includes("exams:manage"))
+      items.push({ href: "/external-exams", label: "Board entries" });
     if (permissions.includes("homework:post")) items.push({ href: "/homework", label: "Homework" });
     if (
       ["timetable:manage", "attendance:mark", "marks:enter", "homework:post"].some((p) =>

@@ -239,6 +239,15 @@ class PortalController {
     return portal.earlyYears(host, token);
   }
 
+  @GetMapping(P + "/board-exams")
+  @Operation(
+      operationId = "portalBoardExams",
+      summary = "The children's board / external exam entries")
+  List<PortalService.BoardEntries> boardExams(
+      @RequestParam String host, @RequestHeader(value = H, required = false) String token) {
+    return portal.boardEntries(host, token);
+  }
+
   @GetMapping(P + "/leave")
   @Operation(operationId = "portalLeave", summary = "The children's leave requests")
   List<LeaveService.Leave> leave(
