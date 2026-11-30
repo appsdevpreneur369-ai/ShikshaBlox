@@ -24,6 +24,7 @@ import static com.shikshablox.platform.identity.Permission.GATE_OPERATE;
 import static com.shikshablox.platform.identity.Permission.HEALTH_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
+import static com.shikshablox.platform.identity.Permission.IDCARDS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.LIBRARY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_APPROVE;
@@ -84,6 +85,7 @@ public enum Role {
           GATE_MANAGE,
           HEALTH_MANAGE,
           LIBRARY_MANAGE,
+          IDCARDS_MANAGE,
           STAFF_SELF,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
@@ -123,6 +125,7 @@ public enum Role {
           GATE_MANAGE,
           HEALTH_MANAGE,
           LIBRARY_MANAGE,
+          IDCARDS_MANAGE,
           STAFF_SELF,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
@@ -138,6 +141,7 @@ public enum Role {
           STAFF_SELF,
           FRONT_OFFICE_MANAGE,
           GATE_OPERATE,
+          IDCARDS_MANAGE,
           GATE_MANAGE,
           ENGAGEMENT_MANAGE,
           CERTIFICATES_MANAGE,

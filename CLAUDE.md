@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40, M14, M15, M17 and M18 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
+**Last updated: 2026-12-01** (17 of 46 modules on `main`; M05, M22, M39, M40, M14, M15, M17, M18 and M44 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -205,6 +205,15 @@ oldest reservation; limits and overdue books block lending; titles with lending 
 Not in M18 yet: RFID, ISBN lookup, camera scanning (a keyboard scanner or typing is used), stock-taking, periodical
 issue tracking, MARC import.
 
+**M44 Digital ID cards** (Standard/Global): package `idcards`, `V2026_11_30_0031`, Studio `/id-cards`,
+`/print/id-cards`, "My ID card" on `/my-work`, "ID cards" on the parent portal, public `/id/<code>` on school sites,
+check `idcards-check.mjs`. Needs M04; uses M05 (staff cards), M06 (replacement fee) and M18 (the library desk accepts a
+card). Permission `idcards:manage` (front office, school admin); `gate:operate` may check a card. Rules: one working
+card per person and one per chip number (unique indexes); the public QR page never names the holder; photographs are in
+private storage; a parent can block their own child's card.
+Not in M44 yet: writing RFID/NFC chips, vendor-specific print templates, photo cropping, removal of stored photographs
+when a student record is deleted, visitor cards (M15 passes cover visitors).
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -214,7 +223,7 @@ issue tracking, MARC import.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
 - Welfare & safety: M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
 - Campus: M16 Meals, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
-  M41 Facilities, M42 IT assets, M44 Digital ID cards.
+  M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.

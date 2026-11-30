@@ -6,6 +6,7 @@ import { sb, StudioError } from "@/lib/studio";
 import { LeaveForm } from "../staff/leave-form";
 import { GrowthLink } from "./growth-link";
 import { MyInterviews } from "./my-interviews";
+import { MyIdCard } from "./my-id";
 import { MyLibrary } from "./my-library";
 import { MyPayslips } from "./my-payslips";
 import { MyVisitors } from "./my-visitors";
@@ -211,6 +212,7 @@ export function MyWorkPage() {
       <MyInterviews />
       <GrowthLink />
       <MyVisitors />
+      <MyIdCard />
       <MyLibrary />
       <MyPayslips />
       <div className="grid gap-4 lg:grid-cols-2">

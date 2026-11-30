@@ -329,6 +329,7 @@ export function ParentPortal() {
   const [pickups, setPickups] = useState<PickupChild[]>([]);
   const [healthItems, setHealth] = useState<HealthChild[]>([]);
   const [books, setBooks] = useState<LibraryChild[]>([]);
+  const [idCards, setIdCards] = useState<CardChild[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -339,28 +340,31 @@ export function ParentPortal() {
       return;
     }
     setMe(r.data!);
-    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr, pu, he, lib] = await Promise.all([
-      call<Circular[]>("circulars"),
-      call<Req[]>("requests"),
-      call<Ptm[]>("ptm"),
-      call<Prefs>("preferences"),
-      call<ChildAttendance[]>("attendance"),
-      call<Leave[]>("leave"),
-      call<ReportCard[]>("report-cards"),
-      call<Certs>("certificates"),
-      call<Hw[]>("homework"),
-      call<ChildTt[]>("timetable"),
-      call<EyFeed[]>("early-years"),
-      call<BoardChild[]>("board-exams"),
-      call<FeeChild[]>("fees"),
-      call<BusChild[]>("transport"),
-      call<PickupChild[]>("pickups"),
-      call<HealthChild[]>("health"),
-      call<LibraryChild[]>("library"),
-    ]);
+    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr, pu, he, lib, ids] =
+      await Promise.all([
+        call<Circular[]>("circulars"),
+        call<Req[]>("requests"),
+        call<Ptm[]>("ptm"),
+        call<Prefs>("preferences"),
+        call<ChildAttendance[]>("attendance"),
+        call<Leave[]>("leave"),
+        call<ReportCard[]>("report-cards"),
+        call<Certs>("certificates"),
+        call<Hw[]>("homework"),
+        call<ChildTt[]>("timetable"),
+        call<EyFeed[]>("early-years"),
+        call<BoardChild[]>("board-exams"),
+        call<FeeChild[]>("fees"),
+        call<BusChild[]>("transport"),
+        call<PickupChild[]>("pickups"),
+        call<HealthChild[]>("health"),
+        call<LibraryChild[]>("library"),
+        call<CardChild[]>("id-cards"),
+      ]);
     setPickups(pu.data ?? []);
     setHealth(he.data ?? []);
     setBooks(lib.data ?? []);
+    setIdCards(ids.data ?? []);
     setBuses(tr.data ?? []);
     setFees(fe.data ?? []);
     setBoards(be.data ?? []);
@@ -463,6 +467,8 @@ export function ParentPortal() {
       {healthItems.length > 0 && <HealthSection items={healthItems} onChanged={setHealth} />}
 
       {books.length > 0 && <LibrarySection items={books} onChanged={setBooks} />}
+
+      <IdCardSection items={idCards} onChanged={setIdCards} />
 
       {early.length > 0 && <EarlyYearsSection items={early} />}
 
@@ -2009,6 +2015,135 @@ function LibrarySection({
           </p>
         ))}
       </form>
+      {error && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+type CardChild = {
+  studentId: string;
+  name: string;
+  id: {
+    school: string;
+    design: { heading: string; accent: string };
+    card: {
+      serial: string;
+      group?: string | null;
+      photoUrl?: string | null;
+      validUntil?: string | null;
+      problem?: string | null;
+      verifyUrl: string;
+    };
+  };
+};
+
+function DigitalCard({ item }: { item: CardChild }) {
+  const { school, design, card } = item.id;
+  const [qr, setQr] = useState<string | null>(null);
+  useEffect(() => {
+    void import("qrcode").then((q) =>
+      q.toDataURL(card.verifyUrl, { margin: 1, width: 240 }).then(setQr),
+    );
+  }, [card.verifyUrl]);
+  return (
+    <div className="overflow-hidden rounded-2xl border border-black/10 bg-white text-center">
+      <div className="px-3 py-2 text-white" style={{ background: design.accent }}>
+        <p className="font-bold">{school}</p>
+        <p className="text-xs">{design.heading}</p>
+      </div>
+      <div className="grid justify-items-center gap-1 p-4 text-sm">
+        {card.photoUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={card.photoUrl}
+            alt={`Photograph of ${item.name}`}
+            className="h-32 w-24 rounded-lg object-cover"
+          />
+        )}
+        <p className="text-lg font-bold">{item.name}</p>
+        <p>
+          {card.group ? `${card.group} · ` : ""}
+          {card.serial}
+        </p>
+        {card.validUntil && <p>Valid until {dateLong(card.validUntil)}</p>}
+        {card.problem && <p className="font-bold text-red-700">{card.problem}</p>}
+        {qr && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={qr} alt="QR code of this card" className="mt-1 w-36" />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function IdCardSection({
+  items,
+  onChanged,
+}: {
+  items: CardChild[];
+  onChanged: (items: CardChild[]) => void;
+}) {
+  const [asking, setAsking] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  if (items.length === 0 && !done) return null;
+  return (
+    <section aria-labelledby="idc" className="grid gap-3">
+      <h3 id="idc" className="text-lg font-bold">
+        ID cards
+      </h3>
+      {items.map((c) => (
+        <div key={c.studentId} className="sb-card grid gap-3 p-5">
+          <DigitalCard item={c} />
+          {asking !== c.studentId ? (
+            <button
+              type="button"
+              className="text-primary justify-self-start text-sm font-semibold underline"
+              onClick={() => setAsking(c.studentId)}
+            >
+              Report {c.name}&apos;s card lost
+            </button>
+          ) : (
+            <div className="grid gap-2 text-sm">
+              <p>The card will stop working at once. The school can issue a new one.</p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="sb-btn sb-btn-primary sb-focus"
+                  onClick={async () => {
+                    const r = await call<CardChild[]>("id-cards/lost", "POST", {
+                      studentId: c.studentId,
+                    });
+                    if (r.ok && r.data) {
+                      setDone(true);
+                      onChanged(r.data);
+                    } else setError(r.message ?? "Something went wrong.");
+                    setAsking(null);
+                  }}
+                >
+                  Yes, block this card
+                </button>
+                <button
+                  type="button"
+                  className="sb-btn sb-btn-ghost"
+                  onClick={() => setAsking(null)}
+                >
+                  Keep it
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+      {done && (
+        <p role="status" className="text-sm font-semibold">
+          The card has been blocked. Please ask the school office for a new one.
+        </p>
+      )}
       {error && (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
           {error}

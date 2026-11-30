@@ -12,6 +12,7 @@ import com.shikshablox.modules.fees.PaymentService;
 import com.shikshablox.modules.gate.ReleaseService;
 import com.shikshablox.modules.health.RecordService;
 import com.shikshablox.modules.homework.HomeworkService;
+import com.shikshablox.modules.idcards.CardService;
 import com.shikshablox.modules.library.ReaderService;
 import com.shikshablox.modules.timetable.TimetableService;
 import com.shikshablox.modules.transport.TripService;
@@ -136,6 +137,7 @@ public class PortalService {
   private final ReleaseService releases;
   private final RecordService health;
   private final ReaderService library;
+  private final CardService idCards;
   private final PaymentService fees;
   private final String dummyHash;
 
@@ -161,7 +163,8 @@ public class PortalService {
       TripService trips,
       ReleaseService releases,
       RecordService health,
-      ReaderService library) {
+      ReaderService library,
+      CardService idCards) {
     this.resolver = resolver;
     this.jdbc = jdbc;
     this.tx = tx;
@@ -184,6 +187,7 @@ public class PortalService {
     this.releases = releases;
     this.health = health;
     this.library = library;
+    this.idCards = idCards;
     this.dummyHash = passwords.encode("no-account-" + token(8));
   }
 
@@ -734,6 +738,32 @@ public class PortalService {
           return null;
         });
     return library(host, token);
+  }
+
+  public record ChildCard(UUID studentId, String name, CardService.Digital id) {}
+
+  /** The digital ID of each child who holds a card. */
+  public List<ChildCard> idCards(String host, String token) {
+    return asParent(
+        host,
+        token,
+        c ->
+            children(c.guardianId()).stream()
+                .map(ch -> new ChildCard(ch.id(), ch.name(), idCards.forStudent(ch.id())))
+                .filter(x -> x.id() != null)
+                .toList());
+  }
+
+  public List<ChildCard> reportCardLost(String host, String token, UUID studentId) {
+    asParent(
+        host,
+        token,
+        c -> {
+          requireChild(c.guardianId(), studentId);
+          idCards.reportLost(studentId);
+          return null;
+        });
+    return idCards(host, token);
   }
 
   public List<LeaveService.Leave> leave(String host, String token) {

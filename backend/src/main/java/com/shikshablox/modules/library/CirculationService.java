@@ -247,6 +247,20 @@ public class CirculationService {
       return List.of();
     }
     String like = LibrarySupport.like(term);
+    List<Person> byCard =
+        jdbc.sql(
+                "select case when k.student_id is null then 'STAFF' else 'STUDENT' end, coalesce(k.student_id, k.staff_id),"
+                    + " coalesce(st.name, sf.name), 'ID card ' || k.serial from idcard_card k left join student st on st.id = k.student_id"
+                    + " left join staff sf on sf.id = k.staff_id where k.status = 'ACTIVE' and (k.serial = upper(?) or k.rfid = upper(?)"
+                    + " or position('/ID/' || k.code in upper(?)) > 0 or k.code = upper(?))")
+            .params(term, term, term, term)
+            .query((rs, i) ->
+                new Person(
+                    rs.getString(1), rs.getObject(2, UUID.class), rs.getString(3), rs.getString(4)))
+            .list();
+    if (!byCard.isEmpty()) {
+      return byCard;
+    }
     return jdbc.sql(
             "select * from (select 'STUDENT' type, st.id, st.name, coalesce(c.grade || ' ' || c.section, st.admission_no) grp from student st"
                 + " left join sis_settings y on y.organization_id = st.organization_id"

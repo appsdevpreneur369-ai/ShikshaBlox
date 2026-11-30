@@ -243,6 +243,24 @@ class PortalController {
 
   record BookSearch(String q) {}
 
+  record LostCard(UUID studentId) {}
+
+  @GetMapping(P + "/id-cards")
+  @Operation(operationId = "portalIdCards", summary = "Children's digital ID cards")
+  List<PortalService.ChildCard> idCards(
+      @RequestParam String host, @RequestHeader(value = H, required = false) String token) {
+    return portal.idCards(host, token);
+  }
+
+  @PostMapping(P + "/id-cards/lost")
+  @Operation(operationId = "portalIdCardLost", summary = "Report a card lost")
+  List<PortalService.ChildCard> idCardLost(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @RequestBody LostCard r) {
+    return portal.reportCardLost(host, token, r.studentId());
+  }
+
   record BookRequest(UUID studentId, UUID titleId) {}
 
   @GetMapping(P + "/library")

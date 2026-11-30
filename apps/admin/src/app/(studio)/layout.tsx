@@ -48,6 +48,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/transport", label: "Transport" });
     if (permissions.includes("transport:ride"))
       items.push({ href: "/my-trips", label: "My trips" });
+    if (permissions.includes("idcards:manage") || permissions.includes("gate:operate"))
+      items.push({ href: "/id-cards", label: "ID cards" });
     if (permissions.includes("library:manage"))
       items.push({ href: "/library", label: "Library" });
     if (permissions.includes("health:manage"))

@@ -22,6 +22,7 @@ const READS = new Set([
   "pickups",
   "health",
   "library",
+  "id-cards",
 ]);
 const BOOK_CANCEL = /^library\/reservations\/[0-9a-f-]{36}\/cancel$/;
 const MEDICINE = /^medicines\/[0-9a-f-]{36}\/(answer|withdraw)$/;
@@ -53,6 +54,7 @@ async function handle(request: NextRequest, ctx: { params: Promise<{ path: strin
         action === "pickups" ||
         LEAVE_CANCEL.test(action) ||
         PICKUP_CANCEL.test(action) ||
+        action === "id-cards/lost" ||
         action === "library/search" ||
         action === "library/reserve" ||
         BOOK_CANCEL.test(action) ||

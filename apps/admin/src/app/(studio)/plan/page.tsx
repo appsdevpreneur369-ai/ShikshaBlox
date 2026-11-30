@@ -177,6 +177,11 @@ const FEATURE_LABEL: Record<string, string> = {
   library_fines: "Library fines",
   barcode_labels: "Accession labels",
   e_resources: "Online learning resources",
+  id_design: "ID card designs & photographs",
+  id_batches: "ID card print batches",
+  id_verification: "Card checks by QR or chip",
+  id_replacement: "Lost card blocking & replacement",
+  digital_id: "Digital ID cards",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -207,6 +212,7 @@ const MODULE_LABEL: Record<string, string> = {
   GATE_SAFETY: "Gate & visitor safety",
   HEALTH_ROOM: "Health room",
   LIBRARY: "Library",
+  ID_CARDS: "ID cards",
 };
 
 function formatValue(key: string, value: number) {

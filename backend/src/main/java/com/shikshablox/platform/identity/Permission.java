@@ -79,6 +79,8 @@ public enum Permission {
   HEALTH_MANAGE("health:manage"),
   /** Library catalogue, lending and fines (M18). */
   LIBRARY_MANAGE("library:manage"),
+  /** ID card designs, photographs, issue and replacement (M44). */
+  IDCARDS_MANAGE("idcards:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

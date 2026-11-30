@@ -18,6 +18,7 @@ before it).
 | 6 | M15 Gate & visitor safety | `feat/m15-gate` | [ ] | [ ] | [ ] |
 | 7 | M17 Health room | `feat/m17-health` | [ ] | [ ] | [ ] |
 | 8 | M18 Library | `feat/m18-library` | [ ] | [ ] | [ ] |
+| 9 | M44 Digital ID cards | `feat/m44-idcards` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -332,5 +333,41 @@ checks). It changes the lending rules while it runs and puts them back.
 - [ ] Set your lending limits, loan days and fine rate under **Lending rules** (the sample school charges ₹1 a day).
 - [ ] If you have an existing book list, try importing it (columns: title, authors, isbn, publisher, year, category,
       language, shelf, copies).
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 9. M44 Digital ID cards
+
+### Automated check
+
+```
+node e2e/staging-check.mjs idcards
+```
+
+Expected last line: `All checks passed.` It sets up one test parent account (leave a gap after the earlier checks that
+do the same). It changes the student card design while it runs and puts it back.
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes; a real card printer or plain paper)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `reception@greenfield.test` | **ID cards** > **Card design**: change the colour and footer | Preview updates; saved |
+| `reception@greenfield.test` (phone) | **Photos & cards**: choose a class, **Add photo** with the camera | Photograph shown beside the name |
+| `reception@greenfield.test` | Upload several photos named by admission number | Matched ones saved, others listed |
+| `reception@greenfield.test` | Choose students, **Issue cards**, then **Print** and **Spreadsheet for a printer** | Cards at 85.6 x 54 mm; CSV for a printing firm |
+| Any phone camera | Scan the QR code on a printed card | School's page says whether the card is current; no name shown |
+| `security@greenfield.test` | **ID cards** > **Check a card**: scan or type the number | Photo, name and status |
+| Parent portal (demo parent) | **ID cards**: view the card, **Report lost** | Card stops working at once |
+| `reception@greenfield.test` | Check the old card, **Issue a replacement** | New number; charge listed under **Replacement charges** |
+| `teacher@greenfield.test` | **My work** > **My ID card** | Staff digital ID |
+| `librarian@greenfield.test` | **Library**: scan a student's card in the borrower box | The student opens |
+
+- [ ] Print one sheet at 100% scale and measure a card; tell me your card printer or printing firm if the layout needs
+      to match their template.
+- [ ] Test an RFID / NFC reader if you have one (type the chip number into **Check a card** with the reader).
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
