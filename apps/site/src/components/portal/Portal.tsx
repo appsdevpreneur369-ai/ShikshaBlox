@@ -326,6 +326,7 @@ export function ParentPortal() {
   const [boards, setBoards] = useState<BoardChild[]>([]);
   const [fees, setFees] = useState<FeeChild[]>([]);
   const [buses, setBuses] = useState<BusChild[]>([]);
+  const [pickups, setPickups] = useState<PickupChild[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -336,7 +337,7 @@ export function ParentPortal() {
       return;
     }
     setMe(r.data!);
-    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr] = await Promise.all([
+    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr, pu] = await Promise.all([
       call<Circular[]>("circulars"),
       call<Req[]>("requests"),
       call<Ptm[]>("ptm"),
@@ -351,7 +352,9 @@ export function ParentPortal() {
       call<BoardChild[]>("board-exams"),
       call<FeeChild[]>("fees"),
       call<BusChild[]>("transport"),
+      call<PickupChild[]>("pickups"),
     ]);
+    setPickups(pu.data ?? []);
     setBuses(tr.data ?? []);
     setFees(fe.data ?? []);
     setBoards(be.data ?? []);
@@ -448,6 +451,8 @@ export function ParentPortal() {
       {buses.length > 0 && <TransportSection items={buses} />}
 
       {fees.length > 0 && <FeesSection items={fees} />}
+
+      {pickups.length > 0 && <PickupSection items={pickups} onChanged={setPickups} />}
 
       {early.length > 0 && <EarlyYearsSection items={early} />}
 
@@ -1501,6 +1506,200 @@ function TransportSection({ items }: { items: BusChild[] }) {
           )}
         </div>
       ))}
+    </section>
+  );
+}
+
+type PickupChild = {
+  studentId: string;
+  name: string;
+  pickup: {
+    authorised: string[];
+    requests: {
+      id: string;
+      neededOn: string;
+      neededAt?: string | null;
+      collectorName: string;
+      status: "REQUESTED" | "APPROVED" | "REJECTED" | "CANCELLED" | "RELEASED";
+      passCode?: string | null;
+      decisionNote?: string | null;
+      releasedAt?: string | null;
+    }[];
+  };
+};
+
+const PICKUP_STATUS = {
+  REQUESTED: "Waiting for the school",
+  APPROVED: "Approved",
+  REJECTED: "Not approved",
+  CANCELLED: "Cancelled",
+  RELEASED: "Collected",
+} as const;
+
+function PickupSection({
+  items,
+  onChanged,
+}: {
+  items: PickupChild[];
+  onChanged: (items: PickupChild[]) => void;
+}) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  const [f, setF] = useState({
+    studentId: items[0]?.studentId ?? "",
+    neededOn: today,
+    neededAt: "",
+    collectorName: "",
+    reason: "",
+  });
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const send = async (path: string, body?: unknown) => {
+    setBusy(true);
+    setError(null);
+    const r = await call<PickupChild[]>(path, "POST", body);
+    setBusy(false);
+    if (r.ok && r.data) {
+      onChanged(r.data);
+      return true;
+    }
+    setError(r.message ?? "Something went wrong.");
+    return false;
+  };
+  const chosen = items.find((c) => c.studentId === f.studentId);
+  return (
+    <section aria-labelledby="pick" className="grid gap-3">
+      <h3 id="pick" className="text-lg font-bold">
+        Collecting your child
+      </h3>
+      {items.map((c) => (
+        <div key={c.studentId} className="sb-card grid gap-2 p-5">
+          <p className="font-bold">{c.name}</p>
+          <p className="sb-muted text-sm">
+            Allowed to collect: {c.pickup.authorised.join(", ") || "ask the school office"}
+          </p>
+          {c.pickup.requests.map((r) => (
+            <div key={r.id} className="rounded-xl bg-black/[0.03] px-3 py-2 text-sm">
+              <p className="font-medium">
+                {dateLong(r.neededOn)}
+                {r.neededAt ? ` at ${r.neededAt.slice(0, 5)}` : ""} · {r.collectorName} ·{" "}
+                {PICKUP_STATUS[r.status]}
+              </p>
+              {r.status === "APPROVED" && r.passCode && (
+                <p>
+                  Show this code at the gate:{" "}
+                  <strong className="font-mono text-2xl tracking-widest">{r.passCode}</strong>
+                </p>
+              )}
+              {r.decisionNote && <p>{r.decisionNote}</p>}
+              {(r.status === "REQUESTED" || r.status === "APPROVED") && (
+                <button
+                  type="button"
+                  className="text-primary font-semibold underline"
+                  disabled={busy}
+                  onClick={() => void send(`pickups/${r.id}/cancel`)}
+                >
+                  Cancel this request
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+      {!open ? (
+        <div>
+          <button
+            type="button"
+            className="sb-btn sb-btn-primary sb-focus"
+            onClick={() => setOpen(true)}
+          >
+            Ask to collect early
+          </button>
+        </div>
+      ) : (
+        <form
+          className="sb-card grid gap-3 p-5 sm:grid-cols-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void send("pickups", { ...f, neededAt: f.neededAt || null }).then((ok) => {
+              if (ok) {
+                setOpen(false);
+                setF((x) => ({ ...x, collectorName: "", reason: "", neededAt: "" }));
+              }
+            });
+          }}
+        >
+          {items.length > 1 && (
+            <label className="block text-sm font-semibold">
+              Child
+              <select
+                className="sb-input mt-1"
+                value={f.studentId}
+                onChange={(e) => setF({ ...f, studentId: e.target.value })}
+              >
+                {items.map((c) => (
+                  <option key={c.studentId} value={c.studentId}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className="block text-sm font-semibold">
+            Day
+            <input
+              className="sb-input mt-1"
+              type="date"
+              required
+              min={today}
+              value={f.neededOn}
+              onChange={(e) => setF({ ...f, neededOn: e.target.value })}
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            Around what time
+            <input
+              className="sb-input mt-1"
+              type="time"
+              value={f.neededAt}
+              onChange={(e) => setF({ ...f, neededAt: e.target.value })}
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            Who will collect {chosen?.name.split(" ")[0]}
+            <input
+              className="sb-input mt-1"
+              required
+              maxLength={120}
+              value={f.collectorName}
+              onChange={(e) => setF({ ...f, collectorName: e.target.value })}
+            />
+          </label>
+          <label className="block text-sm font-semibold sm:col-span-2">
+            Reason
+            <input
+              className="sb-input mt-1"
+              required
+              maxLength={300}
+              value={f.reason}
+              onChange={(e) => setF({ ...f, reason: e.target.value })}
+            />
+          </label>
+          <div className="flex gap-2 sm:col-span-2">
+            <button type="submit" className="sb-btn sb-btn-primary sb-focus" disabled={busy}>
+              Send request
+            </button>
+            <button type="button" className="sb-btn sb-btn-ghost" onClick={() => setOpen(false)}>
+              Close
+            </button>
+          </div>
+        </form>
+      )}
+      {error && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
     </section>
   );
 }

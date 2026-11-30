@@ -239,6 +239,32 @@ class PortalController {
     return portal.earlyYears(host, token);
   }
 
+  @GetMapping(P + "/pickups")
+  @Operation(operationId = "portalPickups", summary = "Collecting the children")
+  List<PortalService.ChildPickup> pickups(
+      @RequestParam String host, @RequestHeader(value = H, required = false) String token) {
+    return portal.pickups(host, token);
+  }
+
+  @PostMapping(P + "/pickups")
+  @ResponseStatus(HttpStatus.CREATED)
+  @Operation(operationId = "portalRequestPickup", summary = "Ask for early collection")
+  List<PortalService.ChildPickup> requestPickup(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @RequestBody com.shikshablox.modules.gate.ReleaseService.RequestInput in) {
+    return portal.requestPickup(host, token, in);
+  }
+
+  @PostMapping(P + "/pickups/{id}/cancel")
+  @Operation(operationId = "portalCancelPickup", summary = "Withdraw a request")
+  List<PortalService.ChildPickup> cancelPickup(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @PathVariable UUID id) {
+    return portal.withdrawPickup(host, token, id);
+  }
+
   @GetMapping(P + "/transport")
   @Operation(operationId = "portalTransport", summary = "The children's bus route and trips")
   List<PortalService.ChildTransport> transport(

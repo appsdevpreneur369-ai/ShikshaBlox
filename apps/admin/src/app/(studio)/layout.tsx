@@ -48,6 +48,10 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/transport", label: "Transport" });
     if (permissions.includes("transport:ride"))
       items.push({ href: "/my-trips", label: "My trips" });
+    if (permissions.includes("gate:operate"))
+      items.push({ href: "/gate", label: "Gate & safety" });
+    else if (permissions.includes("attendance:mark"))
+      items.push({ href: "/gate", label: "Headcount" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))
@@ -82,6 +86,7 @@ const ROLE_LABEL: Record<string, string> = {
   HR_MANAGER: "HR",
   TRANSPORT_MANAGER: "Transport",
   TRANSPORT_STAFF: "Driver / attendant",
+  SECURITY: "Security",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };

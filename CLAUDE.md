@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40 and M14 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40, M14 and M15 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -70,7 +70,7 @@ docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress n
 
 `platform/identity/Role.java`, `Permission.java`. Roles: PLATFORM_SUPER_ADMIN, SCHOOL_ADMIN, CONTENT_APPROVER,
 CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT, HR_MANAGER,
-TRANSPORT_MANAGER, TRANSPORT_STAFF.
+TRANSPORT_MANAGER, TRANSPORT_STAFF, SECURITY.
 
 ## Modules done (coded, on `main`, deployed to staging)
 
@@ -176,6 +176,16 @@ stops a trip unless a manager gives a reason; a trip ends only when every child 
 confirmed empty; delay and tracking link are shown to a parent only while their child is waiting or on board.
 Not in M14 yet: live GPS (only a vendor tracking link), RFID, speed / route alerts, route optimisation.
 
+**M15 Gate, visitor & pickup safety** (Standard/Global): package `gate`, `V2026_11_30_0028`, Studio `/gate`,
+`/print/visitor-pass`, "Visitors I'm expecting" on `/my-work`, "Collecting your child" on the parent portal, check
+`gate-check.mjs`. Needs M04; reads M07 attendance and leave, M05 staff attendance and M31 pickup adults. Role
+`SECURITY`; permissions `gate:operate` (security, front office, admin), `gate:manage` (front office, admin); teachers
+mark headcounts with `attendance:mark`. Rules: a child leaves once a day; release needs a pass code or an authorised
+adult whose identity was checked; custody restrictions and unlisted collectors need the office and a reason; watch
+list matches are refused and logged; incident entries cannot be edited or deleted (database trigger).
+Not in M15 yet: camera QR scanning (the code is typed or read by a keyboard scanner), visitor photos, host
+notifications, offline gate log, biometric or RFID gates.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -183,7 +193,7 @@ Not in M14 yet: live GPS (only a vendor tracking link), RFID, speed / route aler
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- Welfare & safety: M15 Gate & visitor, M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
+- Welfare & safety: M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
 - Campus: M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets, M44 Digital ID cards.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.

@@ -15,6 +15,7 @@ before it).
 | 3 | M39 Recruitment | `feat/m39-recruitment` | [ ] | [ ] | [ ] |
 | 4 | M40 Staff growth & appraisal | `feat/m40-growth` | [ ] | [ ] | [ ] |
 | 5 | M14 Transport | `feat/m14-transport` | [ ] | [ ] | [ ] |
+| 6 | M15 Gate & visitor safety | `feat/m15-gate` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -226,5 +227,41 @@ children on route R1). The sample driver for R2 has no police verification, to s
 
 - [ ] Before real use: confirm your vehicle compliance list (fitness, permit, insurance, pollution, tax) matches your
       state's school bus rules.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 6. M15 Gate, visitor & pickup safety
+
+### Automated check
+
+```
+node e2e/staging-check.mjs gate
+```
+
+Expected last line: `All checks passed.` It sets up one test parent account (limited to a few times in a quarter of an
+hour). Incident entries cannot be deleted by design, so each run leaves a few closed test entries in the log.
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes, use a real phone for the gate)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `security@greenfield.test` (phone) | **Gate & safety** > **New visitor**, **Make pass**, **Let in**, later **Has left** | Pass code shown; printable pass with QR |
+| `reception@greenfield.test` | **Watch list**: add a test name and number | Saved |
+| `security@greenfield.test` | Register a visitor with that number and try to let them in | Refused; logged under **Incidents** for the office |
+| `teacher@greenfield.test` | **My work** > **Expect a visitor** | The guard sees it under "Expected today" |
+| Parent portal (demo parent) | **Collecting your child** > **Ask to collect early** | "Waiting for the school" |
+| `reception@greenfield.test` | **Collect a child** > approve the request | Parent portal shows a 6-character code |
+| `security@greenfield.test` | **Collect a child**, find the child, **Release with code** | Recorded; a second release the same day is refused |
+| `security@greenfield.test` | Try releasing a child to someone not listed | Not possible for the guard |
+| `admin@greenfield.test` | Add a custody note to a student (**Students**), then check them at the gate as security | Guard sees a warning without the note; only the office can release, with a reason |
+| `security@greenfield.test` | **Headcount** > **Start a drill** | Lists students on site, staff and visitors |
+| `teacher@greenfield.test` (phone) | **Headcount**: mark a class safe | Counts update for everyone |
+| `reception@greenfield.test` | **End headcount** | Needs a note if anyone is unaccounted for |
+
+- [ ] Decide who in the school may handle custody cases, and keep the custody notes in **Students** up to date.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

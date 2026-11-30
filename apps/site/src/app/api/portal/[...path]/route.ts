@@ -19,7 +19,9 @@ const READS = new Set([
   "board-exams",
   "fees",
   "transport",
+  "pickups",
 ]);
+const PICKUP_CANCEL = /^pickups\/[0-9a-f-]{36}\/cancel$/;
 const HW_FILE = /^homework\/files\/[0-9a-f-]{36}$/;
 const CERT = /^certificates\/[0-9a-f-]{36}$/;
 const LEAVE_CANCEL = /^leave\/[0-9a-f-]{36}\/cancel$/;
@@ -44,7 +46,9 @@ async function handle(request: NextRequest, ctx: { params: Promise<{ path: strin
         action === "logout" ||
         action === "leave" ||
         action === "certificates" ||
-        LEAVE_CANCEL.test(action)));
+        action === "pickups" ||
+        LEAVE_CANCEL.test(action) ||
+        PICKUP_CANCEL.test(action)));
   if (!host || !allowed) return NextResponse.json({ detail: "Not found" }, { status: 404 });
   if (method !== "GET" && request.headers.get("x-portal") !== "1") {
     // Cross-site forms can't set custom headers (CSRF protection on top of SameSite cookies).

@@ -159,6 +159,12 @@ const FEATURE_LABEL: Record<string, string> = {
   boarding_alerts: "Bus alerts to parents",
   tracking_link: "Tracking link during trips",
   route_billing: "Route fees into Fees",
+  visitor_passes: "Visitor passes at the gate",
+  watch_list: "Watch list",
+  pickup_release: "Safe pick-up & release records",
+  collection_requests: "Early collection requests & codes",
+  gate_incidents: "Gate incident log",
+  emergency_muster: "Emergency headcount",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -186,6 +192,7 @@ const MODULE_LABEL: Record<string, string> = {
   RECRUITMENT: "Recruitment & onboarding",
   STAFF_GROWTH: "Training & appraisal",
   TRANSPORT: "Transport",
+  GATE_SAFETY: "Gate & visitor safety",
 };
 
 function formatValue(key: string, value: number) {

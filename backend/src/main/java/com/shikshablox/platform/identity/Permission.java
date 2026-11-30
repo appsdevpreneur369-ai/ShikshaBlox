@@ -71,6 +71,10 @@ public enum Permission {
   TRANSPORT_MANAGE("transport:manage"),
   /** Run trips and mark boarding on one's own routes (M14). */
   TRANSPORT_RIDE("transport:ride"),
+  /** Visitor passes, releasing children and headcounts at the gate (M15). */
+  GATE_OPERATE("gate:operate"),
+  /** Watch list, custody cases, early collection decisions and incidents (M15). */
+  GATE_MANAGE("gate:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

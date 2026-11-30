@@ -19,6 +19,8 @@ import static com.shikshablox.platform.identity.Permission.FEES_APPROVE;
 import static com.shikshablox.platform.identity.Permission.FEES_COLLECT;
 import static com.shikshablox.platform.identity.Permission.FEES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.FRONT_OFFICE_MANAGE;
+import static com.shikshablox.platform.identity.Permission.GATE_MANAGE;
+import static com.shikshablox.platform.identity.Permission.GATE_OPERATE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
@@ -76,6 +78,8 @@ public enum Role {
           APPRAISAL_MANAGE,
           TRANSPORT_MANAGE,
           TRANSPORT_RIDE,
+          GATE_OPERATE,
+          GATE_MANAGE,
           STAFF_SELF,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
@@ -111,6 +115,8 @@ public enum Role {
           APPRAISAL_MANAGE,
           TRANSPORT_MANAGE,
           TRANSPORT_RIDE,
+          GATE_OPERATE,
+          GATE_MANAGE,
           STAFF_SELF,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
@@ -123,7 +129,13 @@ public enum Role {
   FRONT_OFFICE(
       false,
       EnumSet.of(
-          STAFF_SELF, FRONT_OFFICE_MANAGE, ENGAGEMENT_MANAGE, CERTIFICATES_MANAGE, CONTENT_VIEW)),
+          STAFF_SELF,
+          FRONT_OFFICE_MANAGE,
+          GATE_OPERATE,
+          GATE_MANAGE,
+          ENGAGEMENT_MANAGE,
+          CERTIFICATES_MANAGE,
+          CONTENT_VIEW)),
   /** Teacher: attendance and leave for their assigned sections. */
   TEACHER(false, EnumSet.of(STAFF_SELF, ATTENDANCE_MARK, MARKS_ENTER, HOMEWORK_POST, CONTENT_VIEW)),
   /** Exam cell / exams officer: exams, marks moderation, publishing, report cards. */
@@ -155,7 +167,9 @@ public enum Role {
   /** Transport office: vehicles, routes, seats and every route's trips. */
   TRANSPORT_MANAGER(false, EnumSet.of(TRANSPORT_MANAGE, TRANSPORT_RIDE, STAFF_SELF, CONTENT_VIEW)),
   /** Driver or bus attendant: runs the trips of their own routes. */
-  TRANSPORT_STAFF(false, EnumSet.of(TRANSPORT_RIDE, STAFF_SELF, CONTENT_VIEW));
+  TRANSPORT_STAFF(false, EnumSet.of(TRANSPORT_RIDE, STAFF_SELF, CONTENT_VIEW)),
+  /** Security guard at the gate: visitor passes, releasing children and headcounts. */
+  SECURITY(false, EnumSet.of(GATE_OPERATE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

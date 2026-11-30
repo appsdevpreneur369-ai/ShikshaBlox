@@ -9,6 +9,7 @@ import com.shikshablox.modules.earlyyears.EarlyYearsService;
 import com.shikshablox.modules.exams.ReportService;
 import com.shikshablox.modules.externalexams.ExternalExamService;
 import com.shikshablox.modules.fees.PaymentService;
+import com.shikshablox.modules.gate.ReleaseService;
 import com.shikshablox.modules.homework.HomeworkService;
 import com.shikshablox.modules.timetable.TimetableService;
 import com.shikshablox.modules.transport.TripService;
@@ -130,6 +131,7 @@ public class PortalService {
   private final EarlyYearsService earlyYears;
   private final ExternalExamService externalExams;
   private final TripService trips;
+  private final ReleaseService releases;
   private final PaymentService fees;
   private final String dummyHash;
 
@@ -152,7 +154,8 @@ public class PortalService {
       EarlyYearsService earlyYears,
       ExternalExamService externalExams,
       PaymentService fees,
-      TripService trips) {
+      TripService trips,
+      ReleaseService releases) {
     this.resolver = resolver;
     this.jdbc = jdbc;
     this.tx = tx;
@@ -172,6 +175,7 @@ public class PortalService {
     this.externalExams = externalExams;
     this.fees = fees;
     this.trips = trips;
+    this.releases = releases;
     this.dummyHash = passwords.encode("no-account-" + token(8));
   }
 
@@ -595,6 +599,46 @@ public class PortalService {
                 .map(ch -> new ChildTransport(ch.id(), ch.name(), trips.forStudent(ch.id())))
                 .filter(t -> t.transport() != null)
                 .toList());
+  }
+
+  public record ChildPickup(UUID studentId, String name, ReleaseService.FamilyView pickup) {}
+
+  /** Who may collect each child and early collection requests (empty when not in the plan). */
+  public List<ChildPickup> pickups(String host, String token) {
+    return asParent(
+        host,
+        token,
+        c ->
+            children(c.guardianId()).stream()
+                .map(ch -> new ChildPickup(ch.id(), ch.name(), releases.forStudent(ch.id())))
+                .filter(p -> p.pickup() != null)
+                .toList());
+  }
+
+  public List<ChildPickup> requestPickup(
+      String host, String token, ReleaseService.RequestInput in) {
+    asParent(
+        host,
+        token,
+        c -> {
+          if (!limiter.tryAcquire("portal-pickup:" + c.accountId(), 10, Duration.ofHours(1))) {
+            throw ApiException.tooManyRequests();
+          }
+          releases.request(c.guardianId(), in);
+          return null;
+        });
+    return pickups(host, token);
+  }
+
+  public List<ChildPickup> withdrawPickup(String host, String token, UUID id) {
+    asParent(
+        host,
+        token,
+        c -> {
+          releases.withdraw(c.guardianId(), id);
+          return null;
+        });
+    return pickups(host, token);
   }
 
   public List<LeaveService.Leave> leave(String host, String token) {
