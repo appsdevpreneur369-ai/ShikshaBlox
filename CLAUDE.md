@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22 and M39 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39 and M40 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -158,6 +158,14 @@ block plus `/jobs/<id>` and `/api/job-application/<id>` on school sites, check `
 Not in M39 yet: emailing offer letters, e-signature, overseas hiring and work permits (international), automatic
 erasure of old applications.
 
+**M40 Staff growth & appraisal** (Global; add-on for Standard, granted to the demo school): package `growth`,
+`V2026_11_30_0026`, Studio `/growth` (nav "Appraisal"), `/my-work/growth`, check `growth-check.mjs`. Needs M05;
+shows M09 classroom observations when present. Permission `appraisal:manage` (admin, HR). Rules: nobody verifies
+their own training or picks their own reviewer; drafts are private to their writer; peers are anonymous to the person
+and shown only when at least two replied; a closed cycle is deleted only by a school admin typing its name.
+Not in M40 yet: training sessions with enrolment, reminders by message, 360-degree questionnaires, IB workshop
+categories (international).
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -165,7 +173,6 @@ erasure of old applications.
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- People: M40 Staff appraisal.
 - Welfare & safety: M15 Gate & visitor, M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
 - Campus: M14 Transport, M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets, M44 Digital ID cards.

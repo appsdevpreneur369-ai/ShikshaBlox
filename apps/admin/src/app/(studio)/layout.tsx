@@ -42,6 +42,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/payroll", label: "Payroll" });
     if (permissions.includes("recruitment:manage"))
       items.push({ href: "/recruitment", label: "Recruitment" });
+    if (permissions.includes("appraisal:manage"))
+      items.push({ href: "/growth", label: "Appraisal" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))

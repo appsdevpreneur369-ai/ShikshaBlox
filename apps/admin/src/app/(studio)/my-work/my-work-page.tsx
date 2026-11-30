@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Badge, Btn, Card, Empty, Loading, PageHeader, useAction } from "@/components/kit";
 import { sb, StudioError } from "@/lib/studio";
 import { LeaveForm } from "../staff/leave-form";
+import { GrowthLink } from "./growth-link";
 import { MyInterviews } from "./my-interviews";
 import { MyPayslips } from "./my-payslips";
 import { MARK_LABEL, clock, day, range, type Application, type Balance } from "../staff/types";
@@ -206,6 +207,7 @@ export function MyWorkPage() {
         </>
       )}
       <MyInterviews />
+      <GrowthLink />
       <MyPayslips />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>

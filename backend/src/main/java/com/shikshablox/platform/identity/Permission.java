@@ -65,6 +65,8 @@ public enum Permission {
   RECRUITMENT_MANAGE("recruitment:manage"),
   /** Publish vacancies, approve offers and waive joining checks (M39). */
   RECRUITMENT_APPROVE("recruitment:approve"),
+  /** Training catalogue and records, appraisal cycles and who reviews whom (M40). */
+  APPRAISAL_MANAGE("appraisal:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

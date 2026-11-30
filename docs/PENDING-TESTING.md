@@ -13,6 +13,7 @@ before it).
 | 1 | M05 Staff & HR | `feat/m05-staff-hr` | [ ] | [ ] | [ ] |
 | 2 | M22 Payroll | `feat/m22-payroll` | [ ] | [ ] | [ ] |
 | 3 | M39 Recruitment | `feat/m39-recruitment` | [ ] | [ ] | [ ] |
+| 4 | M40 Staff growth & appraisal | `feat/m40-growth` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -154,3 +155,39 @@ for it on shikshablox.com and no screen to sell an add-on. The demo school was g
 add-on price (or include it in Standard).
 
 - [ ] Decided: ________
+
+---
+
+## 4. M40 Staff growth & appraisal
+
+### Automated check
+
+```
+node e2e/staging-check.mjs growth
+```
+
+Expected last line: `All checks passed.`
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes)
+
+The demo school has this as an add-on, with sample courses, training records and an open appraisal cycle.
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` (phone) | **My work** > **Open training and appraisal** > **Add training I attended**, attach a PDF | Shows "Waiting to be checked"; hours unchanged |
+| `hr@greenfield.test` | **Appraisal** > **Training records** > **Verify** it | Teacher's verified hours rise |
+| `hr@greenfield.test` | **Record training for staff** for several people | They leave the "needs attention" list |
+| `teacher@greenfield.test` | Open the annual appraisal, add a goal, score yourself, **Send self-assessment** | Cannot be changed after sending |
+| `admin@greenfield.test` | **My work** > training and appraisal > **Reviews I owe**, save a draft | The teacher cannot see the draft |
+| `admin@greenfield.test` | **Send review** | Overall score is worked out from the weights |
+| `teacher@greenfield.test` | Open it again, **I have read this appraisal** | Signed off with the comment |
+| `accounts@greenfield.test` | Try the **Appraisal** menu | Not there |
+
+- [ ] Review the sample criteria, weights, required courses and the 50-hour yearly target (**Courses & target**).
+      The 50 hours reflects common guidance for teachers; confirm what your board requires.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+The Standard add-on price decision under M39 applies to this module too.
