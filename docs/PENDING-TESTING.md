@@ -12,6 +12,7 @@ before it).
 |---|---|---|---|---|---|
 | 1 | M05 Staff & HR | `feat/m05-staff-hr` | [ ] | [ ] | [ ] |
 | 2 | M22 Payroll | `feat/m22-payroll` | [ ] | [ ] | [ ] |
+| 3 | M39 Recruitment | `feat/m39-recruitment` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -107,3 +108,49 @@ These are starting values built into the software, **not verified legal advice**
 
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
+
+---
+
+## 3. M39 Recruitment & onboarding
+
+### Automated check
+
+```
+node e2e/staging-check.mjs recruitment
+```
+
+Expected last line: `All checks passed.` It takes a few minutes, because it waits for the website to show and hide a
+test vacancy. It sends one online application; the website accepts only a few in half an hour, so don't run it
+repeatedly.
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes)
+
+The demo school has recruitment as an add-on, with two open positions, one waiting for approval and sample applicants.
+
+| Sign in as / open | Do | Expect |
+|---|---|---|
+| `hr@greenfield.test` | **Recruitment** > **New vacancy**, save, **Send for approval** | Shows "Waiting for approval"; no Approve button for HR |
+| `admin@greenfield.test` | **Approve** it | Status "Open" |
+| School website `/careers` (phone) | Wait a minute or two, refresh, **View and apply**, attach a PDF, send | An application number appears |
+| `hr@greenfield.test` | **Applicants**, open it, download the résumé, set **Shortlisted** | File opens; history records the change |
+| `hr@greenfield.test` | **Schedule interview** with the teacher on the panel | Stage becomes "Interview" |
+| `teacher@greenfield.test` (phone) | **My work** > **My interviews** > **Score** | Sees the résumé, not the phone number; saves the scorecard |
+| `hr@greenfield.test` | Set **Selected**, prepare the offer | Letter is filled in; print shows "DRAFT" |
+| `admin@greenfield.test` | **Approve offer**, open **Offer letter** | Prints cleanly |
+| `hr@greenfield.test` | **They accepted**, tick the checklist | HR cannot waive a required check |
+| `admin@greenfield.test` | Waive one with a reason | Recorded with the reason |
+| `hr@greenfield.test` | **Create staff record**, then open **Staff** | New person with the verifications; filled vacancy closes |
+
+- [ ] Review the offer letter wording and checklist in **Hiring setup** (they are starting text).
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+### Your decision
+
+Recruitment is included in the **Global** plan. The product spec calls it optional for **Standard**, but there is no price
+for it on shikshablox.com and no screen to sell an add-on. The demo school was given it directly. Decide the Standard
+add-on price (or include it in Standard).
+
+- [ ] Decided: ________

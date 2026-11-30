@@ -24,6 +24,8 @@ import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_APPROVE;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.PLATFORM_MANAGE;
+import static com.shikshablox.platform.identity.Permission.RECRUITMENT_APPROVE;
+import static com.shikshablox.platform.identity.Permission.RECRUITMENT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.SCHOOL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.STAFF_SELF;
 import static com.shikshablox.platform.identity.Permission.STUDENTS_MANAGE;
@@ -66,6 +68,8 @@ public enum Role {
           HR_MANAGE,
           PAYROLL_MANAGE,
           PAYROLL_APPROVE,
+          RECRUITMENT_MANAGE,
+          RECRUITMENT_APPROVE,
           STAFF_SELF,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
@@ -96,6 +100,8 @@ public enum Role {
           HR_MANAGE,
           PAYROLL_MANAGE,
           PAYROLL_APPROVE,
+          RECRUITMENT_MANAGE,
+          RECRUITMENT_APPROVE,
           STAFF_SELF,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
@@ -127,8 +133,9 @@ public enum Role {
    */
   ACCOUNTANT(
       false, EnumSet.of(STAFF_SELF, FEES_COLLECT, FEES_MANAGE, PAYROLL_MANAGE, CONTENT_VIEW)),
-  /** HR office: staff records, attendance, leave and payroll preparation. */
-  HR_MANAGER(false, EnumSet.of(HR_MANAGE, PAYROLL_MANAGE, STAFF_SELF, CONTENT_VIEW));
+  /** HR office: staff records, attendance, leave, payroll preparation and hiring. */
+  HR_MANAGER(
+      false, EnumSet.of(HR_MANAGE, PAYROLL_MANAGE, RECRUITMENT_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

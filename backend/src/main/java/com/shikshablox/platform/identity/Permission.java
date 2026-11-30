@@ -61,6 +61,10 @@ public enum Permission {
   PAYROLL_MANAGE("payroll:manage"),
   /** Confirm statutory rates, approve pay runs and record payment (M22). */
   PAYROLL_APPROVE("payroll:approve"),
+  /** Vacancies, applicants, interviews, offers and joining (M39). */
+  RECRUITMENT_MANAGE("recruitment:manage"),
+  /** Publish vacancies, approve offers and waive joining checks (M39). */
+  RECRUITMENT_APPROVE("recruitment:approve"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

@@ -125,6 +125,38 @@ public class EntitlementService {
             }));
   }
 
+  /**
+   * Adds one module that a school has taken on top of its plan, as the Global plan defines it.
+   * Applying a plan again removes it. Platform operation; returns false when the school already has
+   * the module.
+   */
+  public boolean grantAddOn(UUID organizationId, String module) {
+    return TenantContext.callAsSystem(
+        "grant add-on",
+        () ->
+            tx.execute(s -> {
+              int added =
+                  jdbc.sql(
+                          "insert into entitlement (organization_id, module_code, plan_code, depth, features, limits)"
+                              + " select ?, e ->> 'module', coalesce((select plan_code from entitlement where organization_id = ? and module_code = 'WEBSITE'), p.code),"
+                              + " e ->> 'depth', array(select jsonb_array_elements_text(e -> 'features')), coalesce(e -> 'limits', '{}'::jsonb)"
+                              + " from plan p cross join lateral jsonb_array_elements(p.entitlements) e where p.code = 'GLOBAL' and e ->> 'module' = ?"
+                              + " on conflict (organization_id, module_code) do nothing")
+                      .params(organizationId, organizationId, module)
+                      .update();
+              if (added > 0) {
+                audit.recordFor(
+                    organizationId,
+                    "entitlement.add_on_granted",
+                    "organization",
+                    organizationId.toString(),
+                    null,
+                    Map.of("module", module));
+              }
+              return added > 0;
+            }));
+  }
+
   private void writePlan(UUID organizationId, String planCode) {
     String raw =
         jdbc.sql("select entitlements::text from plan where code = ?")

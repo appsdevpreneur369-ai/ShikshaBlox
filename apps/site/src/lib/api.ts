@@ -14,8 +14,9 @@ function opts(host: string) {
   return { next: { revalidate: 300, tags: [`host:${host}`] } };
 }
 
-async function getJson<T>(url: string, host: string): Promise<T | null> {
-  const res = await fetch(url, opts(host));
+async function getJson<T>(url: string, host: string, seconds?: number): Promise<T | null> {
+  const base = opts(host);
+  const res = await fetch(url, seconds ? { next: { ...base.next, revalidate: seconds } } : base);
   if (res.status === 404) return null;
   // Other failures throw, so ISR keeps serving the last good page instead of caching an error.
   if (!res.ok) throw new Error(`Site API ${res.status} for ${url}`);
@@ -107,6 +108,34 @@ export async function getApplicationForm(host: string): Promise<ApplicationForm 
     return await getJson<ApplicationForm>(
       `${API}/api/public/v1/applications/form?host=${encodeURIComponent(host)}`,
       host,
+    );
+  } catch {
+    return null;
+  }
+}
+
+export type Vacancy = {
+  id: string;
+  reference: string;
+  title: string;
+  department?: string | null;
+  location?: string | null;
+  employmentType: string;
+  openings: number;
+  description: string;
+  requirements?: string | null;
+  closesOn?: string | null;
+};
+export type Careers = { school: string; maxFileBytes: number; vacancies: Vacancy[] };
+
+/** Positions open for online application; none when the school does not recruit here. */
+export async function getCareers(host: string): Promise<Careers | null> {
+  try {
+    // Positions open and close at any time, so this list is refreshed every minute.
+    return await getJson<Careers>(
+      `${API}/api/public/v1/careers?host=${encodeURIComponent(host)}`,
+      host,
+      60,
     );
   } catch {
     return null;

@@ -140,6 +140,12 @@ const FEATURE_LABEL: Record<string, string> = {
   tax_statement: "Annual salary & tax statement",
   bank_advice: "Bank transfer list",
   payroll_journal: "Accounts journal",
+  vacancies: "Vacancies with approval",
+  careers_apply: "Online applications on the careers page",
+  applicant_tracking: "Applicant pipeline",
+  interviews: "Interviews & panel scorecards",
+  offers: "Offer letters with approval",
+  joining_checklist: "Joining checklist to staff record",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -164,6 +170,7 @@ const MODULE_LABEL: Record<string, string> = {
   FEES: "Fees & finance",
   STAFF_HR: "Staff & HR",
   PAYROLL: "Payroll",
+  RECRUITMENT: "Recruitment & onboarding",
 };
 
 function formatValue(key: string, value: number) {

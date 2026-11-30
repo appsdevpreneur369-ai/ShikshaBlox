@@ -67,6 +67,25 @@ public class NotificationService {
         Review the application and documents in ShikshaBlox Studio:
         {{link}}
         """),
+    JOB_APPLICATION_RECEIVED(
+        "New job application {{reference}} for {{school}}",
+        """
+        Someone has applied on your careers page.
+
+        Application: {{reference}}
+        Position: {{vacancy}}
+
+        Review it in ShikshaBlox Studio:
+        {{link}}
+        """),
+    JOB_APPLICATION_ACKNOWLEDGED(
+        "Your application {{reference}} to {{school}}",
+        """
+        Thank you for applying to {{school}} for the position of {{vacancy}}.
+
+        Your application number is {{reference}}. The school will contact you if you are
+        shortlisted.
+        """),
     HELPDESK_STAFF(
         "{{what}}: {{ticketNo}} {{subject}}",
         """

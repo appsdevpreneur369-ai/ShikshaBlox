@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getFeed } from "@/lib/api";
+import { getFeed, getCareers } from "@/lib/api";
 import type { FeedItem } from "@/lib/types";
 import { Img } from "../Img";
 import { ArrowRight, Briefcase, Calendar, Download, Pin, Pinned } from "../Icons";
@@ -247,12 +247,41 @@ export async function StaffGrid({
 }
 
 export async function CareersFeed({ host, heading, intro }: { host: string; heading?: string; intro?: string }) {
-  const { items } = await getFeed(host, "careers");
+  const [{ items }, careers] = await Promise.all([getFeed(host, "careers"), getCareers(host)]);
+  const open = careers?.vacancies ?? [];
   return (
     <div className="sb-container max-w-4xl">
       <Heading heading={heading} intro={intro} />
+      {open.length > 0 && (
+        <ul className="mb-4 space-y-4">
+          {open.map((j) => (
+            <li key={j.id} className="sb-card sb-reveal flex flex-wrap items-center gap-4 p-6">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+                <Briefcase />
+              </span>
+              <span className="min-w-48 flex-1">
+                <span className="block text-lg font-bold">{j.title}</span>
+                <span className="sb-muted text-sm">
+                  {[j.department, j.location, j.closesOn ? `Apply by ${formatDate(j.closesOn)}` : null]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </span>
+              <a
+                href={`/jobs/${j.id}`}
+                aria-label={`View and apply: ${j.title}`}
+                className="sb-btn sb-btn-primary sb-focus"
+              >
+                View and apply
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {items.length === 0 ? (
-        <Empty text="There are no open positions right now. You are welcome to send us your CV through the contact page." />
+        open.length === 0 && (
+          <Empty text="There are no open positions right now. You are welcome to send us your CV through the contact page." />
+        )
       ) : (
         <ul className="space-y-4">
           {items.map((j) => (
