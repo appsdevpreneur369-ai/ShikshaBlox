@@ -1,0 +1,22 @@
+# Builds only the product website (apps/www) for production (indexable, canonical https://shikshablox.com).
+#   gcloud builds submit --project <project> --region asia-south1 --config infra/gcp/cloudbuild-www.yaml --substitutions=_TAG=<tag> .
+substitutions:
+  _REGION: asia-south1
+  _REPO: shikshablox
+  _TAG: latest
+  _WWW_URL: https://shikshablox.com
+  # The demo school and Studio still run on their Cloud Run URLs.
+  _DEMO_URL: https://greenfield-914241661718.asia-south1.run.app
+  _STUDIO_URL: https://shikshablox-studio-914241661718.asia-south1.run.app
+options:
+  env: ["DOCKER_BUILDKIT=1"]
+steps:
+  - id: www
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "infra/docker/next.Dockerfile", "--build-arg", "APP=www",
+           "--build-arg", "SB_WWW_SITE_URL=${_WWW_URL}", "--build-arg", "SB_WWW_NOINDEX=false",
+           "--build-arg", "SB_WWW_DEMO_URL=${_DEMO_URL}", "--build-arg", "SB_WWW_STUDIO_URL=${_STUDIO_URL}",
+           "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/www-prod:${_TAG}", "."]
+images:
+  - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/www-prod:${_TAG}"
+timeout: 1200s

@@ -1,0 +1,210 @@
+# ShikshaBlox: School ERP (CLAUDE.md)
+
+Multi-tenant, modular School ERP and school website platform by Aurora Blossom, for Indian schools (small and
+medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
+`docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
+
+**Last updated: 2026-11-30** (16 of 46 modules on `main`). Update the module tables below whenever a module changes.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Java 21, Spring Boot 3.5.16, Spring Modulith 1.4.14, Spring Security (JWT), Spring JDBC (`JdbcClient`, no JPA), virtual threads |
+| Database | PostgreSQL 16 with Row-Level Security; Flyway migrations |
+| Other backend libs | springdoc-openapi 2.10, AWS SDK v2 (S3), Google Cloud Storage, BouncyCastle (Argon2), json-schema-validator, OWASP HTML sanitizer |
+| Frontend | Next.js 16.4.6 (App Router), React 19, TypeScript 5.9, Tailwind CSS 4, lucide-react |
+| Monorepo | pnpm 10 workspace (Node 22+), Prettier, ESLint 9, Vitest 4 |
+| Tests | JUnit 5 + Spring Modulith tests, Testcontainers (needs Docker), Playwright + axe |
+| Build / format | Maven (`backend/mvnw`), Spotless (google-java-format) |
+| Local stack | Docker Compose: postgres, redis, minio, mailpit, backend, site, admin, Caddy |
+| Cloud | Google Cloud Run, Cloud SQL, Cloud Storage, Secret Manager, Cloud Build, Artifact Registry; Firebase Hosting (product website) |
+
+## Repository layout
+
+```
+backend/                 Spring Boot modular monolith (com.shikshablox)
+  platform/*             tenancy, identity, entitlement, config, audit, files, consent, notification, shared
+  modules/*              one package per product module
+  seed/                  demo data seeders (fictional schools), ordered with @Order
+  resources/db/migration Flyway V2026_MM_DD_NNNN__name.sql
+apps/site                Public school websites + parent portal (multi-tenant by host), port 3000
+apps/admin               ShikshaBlox Studio (staff app + CMS), port 3001
+apps/www                 shikshablox.com product website (static), port 3002
+packages/ui              design system + CSS tokens (--sb-*)
+packages/blocks          page block schemas (zod -> JSON Schema, shared with backend)
+packages/api-client      TypeScript client generated from docs/api/openapi.json
+packages/config          shared tsconfig / ESLint
+infra/                   Caddy, Postgres/MinIO init, Next.js Dockerfile, gcp/ deploy scripts
+scripts/                 helper scripts, incl. local-stack/ (testing without Docker)
+e2e/                     Playwright specs and per-module staging check scripts (*-check.mjs)
+docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress notes
+```
+
+## Architecture
+
+- **Modular monolith** (ADR 0001). Modules are declared with `@ApplicationModule` in `package-info.java`;
+  `ModularityTests` fails on illegal dependencies. Cross-module Java calls go through the other module's public
+  top-level package. Note: student-facing modules read SIS tables (`student`, `class_section`,
+  `student_enrolment`, `guardian`) directly in SQL, although ADR 0001 asks for table ownership.
+- **Tenancy** (ADR 0002). Every tenant table has `organization_id` and `ENABLE` + `FORCE ROW LEVEL SECURITY`
+  with `organization_id = sb_current_org() OR sb_is_system()`. Runtime DB role `sb_app` cannot bypass RLS;
+  `sb_owner` runs Flyway. `TenantContext` sets the DB session variables on every connection checkout. The
+  tenant is resolved server-side only (Host header for public pages, JWT membership for staff).
+- **Auth** (ADR 0005). 15-minute JWT access + rotating refresh tokens in httpOnly SameSite=Strict cookies held by
+  the Studio server (BFF). Email+password or email OTP; TOTP MFA for platform admins. Permissions are re-read
+  from the DB on each request. Rate limits are in memory (single API instance).
+- **Entitlements** (ADR 0007). `module_catalogue` + `plan` (WEB_FREE, WEB_PRO, LITE, STANDARD, GLOBAL) produce
+  per-school `entitlement` rows. Services call `entitlements.requireModule(CODE)` / `hasModule(CODE)`.
+- **Audit**: append-only `audit_log`, written through `AuditService`.
+- **Files** (ADR 0006): private and public buckets, type detected from file signature, images re-encoded to WebP.
+- **Studio -> API**: client components call `sb()` (`apps/admin/src/lib/studio.ts`) -> `/api/backend/*` bridge ->
+  `/api/admin/v1/*`. Writes need the `X-Studio: 1` header.
+- **Parent portal**: phone + PIN accounts; `apps/site/src/app/api/portal/[...path]/route.ts` is an allow-list
+  bridge to `/api/public/v1/portal/*` (token in an httpOnly cookie, writes need `X-Portal: 1`).
+- **Site rendering** (ADR 0003): `apps/site/src/proxy.ts` rewrites to `/h/<host>/<path>`; ISR with signed
+  on-demand revalidation.
+- **Product website** (ADR 0008): static; the demo form posts to the public enquiry API as tenant `sb-sales`.
+
+## Roles and permissions
+
+`platform/identity/Role.java`, `Permission.java`. Roles: PLATFORM_SUPER_ADMIN, SCHOOL_ADMIN, CONTENT_APPROVER,
+CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL.
+
+## Modules done (coded, on `main`, deployed to staging)
+
+Depth built: small and medium school. International depth is not started.
+
+### Platform foundations
+Tenancy + RLS, identity/auth/MFA, entitlements, config hierarchy, audit log, media/storage, consent,
+email notification (no SMTP on staging).
+
+### Front door & engagement
+
+| ID | Module | Package | Flyway | Studio | Public site / portal | Staging check (`e2e/`) |
+|---|---|---|---|---|---|---|
+| M01 | School Website & CMS | `website` | 0004, 0005 | Pages, Content, Media, Enquiries, Design | school site, preview | `tests/cms.spec.ts`, `site-audit.mjs` |
+| M02 | Disclosure & compliance calendar | `disclosure` | 0008 | Compliance | disclosure pages | `compliance-check.mjs` |
+| M03 | Admissions CRM + online applications | `admissions` | 0006, 0007 | Admissions | `/apply` | `applications-check.mjs`, `assignment-check.mjs` |
+| M43 | Front office | `frontoffice` | 0009 | Front office | — | `front-office-check.mjs` |
+| M26 | PTM, helpdesk, surveys | `engagement` | 0010 | Parents | `/ptm`, `/help`, `/survey/<slug>` | `engagement-check.mjs` |
+| M13 | Communication hub | `comms` | 0011 | Messages | `/c/<token>` | `comms-check.mjs` |
+| M12 | Parent portal | `portal` | 0013 | Students > Guardians | `/parent`, `/parent/setup` | `portal-check.mjs` |
+
+### Student & academic core
+
+| ID | Module | Package | Flyway | Studio | Portal / public | Staging check |
+|---|---|---|---|---|---|---|
+| M04 | Student information system | `sis` | 0012 | Students | children cards | `sis-check.mjs` |
+| M07 | Attendance & leave | `attendance` | 0014 | Attendance | attendance, leave | `attendance-check.mjs` |
+| M11 | Exams & report cards | `exams` | 0015 | Exams, print pages | results | `exams-check.mjs` |
+| M32 | Certificates | `certificates` | 0016 | Certificates | requests, `/verify/<code>` | `certificates-check.mjs` |
+| M10 | Homework | `homework` | 0017 | Homework | hand-in | `homework-check.mjs` |
+| M08 | Timetable & substitutions | `timetable` | 0018 | Timetable | timetable | `timetable-check.mjs` |
+| M09 | Curriculum & lesson plans | `curriculum` | 0019 | Curriculum | — | `curriculum-check.mjs` |
+| M31 | Early years | `earlyyears` | 0020 | Early years | "Today at school" | `early-years-check.mjs` |
+| M45 | External exam entries (Standard/Global) | `externalexams` | 0021 | Board entries | "Board & external exams" | `external-exams-check.mjs` |
+
+Latest staging release: v49 (M45), staging check passed and merged on 2026-11-30.
+
+### Product website
+`apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
+
+## Not built yet
+
+- International: M38 International Programmes, M37 University counselling, M25 Alumni.
+- Finance & admin: M06 Fees & finance, M21 Procurement & inventory, M22 Accounting & payroll, M46 School store.
+- People: M05 Staff & HR, M39 Recruitment (stub package only), M40 Staff appraisal.
+- Welfare & safety: M15 Gate & visitor, M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
+- Campus: M14 Transport, M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
+  M41 Facilities, M42 IT assets, M44 Digital ID cards.
+- Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
+
+Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
+**Next: M06 Fees & Finance** (decided 2026-11-30). M38 International Programmes is parked until last, unless another
+module depends on it.
+
+Test-mode placeholders the owner is arranging (do not treat as blockers): WhatsApp Business + DLT SMS (comms runs
+in TEST provider mode), certificate e-sign, QR/RFID/biometric attendance, question bank / OMR / seating / HPC.
+
+## Adding a module (checklist)
+
+1. Package `modules/<name>` with `package-info.java` (`@ApplicationModule`), service, controller.
+2. Flyway migration: tables with RLS policies, `module_catalogue` row, plan entitlements, backfill for existing
+   schools. Use `AS` when a column alias is a Postgres keyword (for example `DAY`).
+3. Permission/role changes in `platform/identity` if needed.
+4. Studio route `apps/admin/src/app/(studio)/<route>/{page.tsx,<route>-page.tsx}`; nav item in
+   `(studio)/layout.tsx`; labels in `(studio)/plan/page.tsx` (`FEATURE_LABEL`, `MODULE_LABEL`).
+5. Parent portal: API in `modules/portal`, add the path to the allow-list route, section in `Portal.tsx`.
+6. Greenfield demo seeder in `seed/` (idempotent, tolerates partial runs).
+7. Unit tests; `e2e/<name>-check.mjs` that cleans up after itself.
+8. Branch `feat/mNN-name`, deploy to staging, run the check, then merge to `main`.
+
+## Commands
+
+```powershell
+cd backend; .\mvnw spotless:apply      # format Java
+cd backend; .\mvnw test                # unit + modularity tests (no Docker needed)
+cd backend; .\mvnw verify              # adds Testcontainers integration tests (Docker)
+pnpm lint; pnpm typecheck; pnpm test; pnpm build
+docker compose up --build              # full local stack (see README.md)
+```
+
+Docker is not running on the development machine, so `*IT` tests fail there; run
+`.\mvnw test "-Dtest=!*IT" "-Dsurefire.failIfNoSpecifiedTests=false"`. To exercise migrations, seed data and the
+`e2e/*-check.mjs` scripts before deploying, use the Docker-free stack in `scripts/local-stack/README.md`.
+
+## Environments
+
+GCP project `project-87cd233e-951b-43e4-886` (display name "ShikshaBlox"), region `asia-south1`. gcloud's default
+project belongs to another product (ClinicFlow): **always pass `--project`, never touch that project.**
+
+| What | Cloud Run service / URL |
+|---|---|
+| Production product website | `shikshablox-web` -> https://shikshablox.com (Firebase Hosting rewrite) |
+| API | https://shikshablox-api-914241661718.asia-south1.run.app |
+| Studio | https://shikshablox-studio-914241661718.asia-south1.run.app |
+| Greenfield demo school | https://greenfield-914241661718.asia-south1.run.app |
+| First customer site | https://moriah-914241661718.asia-south1.run.app |
+| Staging product website | https://shikshablox-www-914241661718.asia-south1.run.app (noindex) |
+
+**The staging API and database (`sb-staging-pg`) also serve production lead capture from shikshablox.com.** A
+staging backend deploy affects the live demo form, and deleting that database breaks it.
+
+```bash
+# Staging (Git Bash)
+gcloud builds submit --project <project> --region asia-south1 --config infra/gcp/cloudbuild.yaml --substitutions=_TAG=vN .
+TAG=vN ONLY=api bash infra/gcp/deploy-staging.sh      # also: site | demo | studio | www
+
+# Module check on staging (run by the owner: it reads the demo sign-in value from Secret Manager)
+node e2e/staging-check.mjs <module>
+
+# Production website
+gcloud builds submit --project <project> --region asia-south1 --config infra/gcp/cloudbuild-www.yaml --substitutions=_TAG=prodN .
+TAG=prodN bash infra/gcp/deploy-www-prod.sh
+python -I infra/gcp/publish-www.py                    # required: releases and clears the CDN cache
+```
+
+The demo password is in Secret Manager (`seed-password`). Never commit secrets. Demo users are
+`<role>@greenfield.test`; the demo parent is seeded by `DemoPortalSeeder`.
+
+## Gotchas
+
+- Never call `TenantContext.callAsSystem/runAsSystem` inside a transaction (it throws). RLS already lets a school
+  read its own staff and role rows.
+- `JdbcClient ... .query(mapper).optional()` with a mapper returning null gives an empty Optional.
+- Studio `inputCls` includes `w-full`; width overrides need the `!` suffix (`w-auto!`).
+- This Next.js version differs from older docs: see `apps/*/AGENTS.md` and `node_modules/next/dist/docs/`.
+- Parent portal setup is rate limited (10 per 15 minutes per IP); back-to-back checks can trip it.
+- Git Bash rewrites `/path` arguments: prefix `MSYS_NO_PATHCONV=1`.
+- Tailwind v4: custom component CSS belongs in `@layer components`.
+- JDK HttpClient must use HTTP/1.1 to call Next.js.
+
+## Rules from the product owner
+
+- shikshablox.com shows no release dates, roadmap, "pre-book" or "coming soon", and no real school's name or
+  photos (use the fictional Greenfield Demo School). `e2e/tests/www.spec.ts` enforces this.
+- Keep infrastructure spend minimal; ask before creating anything that bills. Prices must stay margin-positive.
+- Test on phones and desktops before calling something ready.
+- Git: `main` on GitHub `appsdevpreneur369-ai/ShikshaBlox`; feature commits use the author
+  `ShikshaBlox Dev <dev@shikshablox.local>`.
