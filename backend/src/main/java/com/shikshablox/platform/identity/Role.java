@@ -14,6 +14,9 @@ import static com.shikshablox.platform.identity.Permission.CURRICULUM_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ENGAGEMENT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ENQUIRY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.EXAMS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.FEES_APPROVE;
+import static com.shikshablox.platform.identity.Permission.FEES_COLLECT;
+import static com.shikshablox.platform.identity.Permission.FEES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.FRONT_OFFICE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
@@ -53,6 +56,9 @@ public enum Role {
           HOMEWORK_POST,
           TIMETABLE_MANAGE,
           CURRICULUM_MANAGE,
+          FEES_COLLECT,
+          FEES_MANAGE,
+          FEES_APPROVE,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
       false,
@@ -76,6 +82,9 @@ public enum Role {
           HOMEWORK_POST,
           TIMETABLE_MANAGE,
           CURRICULUM_MANAGE,
+          FEES_COLLECT,
+          FEES_MANAGE,
+          FEES_APPROVE,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
   CONTENT_EDITOR(false, EnumSet.of(CONTENT_EDIT, CONTENT_VIEW)),
@@ -90,7 +99,9 @@ public enum Role {
   /** Exam cell / exams officer: exams, marks moderation, publishing, report cards. */
   EXAM_CELL(
       false,
-      EnumSet.of(EXAMS_MANAGE, MARKS_ENTER, TIMETABLE_MANAGE, CURRICULUM_MANAGE, CONTENT_VIEW));
+      EnumSet.of(EXAMS_MANAGE, MARKS_ENTER, TIMETABLE_MANAGE, CURRICULUM_MANAGE, CONTENT_VIEW)),
+  /** Accounts office: fee plans, collection and reports; approvals stay with the school admin. */
+  ACCOUNTANT(false, EnumSet.of(FEES_COLLECT, FEES_MANAGE, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

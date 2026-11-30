@@ -324,6 +324,7 @@ export function ParentPortal() {
   const [timetables, setTimetables] = useState<ChildTt[]>([]);
   const [early, setEarly] = useState<EyFeed[]>([]);
   const [boards, setBoards] = useState<BoardChild[]>([]);
+  const [fees, setFees] = useState<FeeChild[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -334,7 +335,7 @@ export function ParentPortal() {
       return;
     }
     setMe(r.data!);
-    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be] = await Promise.all([
+    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe] = await Promise.all([
       call<Circular[]>("circulars"),
       call<Req[]>("requests"),
       call<Ptm[]>("ptm"),
@@ -347,7 +348,9 @@ export function ParentPortal() {
       call<ChildTt[]>("timetable"),
       call<EyFeed[]>("early-years"),
       call<BoardChild[]>("board-exams"),
+      call<FeeChild[]>("fees"),
     ]);
+    setFees(fe.data ?? []);
     setBoards(be.data ?? []);
     setEarly(ey.data ?? []);
     setTimetables(tt.data ?? []);
@@ -438,6 +441,8 @@ export function ParentPortal() {
           </ul>
         )}
       </section>
+
+      {fees.length > 0 && <FeesSection items={fees} />}
 
       {early.length > 0 && <EarlyYearsSection items={early} />}
 
@@ -1385,6 +1390,122 @@ function EarlyYearsSection({ items }: { items: EyFeed[] }) {
               Also allowed to collect:{" "}
               {c.pickups.map((p) => `${p.name}${p.relation ? ` (${p.relation})` : ""}`).join(", ")}
             </p>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+type FeeChild = {
+  studentId: string;
+  name: string;
+  fees: {
+    duePaise: number;
+    overduePaise: number;
+    upiLink?: string | null;
+    unpaid: {
+      id: string;
+      head: string;
+      label: string;
+      dueDate: string;
+      balancePaise: number;
+      overdue: boolean;
+      lateFeeNowPaise: number;
+    }[];
+    receipts: {
+      id: string;
+      receiptNo: string;
+      paidOn: string;
+      mode: string;
+      amountPaise: number;
+      refundedPaise: number;
+      lines: { head: string; label: string; amountPaise: number }[];
+    }[];
+  };
+};
+const money = (paise: number) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: paise % 100 ? 2 : 0,
+  }).format(paise / 100);
+
+function FeesSection({ items }: { items: FeeChild[] }) {
+  return (
+    <section aria-labelledby="fees" className="grid gap-3">
+      <h3 id="fees" className="text-lg font-bold">
+        Fees
+      </h3>
+      {items.map(({ studentId, name, fees }) => (
+        <div key={studentId} className="sb-card grid gap-3 p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="font-bold">{name}</p>
+            <p className="text-sm font-semibold">
+              {fees.duePaise === 0 ? "Nothing to pay" : `${money(fees.duePaise)} to pay`}
+            </p>
+          </div>
+          {fees.overduePaise > 0 && (
+            <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              {money(fees.overduePaise)} is past its due date.
+            </p>
+          )}
+          {fees.unpaid.length > 0 && (
+            <ul className="divide-y divide-black/5 text-sm">
+              {fees.unpaid.map((c) => (
+                <li key={c.id} className="flex flex-wrap justify-between gap-x-3 py-2">
+                  <span className="min-w-[10rem] flex-1">
+                    <span className="block font-medium">{c.label}</span>
+                    <span className="sb-muted text-xs">
+                      {c.head} · due {dateLong(c.dueDate)}
+                      {c.overdue ? " · overdue" : ""}
+                      {c.lateFeeNowPaise > 0
+                        ? ` · late fee ${money(c.lateFeeNowPaise)} may apply`
+                        : ""}
+                    </span>
+                  </span>
+                  <span className="font-semibold tabular-nums">{money(c.balancePaise)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {fees.upiLink && fees.duePaise > 0 && (
+            <div>
+              <a href={fees.upiLink} className="sb-btn sb-btn-primary sb-focus inline-flex">
+                Pay {money(fees.overduePaise || fees.duePaise)} by UPI
+              </a>
+              <p className="sb-muted mt-1.5 text-xs">
+                Opens your UPI app on a phone. The school checks the payment and then issues the
+                receipt, so it can take a little while to show here.
+              </p>
+            </div>
+          )}
+          {fees.receipts.length > 0 && (
+            <details>
+              <summary className="cursor-pointer text-sm font-semibold">
+                Receipts ({fees.receipts.length})
+              </summary>
+              <ul className="mt-2 grid gap-2 text-sm">
+                {fees.receipts.map((r) => (
+                  <li key={r.id} className="rounded-xl bg-black/[0.03] px-3 py-2">
+                    <p className="font-medium">
+                      {r.receiptNo} · {money(r.amountPaise)}
+                    </p>
+                    <p className="sb-muted text-xs">
+                      {dateLong(r.paidOn)} · {r.mode}
+                      {r.refundedPaise > 0 ? ` · ${money(r.refundedPaise)} refunded` : ""}
+                    </p>
+                    <ul className="sb-muted text-xs">
+                      {r.lines.map((l, i) => (
+                        <li key={i}>
+                          {l.label} ({l.head}): {money(l.amountPaise)}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </div>
       ))}

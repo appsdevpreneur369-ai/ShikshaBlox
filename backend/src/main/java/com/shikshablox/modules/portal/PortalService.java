@@ -8,6 +8,7 @@ import com.shikshablox.modules.comms.CommsService;
 import com.shikshablox.modules.earlyyears.EarlyYearsService;
 import com.shikshablox.modules.exams.ReportService;
 import com.shikshablox.modules.externalexams.ExternalExamService;
+import com.shikshablox.modules.fees.PaymentService;
 import com.shikshablox.modules.homework.HomeworkService;
 import com.shikshablox.modules.timetable.TimetableService;
 import com.shikshablox.platform.audit.AuditService;
@@ -127,6 +128,7 @@ public class PortalService {
   private final TimetableService timetable;
   private final EarlyYearsService earlyYears;
   private final ExternalExamService externalExams;
+  private final PaymentService fees;
   private final String dummyHash;
 
   PortalService(
@@ -146,7 +148,8 @@ public class PortalService {
       HomeworkService homework,
       TimetableService timetable,
       EarlyYearsService earlyYears,
-      ExternalExamService externalExams) {
+      ExternalExamService externalExams,
+      PaymentService fees) {
     this.resolver = resolver;
     this.jdbc = jdbc;
     this.tx = tx;
@@ -164,6 +167,7 @@ public class PortalService {
     this.timetable = timetable;
     this.earlyYears = earlyYears;
     this.externalExams = externalExams;
+    this.fees = fees;
     this.dummyHash = passwords.encode("no-account-" + token(8));
   }
 
@@ -558,6 +562,20 @@ public class PortalService {
             children(c.guardianId()).stream()
                 .map(ch -> new BoardEntries(ch.id(), ch.name(), externalExams.forStudent(ch.id())))
                 .filter(b -> !b.entries().isEmpty())
+                .toList());
+  }
+
+  public record ChildFees(UUID studentId, String name, PaymentService.FamilyView fees) {}
+
+  /** Fees of each child (children without any are left out). */
+  public List<ChildFees> fees(String host, String token) {
+    return asParent(
+        host,
+        token,
+        c ->
+            children(c.guardianId()).stream()
+                .map(ch -> new ChildFees(ch.id(), ch.name(), fees.familyView(ch.id())))
+                .filter(f -> f.fees() != null)
                 .toList());
   }
 

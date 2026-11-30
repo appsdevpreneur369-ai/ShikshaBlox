@@ -116,6 +116,15 @@ const FEATURE_LABEL: Record<string, string> = {
   entries: "Board registration & candidate lists",
   entry_file: "Entry file download",
   results_import: "Roll number & results import",
+  fee_plans: "Fee heads & class plans",
+  collection: "Counter collection & receipts",
+  dues_reminders: "Dues list & reminders",
+  upi_link: "UPI payment link",
+  late_fees: "Late fee rules",
+  concessions: "Concessions with approval",
+  refunds: "Refunds with approval",
+  cashier_closing: "Cashier day closing",
+  accounting_export: "Accounting export",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -137,6 +146,7 @@ const MODULE_LABEL: Record<string, string> = {
   CURRICULUM: "Curriculum & lesson plans",
   EARLY_YEARS: "Early years",
   EXTERNAL_EXAMS: "Board exam entries",
+  FEES: "Fees & finance",
 };
 
 function formatValue(key: string, value: number) {

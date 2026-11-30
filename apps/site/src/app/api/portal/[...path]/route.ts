@@ -17,6 +17,7 @@ const READS = new Set([
   "timetable",
   "early-years",
   "board-exams",
+  "fees",
 ]);
 const HW_FILE = /^homework\/files\/[0-9a-f-]{36}$/;
 const CERT = /^certificates\/[0-9a-f-]{36}$/;
