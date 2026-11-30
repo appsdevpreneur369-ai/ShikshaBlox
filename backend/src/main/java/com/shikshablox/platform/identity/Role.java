@@ -21,6 +21,8 @@ import static com.shikshablox.platform.identity.Permission.FRONT_OFFICE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
+import static com.shikshablox.platform.identity.Permission.PAYROLL_APPROVE;
+import static com.shikshablox.platform.identity.Permission.PAYROLL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.PLATFORM_MANAGE;
 import static com.shikshablox.platform.identity.Permission.SCHOOL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.STAFF_SELF;
@@ -62,6 +64,8 @@ public enum Role {
           FEES_MANAGE,
           FEES_APPROVE,
           HR_MANAGE,
+          PAYROLL_MANAGE,
+          PAYROLL_APPROVE,
           STAFF_SELF,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
@@ -90,6 +94,8 @@ public enum Role {
           FEES_MANAGE,
           FEES_APPROVE,
           HR_MANAGE,
+          PAYROLL_MANAGE,
+          PAYROLL_APPROVE,
           STAFF_SELF,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
@@ -115,10 +121,14 @@ public enum Role {
           TIMETABLE_MANAGE,
           CURRICULUM_MANAGE,
           CONTENT_VIEW)),
-  /** Accounts office: fee plans, collection and reports; approvals stay with the school admin. */
-  ACCOUNTANT(false, EnumSet.of(STAFF_SELF, FEES_COLLECT, FEES_MANAGE, CONTENT_VIEW)),
-  /** HR office: staff records, attendance and leave. */
-  HR_MANAGER(false, EnumSet.of(HR_MANAGE, STAFF_SELF, CONTENT_VIEW));
+  /**
+   * Accounts office: fee plans, collection, payroll preparation and reports; approvals stay with
+   * the school admin.
+   */
+  ACCOUNTANT(
+      false, EnumSet.of(STAFF_SELF, FEES_COLLECT, FEES_MANAGE, PAYROLL_MANAGE, CONTENT_VIEW)),
+  /** HR office: staff records, attendance, leave and payroll preparation. */
+  HR_MANAGER(false, EnumSet.of(HR_MANAGE, PAYROLL_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

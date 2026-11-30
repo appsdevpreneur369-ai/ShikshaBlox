@@ -133,6 +133,13 @@ const FEATURE_LABEL: Record<string, string> = {
   verifications: "Verification checks with expiry",
   leave_substitutions: "Leave feeds substitutions",
   payroll_inputs: "Payroll inputs export",
+  salary_structures: "Salary structures",
+  payroll_runs: "Monthly pay runs with approval",
+  payslips: "Payslips",
+  statutory_deductions: "PF, ESI, professional tax & TDS",
+  tax_statement: "Annual salary & tax statement",
+  bank_advice: "Bank transfer list",
+  payroll_journal: "Accounts journal",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -156,6 +163,7 @@ const MODULE_LABEL: Record<string, string> = {
   EXTERNAL_EXAMS: "Board exam entries",
   FEES: "Fees & finance",
   STAFF_HR: "Staff & HR",
+  PAYROLL: "Payroll",
 };
 
 function formatValue(key: string, value: number) {

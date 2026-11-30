@@ -1,0 +1,109 @@
+# Pending testing (owner's tasks)
+
+Testing that needs you, one section per module. Test in this order: each module is built on top of the one before it.
+
+**How to record a result:** tick the box and add the date, or paste the output to Claude. A module is merged into
+`main` only after its staging check passes. Until then it stays on its own branch (each branch includes the ones
+before it).
+
+## Status at a glance
+
+| # | Module | Branch | Automated staging check | Your walkthrough | Merged to `main` |
+|---|---|---|---|---|---|
+| 1 | M05 Staff & HR | `feat/m05-staff-hr` | [ ] | [ ] | [ ] |
+| 2 | M22 Payroll | `feat/m22-payroll` | [ ] | [ ] | [ ] |
+
+Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
+
+## Before you start
+
+- Run commands from the repository folder `D:\ShikshaBlox-Schools-ERP` (type them in Claude Code with a leading `!`).
+- The checks read the demo password from Secret Manager with your gcloud sign-in. They never print it.
+- Each check creates its own test records and removes them at the end.
+- Staging Studio: https://shikshablox-studio-914241661718.asia-south1.run.app
+- Parent portal (Greenfield Demo School): https://greenfield-914241661718.asia-south1.run.app/parent
+- Sign in as `<role>@greenfield.test` with the usual demo password.
+- The first page can take a few seconds while staging wakes up.
+
+---
+
+## 1. M05 Staff & HR
+
+### Automated check
+
+```
+node e2e/staging-check.mjs staff
+```
+
+Expected last line: `All checks passed.`
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `hr@greenfield.test` | Open **Staff** > **Staff list**, open a person | Details, qualifications, documents, verifications, leave this year |
+| `hr@greenfield.test` | Add a staff member without a sign-in, upload a small document, download it | Employee code is given automatically; download works |
+| `hr@greenfield.test` | **Register & alerts** | Alerts for the sample driver (verification and contract expiring) and attendant (training pending); monthly register and CSV download |
+| `hr@greenfield.test` | **Attendance**: mark yesterday, save | Marks stay after reload |
+| `teacher@greenfield.test` (phone) | **My work**: apply for casual leave next week | Shows as waiting; balance shows "waiting" |
+| `hr@greenfield.test` | **Leave**: approve it | Balance reduces; the teacher shows as away for those dates under Timetable substitutions |
+| `hr@greenfield.test` | Apply for your own leave, then try to approve it | You cannot approve your own leave |
+
+### Phone check-in with a real phone (optional)
+
+The demo school location is a made-up point, so check-in is refused until you set yours.
+
+1. On your phone, sign in as `hr@greenfield.test` > **Staff** > **HR setup** > **Use where I am now** > **Save settings**.
+2. Sign in as `teacher@greenfield.test` > **My work** > **Check in**, allow location, then **Check out**.
+
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 2. M22 Payroll
+
+### Automated check
+
+```
+node e2e/staging-check.mjs payroll
+```
+
+Expected last line: `All checks passed.`
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes)
+
+The demo school has sample salaries and made-up bank details, and last month already approved and paid.
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `accounts@greenfield.test` | **Payroll** > **Salaries**, open a person, change basic pay, **Estimate TDS**, save | Gross updates; history shows the new month |
+| `accounts@greenfield.test` | **Pay runs**: start this month | Payslips are calculated; notices list anything missing |
+| `accounts@greenfield.test` | On one person, **Change this month**: add a bonus, then loss of pay days | Figures recalculate each time |
+| `accounts@greenfield.test` | Try to approve | No approve button: only the school administrator approves |
+| `admin@greenfield.test` | Open the month, **Approve month** | Month locks; bank list, PF, ESI and journal downloads appear |
+| `admin@greenfield.test` | Open a **Payslip** and print it to PDF | Fits one page; amounts and words match |
+| `admin@greenfield.test` | **Mark paid**, then **Financial year** > a **Statement** | Month shows as paid; statement totals the approved months |
+| `teacher@greenfield.test` (phone) | **My work** > **My payslips** | Only their own payslips |
+| `admin@greenfield.test` | Afterwards: remove the payment record, reopen and delete this month's test run | Back to how you started |
+
+### Please have an accountant confirm
+
+These are starting values built into the software, **not verified legal advice**. A school must check them before real use
+(Payroll > Payroll setup):
+
+- [ ] Provident fund: 12% + 12% (8.33% of it pension), wage ceiling 15,000 rupees. Administration and insurance charges
+      are not calculated.
+- [ ] ESI: 0.75% + 3.25%, covered up to 21,000 rupees a month, rounded up to the next rupee.
+- [ ] Professional tax: the demo bands (nil to 15,000; 150 to 20,000; 200 above) are an example for one state only.
+- [ ] Income tax estimate: new regime slabs from nil up to 4 lakh to 30% above 24 lakh, standard deduction 75,000,
+      rebate up to 12 lakh, cess 4%. Surcharge and the old regime are not covered.
+- [ ] The effect of the new labour codes on what counts as "wages" for PF and gratuity.
+- [ ] Your bank's upload format and the PF / ESI portal formats (the downloads are plain spreadsheets).
+
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:

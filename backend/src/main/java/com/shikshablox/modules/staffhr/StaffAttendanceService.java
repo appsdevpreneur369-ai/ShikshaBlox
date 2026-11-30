@@ -77,6 +77,18 @@ public class StaffAttendanceService {
 
   public record Register(String month, int workingDays, List<RegisterRow> rows) {}
 
+  /** A person's month as payroll needs it: days employed and loss of pay from the register. */
+  public record PayrollDays(
+      UUID staffId,
+      String employeeCode,
+      String name,
+      String designation,
+      int employedDays,
+      int workingDays,
+      int employedWorkingDays,
+      BigDecimal lossOfPay,
+      int unmarked) {}
+
   private final JdbcClient jdbc;
   private final TransactionTemplate tx;
   private final AuditService audit;
@@ -381,6 +393,42 @@ public class StaffAttendanceService {
                   m.lossOfPay()));
         });
     return new Register(ym.toString(), working.size(), rows);
+  }
+
+  /**
+   * Everyone employed at any time in a month. Loss of pay and unmarked days count up to today; the
+   * days employed and the working days cover the whole month.
+   */
+  public List<PayrollDays> payrollDays(YearMonth month) {
+    Map<UUID, RegisterRow> marked = new HashMap<>();
+    register(month.toString()).rows().forEach(r -> marked.put(r.staffId(), r));
+    LocalDate from = month.atDay(1);
+    LocalDate to = month.atEndOfMonth();
+    List<LocalDate> working =
+        HrRules.workingDays(from, to, support.settings().weeklyOffs(), support.holidays(from, to));
+    return jdbc.sql(
+            "select id, employee_code, name, designation, join_date, exit_date from staff"
+                + " where (join_date is null or join_date <= ?) and (exit_date is null or exit_date >= ?) order by name")
+        .params(to, from)
+        .query((rs, i) -> {
+          UUID id = rs.getObject(1, UUID.class);
+          LocalDate joined = rs.getObject(5, LocalDate.class);
+          LocalDate left = rs.getObject(6, LocalDate.class);
+          LocalDate first = joined == null || joined.isBefore(from) ? from : joined;
+          LocalDate last = left == null || left.isAfter(to) ? to : left;
+          RegisterRow row = marked.get(id);
+          return new PayrollDays(
+              id,
+              rs.getString(2),
+              rs.getString(3),
+              rs.getString(4),
+              (int) java.time.temporal.ChronoUnit.DAYS.between(first, last) + 1,
+              working.size(),
+              (int) working.stream().filter(d -> !d.isBefore(first) && !d.isAfter(last)).count(),
+              row == null ? BigDecimal.ZERO : row.lossOfPay(),
+              row == null ? 0 : row.unmarked());
+        })
+        .list();
   }
 
   /** The register as a spreadsheet: the attendance and leave inputs for payroll. */

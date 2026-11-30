@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05 built on a branch). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05 and M22 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -123,11 +123,14 @@ after the grace days. Concessions apply only to unpaid money.
 Not in M06 yet: online payment gateway and auto-reconciliation (UPI payments are confirmed by staff), split
 settlement, GST, TC / report-card holds for dues, Tally XML (CSV export only), deposits, multi-currency (international).
 
-### Built, awaiting the staging check (branch `feat/m05-staff-hr`)
+### Built, awaiting the owner's staging check
+
+Branches are stacked (each contains the ones before it); merge each into `main` when its check passes. Owner's testing
+tasks: `docs/PENDING-TESTING.md`. On 2026-11-30 the owner approved building further modules before testing.
 
 | ID | Module | Package | Flyway | Studio | Check |
 |---|---|---|---|---|---|
-| M05 | Staff & HR (Standard/Global) | `staffhr` | V2026_11_30_0023 | Staff (`/staff`), My leave (`/my-work`) | `staff-check.mjs` |
+| M05 | Staff & HR (Standard/Global) | `staffhr` | V2026_11_30_0023 | Staff (`/staff`), My work (`/my-work`) | `staff-check.mjs` |
 
 Permissions `hr:manage` (HR office, school admin) and `staff:self` (every school role except VIEWER). Staff records
 may or may not be linked to a Studio sign-in. Approved full-day leave marks a teacher away in the timetable. The
@@ -137,13 +140,22 @@ location with the school's (it can be faked; biometrics are not connected). Lite
 
 Not in M05 yet: biometric devices, geofence anti-spoofing, expat visas/permits (international), appraisal (M40).
 
+**M22 Payroll** (Standard/Global): package `payroll`, `V2026_11_30_0024`, Studio `/payroll`, `/print/payslip`,
+`/print/salary-statement`, "My payslips" on `/my-work`, check `payroll-check.mjs`. Needs M05 (calls
+`StaffAttendanceService.payrollDays`). Permissions `payroll:manage` (admin, accountant, HR) and `payroll:approve`
+(admin). Rules: paise; database triggers stop changes to payslips of approved months; approval requires confirmed
+statutory settings and unchanged figures; bank changes after approval are flagged; account numbers are never sent back
+to the screen in full. Statutory defaults are examples the school must confirm.
+Not in M22 yet: salary advances/loans, full-and-final settlement, gratuity, PF admin charges, old tax regime and
+surcharge, portal/bank upload formats, emailing payslips, expat pay (international).
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Finance & admin: M21 Procurement & inventory, M22 Accounting & payroll, M46 School store.
+- Finance & admin: M21 Procurement & inventory, M46 School store.
 - People: M39 Recruitment (stub package only), M40 Staff appraisal.
 - Welfare & safety: M15 Gate & visitor, M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
 - Campus: M14 Transport, M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,

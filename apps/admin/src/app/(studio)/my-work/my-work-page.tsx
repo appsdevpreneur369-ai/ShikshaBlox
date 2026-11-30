@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Badge, Btn, Card, Empty, Loading, PageHeader, useAction } from "@/components/kit";
 import { sb, StudioError } from "@/lib/studio";
 import { LeaveForm } from "../staff/leave-form";
+import { MyPayslips } from "./my-payslips";
 import { MARK_LABEL, clock, day, range, type Application, type Balance } from "../staff/types";
 
 type Me = {
@@ -68,7 +69,7 @@ export function MyWorkPage() {
   if (message)
     return (
       <div>
-        <PageHeader title="My attendance and leave" />
+        <PageHeader title="My work" />
         <Empty>{message}</Empty>
       </div>
     );
@@ -87,7 +88,7 @@ export function MyWorkPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="My attendance and leave"
+        title="My work"
         subtitle={`${me.name} · ${me.employeeCode}${me.designation ? ` · ${me.designation}` : ""}`}
       />
       <Card className="space-y-3">
@@ -203,6 +204,7 @@ export function MyWorkPage() {
           )}
         </>
       )}
+      <MyPayslips />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <h2 className="mb-2 font-semibold">Last 30 days</h2>

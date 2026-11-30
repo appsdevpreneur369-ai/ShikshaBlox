@@ -37,7 +37,9 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/early-years", label: "Early years" });
     if (permissions.includes("hr:manage")) items.push({ href: "/staff", label: "Staff" });
     if (permissions.includes("staff:self"))
-      items.push({ href: "/my-work", label: "My leave" });
+      items.push({ href: "/my-work", label: "My work" });
+    if (permissions.includes("payroll:manage"))
+      items.push({ href: "/payroll", label: "Payroll" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))

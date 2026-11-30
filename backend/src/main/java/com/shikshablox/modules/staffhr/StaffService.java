@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
@@ -601,17 +602,25 @@ public class StaffService {
           "has_history",
           "There is attendance or leave for this person. Record that they left instead.");
     }
-    List<String> keys =
-        tx.execute(t -> {
-          List<String> k =
-              jdbc.sql("select storage_key from staff_document where staff_id = ?")
-                  .param(id)
-                  .query(String.class)
-                  .list();
-          jdbc.sql("delete from staff where id = ?").param(id).update();
-          audit.record("hr.staff_deleted", "staff", id.toString(), null, null);
-          return k;
-        });
+    List<String> keys;
+    try {
+      keys =
+          tx.execute(t -> {
+            List<String> k =
+                jdbc.sql("select storage_key from staff_document where staff_id = ?")
+                    .param(id)
+                    .query(String.class)
+                    .list();
+            jdbc.sql("delete from staff where id = ?").param(id).update();
+            audit.record("hr.staff_deleted", "staff", id.toString(), null, null);
+            return k;
+          });
+    } catch (DataIntegrityViolationException e) {
+      // Another module keeps records about this person, for example payslips.
+      throw ApiException.conflict(
+          "has_history",
+          "There are records such as payslips for this person. Record that they left instead.");
+    }
     media.deletePrivate(keys);
   }
 

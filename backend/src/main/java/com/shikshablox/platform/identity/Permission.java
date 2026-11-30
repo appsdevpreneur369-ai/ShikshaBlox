@@ -57,6 +57,10 @@ public enum Permission {
   HR_MANAGE("hr:manage"),
   /** Own attendance check-in, leave balance and leave applications (M05). */
   STAFF_SELF("staff:self"),
+  /** Salaries, bank details, pay runs and payroll reports (M22). */
+  PAYROLL_MANAGE("payroll:manage"),
+  /** Confirm statutory rates, approve pay runs and record payment (M22). */
+  PAYROLL_APPROVE("payroll:approve"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

@@ -192,7 +192,7 @@ try {
   await tp.getByRole("button", { name: "Apply for leave" }).click();
   await tp.getByText(`${RUN} from phone`).waitFor({ timeout: 20000 }).catch(() => problems.push("Application from the screen not shown"));
   const tw = await tp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  check(tw <= 1, `My leave scrolls sideways by ${tw}px`);
+  check(tw <= 1, `My work scrolls sideways by ${tw}px`);
   await tp.screenshot({ path: `${out}/my-work.png`, fullPage: true });
 
   // HR screens on a phone.

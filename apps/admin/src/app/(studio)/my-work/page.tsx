@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/session";
 import { MyWorkPage } from "./my-work-page";
 
-export const metadata: Metadata = { title: "My attendance and leave" };
+export const metadata: Metadata = { title: "My work" };
 
 export default async function Page() {
   const session = await currentUser();
