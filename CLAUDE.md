@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (16 of 46 modules on `main`; M06 built on a branch). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -105,9 +105,9 @@ email notification (no SMTP on staging).
 | M31 | Early years | `earlyyears` | 0020 | Early years | "Today at school" | `early-years-check.mjs` |
 | M45 | External exam entries (Standard/Global) | `externalexams` | 0021 | Board entries | "Board & external exams" | `external-exams-check.mjs` |
 
-Latest merged staging release: v49 (M45), staging check passed on 2026-11-30.
+Latest merged staging release: v50 (M06), staging check passed on 2026-11-30.
 
-### Built, awaiting the staging check (branch `feat/m06-fees`)
+### Finance & administration
 
 | ID | Module | Package | Flyway | Studio | Portal | Check |
 |---|---|---|---|---|---|---|
