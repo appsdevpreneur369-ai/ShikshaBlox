@@ -16,6 +16,7 @@ before it).
 | 4 | M40 Staff growth & appraisal | `feat/m40-growth` | [ ] | [ ] | [ ] |
 | 5 | M14 Transport | `feat/m14-transport` | [ ] | [ ] | [ ] |
 | 6 | M15 Gate & visitor safety | `feat/m15-gate` | [ ] | [ ] | [ ] |
+| 7 | M17 Health room | `feat/m17-health` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -263,5 +264,38 @@ hour). Incident entries cannot be deleted by design, so each run leaves a few cl
 | `reception@greenfield.test` | **End headcount** | Needs a note if anyone is unaccounted for |
 
 - [ ] Decide who in the school may handle custody cases, and keep the custody notes in **Students** up to date.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 7. M17 Health room
+
+### Automated check
+
+```
+node e2e/staging-check.mjs health
+```
+
+Expected last line: `All checks passed.` It sets up one test parent account (limited to a few times in a quarter of an
+hour, so leave a gap after the `gate` check).
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `nurse@greenfield.test` | **Health room** > **Student records**, open Aarav Sharma | Allergy shown in red; record, medicines, checks, immunisations |
+| `nurse@greenfield.test` (phone) | **In the health room**: record an arrival, then **End visit** | Listed under "Seen today" |
+| `nurse@greenfield.test` | **Send parents a notice** | Sent only if the guardian agreed to messages and a channel is ready; otherwise the reason is shown |
+| `nurse@greenfield.test` | Open **Medicines** | The sample inhaler says "Do not give" until a parent agrees |
+| Parent portal (demo parent) | **Health room** > **I agree** | The nurse can now record a dose, up to the daily limit |
+| Parent portal | **Withdraw my agreement** | Further doses are refused |
+| `teacher@greenfield.test` | Look for **Health room** in the menu | Not there; the address also goes back to the dashboard |
+
+- [ ] Decide who may see health records. Today: the nurse and the school administrator.
+- [ ] Have the school's rules on giving medicines checked (what staff may give, and what consent is needed locally).
+- [ ] For notices on WhatsApp, approve the `health_room_notice` template under **Messages** > templates.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

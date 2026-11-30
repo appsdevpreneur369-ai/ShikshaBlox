@@ -33,8 +33,10 @@ export function Circular({ token }: { token: string }) {
     let live = true;
     fetch(`/api/circular/${token}`, { cache: "no-store" })
       .then(async (r) => {
+        // Always read the body: an unread response never finishes loading.
+        const data = r.ok ? ((await r.json()) as CircularData) : null;
         if (!live) return;
-        if (r.ok) setC((await r.json()) as CircularData);
+        if (data) setC(data);
         else
           setError(
             r.status === 404

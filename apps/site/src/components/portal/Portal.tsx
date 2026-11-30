@@ -327,6 +327,7 @@ export function ParentPortal() {
   const [fees, setFees] = useState<FeeChild[]>([]);
   const [buses, setBuses] = useState<BusChild[]>([]);
   const [pickups, setPickups] = useState<PickupChild[]>([]);
+  const [healthItems, setHealth] = useState<HealthChild[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -337,7 +338,7 @@ export function ParentPortal() {
       return;
     }
     setMe(r.data!);
-    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr, pu] = await Promise.all([
+    const [c, q, p, pr, at, lv, rc, ce, hw, tt, ey, be, fe, tr, pu, he] = await Promise.all([
       call<Circular[]>("circulars"),
       call<Req[]>("requests"),
       call<Ptm[]>("ptm"),
@@ -353,8 +354,10 @@ export function ParentPortal() {
       call<FeeChild[]>("fees"),
       call<BusChild[]>("transport"),
       call<PickupChild[]>("pickups"),
+      call<HealthChild[]>("health"),
     ]);
     setPickups(pu.data ?? []);
+    setHealth(he.data ?? []);
     setBuses(tr.data ?? []);
     setFees(fe.data ?? []);
     setBoards(be.data ?? []);
@@ -453,6 +456,8 @@ export function ParentPortal() {
       {fees.length > 0 && <FeesSection items={fees} />}
 
       {pickups.length > 0 && <PickupSection items={pickups} onChanged={setPickups} />}
+
+      {healthItems.length > 0 && <HealthSection items={healthItems} onChanged={setHealth} />}
 
       {early.length > 0 && <EarlyYearsSection items={early} />}
 
@@ -1695,6 +1700,146 @@ function PickupSection({
           </div>
         </form>
       )}
+      {error && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+type HealthChild = {
+  studentId: string;
+  name: string;
+  health: {
+    allergies?: string | null;
+    medicines: {
+      id: string;
+      medicine: string;
+      dose: string;
+      instructions: string;
+      startsOn: string;
+      endsOn: string;
+      maxPerDay: number;
+      status: "WAITING" | "CONSENTED" | "REFUSED" | "STOPPED";
+      given: string[];
+    }[];
+    visits: {
+      arrivedAt: string;
+      complaint: string;
+      treatment?: string | null;
+      outcome?: keyof typeof HEALTH_OUTCOME | null;
+    }[];
+  };
+};
+
+const HEALTH_OUTCOME = {
+  BACK_TO_CLASS: "Went back to class",
+  RESTING: "Rested in the health room",
+  SENT_HOME: "Sent home",
+  HOSPITAL: "Taken to hospital",
+} as const;
+const MEDICINE_STATUS = {
+  WAITING: "Needs your answer",
+  CONSENTED: "You agreed",
+  REFUSED: "You refused",
+  STOPPED: "Stopped",
+} as const;
+
+function HealthSection({
+  items,
+  onChanged,
+}: {
+  items: HealthChild[];
+  onChanged: (items: HealthChild[]) => void;
+}) {
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const send = async (path: string, body?: unknown) => {
+    setBusy(true);
+    setError(null);
+    const r = await call<HealthChild[]>(path, "POST", body);
+    setBusy(false);
+    if (r.ok && r.data) onChanged(r.data);
+    else setError(r.message ?? "Something went wrong.");
+  };
+  const when = (iso: string) =>
+    new Intl.DateTimeFormat("en-IN", {
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: "Asia/Kolkata",
+    }).format(new Date(iso));
+  return (
+    <section aria-labelledby="hlth" className="grid gap-3">
+      <h3 id="hlth" className="text-lg font-bold">
+        Health room
+      </h3>
+      {items.map((c) => (
+        <div key={c.studentId} className="sb-card grid gap-2 p-5">
+          <p className="font-bold">{c.name}</p>
+          {c.health.allergies && (
+            <p className="text-sm font-semibold">Allergies on record: {c.health.allergies}</p>
+          )}
+          {c.health.medicines.map((m) => (
+            <div key={m.id} className="rounded-xl bg-black/[0.03] px-3 py-2 text-sm">
+              <p className="font-medium">
+                {m.medicine} · {m.dose} · {MEDICINE_STATUS[m.status]}
+              </p>
+              <p>{m.instructions}</p>
+              <p className="sb-muted">
+                {dateLong(m.startsOn)} to {dateLong(m.endsOn)}, at most {m.maxPerDay} a day
+              </p>
+              {m.given.length > 0 && <p>Given: {m.given.map(when).join(", ")}</p>}
+              {m.status === "WAITING" && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="sb-btn sb-btn-primary sb-focus"
+                    disabled={busy}
+                    onClick={() => void send(`medicines/${m.id}/answer`, { decision: "CONSENTED" })}
+                  >
+                    I agree
+                  </button>
+                  <button
+                    type="button"
+                    className="sb-btn sb-btn-ghost"
+                    disabled={busy}
+                    onClick={() => void send(`medicines/${m.id}/answer`, { decision: "REFUSED" })}
+                  >
+                    I do not agree
+                  </button>
+                </div>
+              )}
+              {m.status === "CONSENTED" && (
+                <button
+                  type="button"
+                  className="text-primary font-semibold underline"
+                  disabled={busy}
+                  onClick={() => void send(`medicines/${m.id}/withdraw`)}
+                >
+                  Withdraw my agreement
+                </button>
+              )}
+            </div>
+          ))}
+          {c.health.visits.length === 0 ? (
+            <p className="sb-muted text-sm">No health room visits in the last three months.</p>
+          ) : (
+            <ul className="grid gap-1 text-sm">
+              {c.health.visits.map((v) => (
+                <li key={v.arrivedAt}>
+                  <span className="font-medium">{when(v.arrivedAt)}</span> · {v.complaint}
+                  {v.treatment ? ` · ${v.treatment}` : ""}
+                  {v.outcome ? ` · ${HEALTH_OUTCOME[v.outcome]}` : " · In the health room"}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
       {error && (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
           {error}

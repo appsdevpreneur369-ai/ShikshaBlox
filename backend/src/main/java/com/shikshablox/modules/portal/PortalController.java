@@ -239,6 +239,34 @@ class PortalController {
     return portal.earlyYears(host, token);
   }
 
+  record ConsentAnswer(String decision) {}
+
+  @GetMapping(P + "/health")
+  @Operation(operationId = "portalHealth", summary = "Health visits and medicines")
+  List<PortalService.ChildHealth> health(
+      @RequestParam String host, @RequestHeader(value = H, required = false) String token) {
+    return portal.health(host, token);
+  }
+
+  @PostMapping(P + "/medicines/{id}/answer")
+  @Operation(operationId = "portalMedicineAnswer", summary = "Agree to or refuse a medicine")
+  List<PortalService.ChildHealth> answerMedicine(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @PathVariable UUID id,
+      @RequestBody ConsentAnswer r) {
+    return portal.answerMedicine(host, token, id, r.decision());
+  }
+
+  @PostMapping(P + "/medicines/{id}/withdraw")
+  @Operation(operationId = "portalMedicineWithdraw", summary = "Withdraw a consent")
+  List<PortalService.ChildHealth> withdrawMedicine(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @PathVariable UUID id) {
+    return portal.withdrawMedicine(host, token, id);
+  }
+
   @GetMapping(P + "/pickups")
   @Operation(operationId = "portalPickups", summary = "Collecting the children")
   List<PortalService.ChildPickup> pickups(

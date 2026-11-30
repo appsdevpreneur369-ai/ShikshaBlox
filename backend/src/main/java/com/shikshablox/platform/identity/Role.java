@@ -21,6 +21,7 @@ import static com.shikshablox.platform.identity.Permission.FEES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.FRONT_OFFICE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.GATE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.GATE_OPERATE;
+import static com.shikshablox.platform.identity.Permission.HEALTH_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
@@ -80,6 +81,7 @@ public enum Role {
           TRANSPORT_RIDE,
           GATE_OPERATE,
           GATE_MANAGE,
+          HEALTH_MANAGE,
           STAFF_SELF,
           AUDIT_VIEW)),
   SCHOOL_ADMIN(
@@ -117,6 +119,7 @@ public enum Role {
           TRANSPORT_RIDE,
           GATE_OPERATE,
           GATE_MANAGE,
+          HEALTH_MANAGE,
           STAFF_SELF,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
@@ -169,7 +172,9 @@ public enum Role {
   /** Driver or bus attendant: runs the trips of their own routes. */
   TRANSPORT_STAFF(false, EnumSet.of(TRANSPORT_RIDE, STAFF_SELF, CONTENT_VIEW)),
   /** Security guard at the gate: visitor passes, releasing children and headcounts. */
-  SECURITY(false, EnumSet.of(GATE_OPERATE, STAFF_SELF, CONTENT_VIEW));
+  SECURITY(false, EnumSet.of(GATE_OPERATE, STAFF_SELF, CONTENT_VIEW)),
+  /** School nurse or health officer: health records, visits and medicines. */
+  NURSE(false, EnumSet.of(HEALTH_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

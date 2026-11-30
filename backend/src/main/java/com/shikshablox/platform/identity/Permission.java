@@ -75,6 +75,8 @@ public enum Permission {
   GATE_OPERATE("gate:operate"),
   /** Watch list, custody cases, early collection decisions and incidents (M15). */
   GATE_MANAGE("gate:manage"),
+  /** Student health records, nurse visits and medicines (M17). */
+  HEALTH_MANAGE("health:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

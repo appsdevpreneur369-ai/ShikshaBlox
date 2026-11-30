@@ -4,7 +4,7 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40, M14 and M15 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
+**Last updated: 2026-11-30** (17 of 46 modules on `main`; M05, M22, M39, M40, M14, M15 and M17 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
 
 ## Tech stack
 
@@ -70,7 +70,7 @@ docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress n
 
 `platform/identity/Role.java`, `Permission.java`. Roles: PLATFORM_SUPER_ADMIN, SCHOOL_ADMIN, CONTENT_APPROVER,
 CONTENT_EDITOR, VIEWER, ADMISSIONS_COUNSELLOR, FRONT_OFFICE, TEACHER, EXAM_CELL, ACCOUNTANT, HR_MANAGER,
-TRANSPORT_MANAGER, TRANSPORT_STAFF, SECURITY.
+TRANSPORT_MANAGER, TRANSPORT_STAFF, SECURITY, NURSE.
 
 ## Modules done (coded, on `main`, deployed to staging)
 
@@ -186,6 +186,15 @@ list matches are refused and logged; incident entries cannot be edited or delete
 Not in M15 yet: camera QR scanning (the code is typed or read by a keyboard scanner), visitor photos, host
 notifications, offline gate log, biometric or RFID gates.
 
+**M17 Health room** (Standard/Global): package `health`, `V2026_11_30_0029`, Studio `/health`, "Health room" on the
+parent portal, check `health-check.mjs`. Needs M04; uses M13 (`BroadcastService.alert`) when present. Role `NURSE`;
+permission `health:manage` (nurse, school admin). Rules: a dose needs standing parent consent (portal, or paper
+recorded with where the form is kept), within its dates and daily limit; dose rows cannot be updated or deleted by
+the application; parent notices never state the complaint; opening records is audited. Lite gets it only as a paid
+add-on (spec §22.5), which has no purchase mechanism yet.
+Not in M17 yet: health-check campaigns for a whole class, immunisation schedules and due reminders, document
+uploads, medicine stock (M21), showing allergies to teachers beyond the SIS medical alert.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -193,7 +202,7 @@ notifications, offline gate log, biometric or RFID gates.
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- Welfare & safety: M17 Health room, M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
+- Welfare & safety: M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
 - Campus: M16 Meals, M18 Library, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets, M44 Digital ID cards.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.

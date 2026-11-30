@@ -10,6 +10,7 @@ import com.shikshablox.modules.exams.ReportService;
 import com.shikshablox.modules.externalexams.ExternalExamService;
 import com.shikshablox.modules.fees.PaymentService;
 import com.shikshablox.modules.gate.ReleaseService;
+import com.shikshablox.modules.health.RecordService;
 import com.shikshablox.modules.homework.HomeworkService;
 import com.shikshablox.modules.timetable.TimetableService;
 import com.shikshablox.modules.transport.TripService;
@@ -132,6 +133,7 @@ public class PortalService {
   private final ExternalExamService externalExams;
   private final TripService trips;
   private final ReleaseService releases;
+  private final RecordService health;
   private final PaymentService fees;
   private final String dummyHash;
 
@@ -155,7 +157,8 @@ public class PortalService {
       ExternalExamService externalExams,
       PaymentService fees,
       TripService trips,
-      ReleaseService releases) {
+      ReleaseService releases,
+      RecordService health) {
     this.resolver = resolver;
     this.jdbc = jdbc;
     this.tx = tx;
@@ -176,6 +179,7 @@ public class PortalService {
     this.fees = fees;
     this.trips = trips;
     this.releases = releases;
+    this.health = health;
     this.dummyHash = passwords.encode("no-account-" + token(8));
   }
 
@@ -639,6 +643,42 @@ public class PortalService {
           return null;
         });
     return pickups(host, token);
+  }
+
+  public record ChildHealth(UUID studentId, String name, RecordService.FamilyView health) {}
+
+  /** Each child's health room visits and medicines (empty when not in the plan). */
+  public List<ChildHealth> health(String host, String token) {
+    return asParent(
+        host,
+        token,
+        c ->
+            children(c.guardianId()).stream()
+                .map(ch -> new ChildHealth(ch.id(), ch.name(), health.forStudent(ch.id())))
+                .filter(h -> h.health() != null)
+                .toList());
+  }
+
+  public List<ChildHealth> answerMedicine(String host, String token, UUID id, String decision) {
+    asParent(
+        host,
+        token,
+        c -> {
+          health.answer(c.guardianId(), id, decision);
+          return null;
+        });
+    return health(host, token);
+  }
+
+  public List<ChildHealth> withdrawMedicine(String host, String token, UUID id) {
+    asParent(
+        host,
+        token,
+        c -> {
+          health.withdraw(c.guardianId(), id);
+          return null;
+        });
+    return health(host, token);
   }
 
   public List<LeaveService.Leave> leave(String host, String token) {
