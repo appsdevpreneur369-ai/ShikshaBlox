@@ -29,6 +29,8 @@ down() {
 }
 
 up() {
+  # The Studio and website servers prove themselves to the API with this (local value only).
+  export SB_PROXY_SECRET=dev-only-proxy-secret
   for p in $PORTS; do
     if netstat -ano | grep LISTENING | grep -qE "[:.]$p "; then
       echo "port $p is in use; run '$0 down' first"; exit 1

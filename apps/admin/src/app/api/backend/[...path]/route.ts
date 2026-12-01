@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { COOKIE } from "@/lib/session";
+import { fromVisitor } from "@/lib/visitor";
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
 const SEGMENT = /^[A-Za-z0-9._-]{1,120}$/;
@@ -22,11 +23,12 @@ async function handle(request: NextRequest, ctx: { params: Promise<{ path: strin
   if (!token) return NextResponse.json({ detail: "Your session has expired. Please sign in again." }, { status: 401 });
 
   const url = `${API}/api/admin/v1/${path.join("/")}${request.nextUrl.search}`;
-  const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
+  const headers: Record<string, string> = {
+    ...fromVisitor(request.headers),
+    Authorization: `Bearer ${token}`,
+  };
   const ct = request.headers.get("content-type");
   if (ct) headers["Content-Type"] = ct;
-  const xff = request.headers.get("x-forwarded-for");
-  if (xff) headers["X-Forwarded-For"] = xff;
 
   const hasBody = !["GET", "HEAD"].includes(request.method);
   const res = await fetch(url, {

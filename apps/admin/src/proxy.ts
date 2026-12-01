@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { fromVisitor } from "@/lib/visitor";
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
 const ACCESS = "sb_at";
@@ -18,9 +19,10 @@ export async function proxy(request: NextRequest) {
   if (access) return NextResponse.next();
   if (!refresh) return NextResponse.redirect(new URL("/login", request.url));
 
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
-  const xff = request.headers.get("x-forwarded-for");
-  if (xff) headers["X-Forwarded-For"] = xff;
+  const headers: Record<string, string> = {
+    ...fromVisitor(request.headers),
+    "Content-Type": "application/json",
+  };
   const res = await fetch(`${API}/api/auth/v1/refresh`, {
     method: "POST",
     headers,

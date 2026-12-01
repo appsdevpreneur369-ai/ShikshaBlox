@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { clientIp } from "@/lib/client-ip";
+import { visitorHeaders } from "@/lib/client-ip";
 import { normaliseHost } from "@/lib/host";
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest, ctx: { params: Promise<{ path: 
       `${API}/api/public/v1/alumni/${action}?host=${encodeURIComponent(host)}`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Client-IP": clientIp(request.headers) },
+        headers: { "Content-Type": "application/json", ...visitorHeaders(request.headers) },
         body,
         cache: "no-store",
       },

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { toEnquiry, validateDemoRequest, type DemoRequest } from "@/lib/demo-request";
+import { visitorHeaders } from "@/lib/visitor";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,12 @@ export async function POST(request: NextRequest) {
     );
   }
   const referer = request.headers.get("referer") ?? "/contact";
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
   try {
     const res = await fetch(
       `${API}/api/public/v1/enquiries?host=${encodeURIComponent(SALES_HOST)}`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Client-IP": ip },
+        headers: { "Content-Type": "application/json", ...visitorHeaders(request.headers) },
         body: JSON.stringify(toEnquiry(body, referer)),
         cache: "no-store",
         signal: AbortSignal.timeout(10_000),

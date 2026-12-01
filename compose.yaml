@@ -100,6 +100,7 @@ services:
       SPRING_MAIL_HOST: mailpit
       SPRING_MAIL_PORT: 1025
       JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-dev-only-change-me-dev-only-change-me}
+      SB_PROXY_SECRET: ${SB_PROXY_SECRET:-dev-only-proxy-secret}
       SB_DATA_KEY: ${SB_DATA_KEY:-dev-only-data-key-change-me}
       SITE_REVALIDATE_URL: ${SITE_REVALIDATE_URL:-http://site:3000/api/revalidate}
       SITE_REVALIDATE_SECRET: ${SITE_REVALIDATE_SECRET:-dev-revalidate-secret-0123456789}
@@ -122,6 +123,7 @@ services:
       SB_BASE_DOMAIN: ${SB_BASE_DOMAIN:-shikshablox.localhost}
       API_INTERNAL_URL: http://backend:8080
       SITE_REVALIDATE_SECRET: ${SITE_REVALIDATE_SECRET:-dev-revalidate-secret-0123456789}
+      SB_PROXY_SECRET: ${SB_PROXY_SECRET:-dev-only-proxy-secret}
     mem_limit: 512m
 
   admin:
@@ -137,6 +139,7 @@ services:
       SB_BASE_DOMAIN: ${SB_BASE_DOMAIN:-shikshablox.localhost}
       API_INTERNAL_URL: http://backend:8080
       SB_SECURE_COOKIES: "false" # local stack is plain HTTP
+      SB_PROXY_SECRET: ${SB_PROXY_SECRET:-dev-only-proxy-secret}
     mem_limit: 512m
 
   caddy:

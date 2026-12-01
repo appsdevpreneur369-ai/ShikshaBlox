@@ -26,6 +26,12 @@ WWW_URL="https://shikshablox-www-$N.$R.run.app"
 SITE_URL="https://$SITE_HOST"
 DEMO_URL="https://$DEMO_HOST"
 JDBC="jdbc:postgresql:///shikshablox?cloudSqlInstance=$SQL&socketFactory=com.google.cloud.sql.postgres.SocketFactory&sslmode=disable"
+# The web servers send this secret so that the API believes the visitor address they name. It reuses an
+# existing secret so that nothing new is billed; set PROXY_SECRET to give it a secret of its own.
+PROXY_SECRET=${PROXY_SECRET:-site-revalidate-secret}
+# Websites still on a release that does not send it: Moriah, and the live product website (tenant
+# sb-sales). Their public forms keep the old behaviour. Remove each once it is redeployed.
+UNSIGNED_HOSTS=${UNSIGNED_HOSTS-$SITE_HOST,sb-sales.shikshablox.app}
 
 # API: one instance and a small pool fit the db-f1-micro connection limit (~25).
 if want api; then
@@ -39,8 +45,9 @@ if want api; then
 @MEDIA_PUBLIC_BASE_URL=https://storage.googleapis.com/sb-stg-$N-public\
 @SITE_REVALIDATE_URL=$SITE_URL/api/revalidate@ADMIN_BASE_URL=$ADMIN_URL\
 @SEED_ENABLED=true@SEED_EXTRA_DOMAINS=moriah=$SITE_HOST,greenfield=$DEMO_HOST@SB_BASE_DOMAIN=shikshablox.app\
-@SITE_PUBLIC_URLS=moriah=$SITE_URL,greenfield=$DEMO_URL" \
-    --set-secrets "DB_APP_PASSWORD=db-app-password:latest,DB_OWNER_PASSWORD=db-owner-password:latest,JWT_SECRET=jwt-secret:latest,SB_DATA_KEY=sb-data-key:latest,SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SEED_PASSWORD=seed-password:latest" \
+@SITE_PUBLIC_URLS=moriah=$SITE_URL,greenfield=$DEMO_URL\
+@SB_UNSIGNED_CLIENT_IP_HOSTS=$UNSIGNED_HOSTS" \
+    --set-secrets "DB_APP_PASSWORD=db-app-password:latest,DB_OWNER_PASSWORD=db-owner-password:latest,JWT_SECRET=jwt-secret:latest,SB_DATA_KEY=sb-data-key:latest,SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SEED_PASSWORD=seed-password:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest" \
     --timeout 300 \
     --quiet
 fi
@@ -51,14 +58,14 @@ if want site; then
     --service-account "$WEB_SA" --allow-unauthenticated --port 3000 \
     --cpu 1 --memory 1Gi --min-instances 1 --max-instances 3 \
     --set-env-vars "API_INTERNAL_URL=$API_URL,SB_BASE_DOMAIN=shikshablox.app,SB_SITE_PROTOCOL=https" \
-    --set-secrets "SITE_REVALIDATE_SECRET=site-revalidate-secret:latest" \
+    --set-secrets "SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest" \
     --quiet
 fi
 
 # Greenfield Demo School (fictional) shown on shikshablox.com. Same site image; scales to zero when idle.
 if want demo; then
   echo "== Site (Greenfield Demo School)"
-  gcloud run deploy greenfield --project "$P" --region "$R" --image "$IMG/site:$TAG"     --service-account "$WEB_SA" --allow-unauthenticated --port 3000     --cpu 1 --memory 1Gi --min-instances 0 --max-instances 2     --set-env-vars "API_INTERNAL_URL=$API_URL,SB_BASE_DOMAIN=shikshablox.app,SB_SITE_PROTOCOL=https"     --set-secrets "SITE_REVALIDATE_SECRET=site-revalidate-secret:latest"     --quiet
+  gcloud run deploy greenfield --project "$P" --region "$R" --image "$IMG/site:$TAG"     --service-account "$WEB_SA" --allow-unauthenticated --port 3000     --cpu 1 --memory 1Gi --min-instances 0 --max-instances 2     --set-env-vars "API_INTERNAL_URL=$API_URL,SB_BASE_DOMAIN=shikshablox.app,SB_SITE_PROTOCOL=https"     --set-secrets "SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest"     --quiet
 fi
 
 # SB_SITE_URLS contains commas, so this env list uses "@" as its delimiter (gcloud ^@^ syntax).
@@ -68,6 +75,7 @@ if want studio; then
     --service-account "$WEB_SA" --allow-unauthenticated --port 3000 \
     --cpu 1 --memory 1Gi --min-instances 1 --max-instances 3 \
     --set-env-vars "^@^API_INTERNAL_URL=$API_URL@SB_BASE_DOMAIN=shikshablox.app@SB_SITE_URLS=moriah=$SITE_URL,greenfield=$DEMO_URL" \
+    --set-secrets "SB_PROXY_SECRET=$PROXY_SECRET:latest" \
     --quiet
 fi
 
@@ -79,6 +87,7 @@ if want www; then
     --service-account "$WEB_SA" --allow-unauthenticated --port 3000 \
     --cpu 1 --memory 512Mi --min-instances 0 --max-instances 2 \
     --set-env-vars "API_INTERNAL_URL=$API_URL,SB_SALES_HOST=sb-sales.shikshablox.app" \
+    --set-secrets "SB_PROXY_SECRET=$PROXY_SECRET:latest" \
     --quiet
 fi
 

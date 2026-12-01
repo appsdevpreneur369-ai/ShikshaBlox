@@ -23,9 +23,12 @@ class SecretGuard implements InitializingBean {
         Arrays.stream(env.getActiveProfiles())
             .anyMatch(p -> p.equals("staging") || p.equals("prod"));
     if (deployed
-        && (props.jwtSecret().contains("dev-only") || props.dataKey().contains("dev-only"))) {
+        && (props.jwtSecret().contains("dev-only")
+            || props.dataKey().contains("dev-only")
+            || env.getProperty("shikshablox.security.proxy-secret", "").contains("dev-only"))) {
       throw new IllegalStateException(
-          "Development secrets are not allowed in staging/prod: set JWT_SECRET and SB_DATA_KEY");
+          "Development secrets are not allowed in staging/prod: set JWT_SECRET, SB_DATA_KEY and"
+              + " SB_PROXY_SECRET");
     }
   }
 }

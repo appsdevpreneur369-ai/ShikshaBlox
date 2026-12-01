@@ -1,6 +1,7 @@
 import "server-only";
 import { createApiClient, type components } from "@shikshablox/api-client";
 import { cookies, headers } from "next/headers";
+import { fromVisitor } from "./visitor";
 
 /**
  * Backend-for-frontend session handling. Tokens never reach browser JavaScript: they live in
@@ -27,9 +28,7 @@ const baseCookie = () => ({
 /** Forwards the real client address so backend rate limits apply per person, not per server. */
 async function forwardedHeaders(): Promise<Record<string, string>> {
   const h = await headers();
-  const out: Record<string, string> = {};
-  const xff = h.get("x-forwarded-for");
-  if (xff) out["X-Forwarded-For"] = xff;
+  const out = fromVisitor(h);
   const ua = h.get("user-agent");
   if (ua) out["User-Agent"] = ua.slice(0, 300);
   const rid = h.get("x-request-id");

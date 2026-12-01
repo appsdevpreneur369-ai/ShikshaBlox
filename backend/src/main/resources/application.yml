@@ -38,7 +38,8 @@ spring:
 
 server:
   port: ${PORT:8080}
-  forward-headers-strategy: framework
+  # Proxy headers are handled by ForwardedConfig, which settles the visitor's address first.
+  forward-headers-strategy: none
   shutdown: graceful
   error:
     include-stacktrace: never
@@ -77,6 +78,12 @@ shikshablox:
     # Development defaults only; staging/prod refuse to start with "dev-only" secrets.
     jwt-secret: ${JWT_SECRET:dev-only-change-me-dev-only-change-me-dev-only-change-me}
     data-key: ${SB_DATA_KEY:dev-only-data-key-change-me}
+    # Shared with the Studio and website servers: only with it may a caller name the visitor's address.
+    proxy-secret: ${SB_PROXY_SECRET:}
+    # Proxies of our own between the hosting platform and the API (1 behind a Google load balancer).
+    trusted-proxy-hops: ${TRUSTED_PROXY_HOPS:0}
+    # Site hosts not yet updated to send the shared value, e.g. "school.example,www-tenant.example".
+    unsigned-client-ip-hosts: ${SB_UNSIGNED_CLIENT_IP_HOSTS:}
   storage:
     # s3 (MinIO / S3 / R2) or gcs (Google Cloud Storage with the workload identity)
     provider: ${STORAGE_PROVIDER:s3}
