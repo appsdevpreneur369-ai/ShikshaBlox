@@ -38,6 +38,7 @@ before it).
 | 26 | M28 AI co-pilots | `feat/m28-assistant` | [ ] | [ ] | [ ] |
 | 27 | M25 Alumni & community | `feat/m25-alumni` | [ ] | [ ] | [ ] |
 | 28 | M38 International programmes | `feat/m38-international` | [ ] | [ ] | [ ] |
+| 29 | M37 University & career counselling | `feat/m37-counselling` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -881,5 +882,31 @@ node e2e/staging-check.mjs programmes
 
 - [ ] Have an IB or Cambridge coordinator check the grade boundaries, the diploma conditions and the transcript before any school relies on them or the programme is advertised.
 - [ ] Which programmes will your first international school run? Their planners are the next piece of work.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 29. M37 University & career counselling
+
+### Automated check
+
+```
+node e2e/staging-check.mjs guidance
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 20 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `counsellor@greenfield.test` | **Universities**: open a record; add universities and move one to an offer | Steps in order only |
+| `counsellor@greenfield.test` | Ask `teacher@` for a recommendation | Appears on the teacher's **My work** |
+| Demo parent or a made-up one | Portal **Universities and careers**: agree, answer the survey | Top interests shown |
+| `teacher@greenfield.test` | **My work**: mark it sent | Only after consent |
+
+- [ ] Should the platform ever hold recommendation letters? That needs confidential storage rules first.
+- [ ] Which application platforms do your target schools use?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

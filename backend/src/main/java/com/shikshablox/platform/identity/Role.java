@@ -35,6 +35,7 @@ import static com.shikshablox.platform.identity.Permission.FRONT_OFFICE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.GATE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.GATE_OPERATE;
 import static com.shikshablox.platform.identity.Permission.GROUP_MANAGE;
+import static com.shikshablox.platform.identity.Permission.GUIDANCE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HEALTH_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
 import static com.shikshablox.platform.identity.Permission.HOSTEL_MANAGE;
@@ -79,6 +80,7 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          GUIDANCE_MANAGE,
           INTL_TEACH,
           INTL_MANAGE,
           ALUMNI_MANAGE,
@@ -149,6 +151,7 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          GUIDANCE_MANAGE,
           INTL_TEACH,
           INTL_MANAGE,
           ALUMNI_MANAGE,
@@ -304,7 +307,14 @@ public enum Role {
   SAFEGUARDING_LEAD(false, EnumSet.of(STAFF_SELF, CONTENT_VIEW)),
   /** School counsellor or special educator: referrals, support plans and sessions (M24). */
   COUNSELLOR(
-      false, EnumSet.of(SUPPORT_MANAGE, BEHAVIOUR_LOG, BEHAVIOUR_MANAGE, STAFF_SELF, CONTENT_VIEW)),
+      false,
+      EnumSet.of(
+          GUIDANCE_MANAGE,
+          SUPPORT_MANAGE,
+          BEHAVIOUR_LOG,
+          BEHAVIOUR_MANAGE,
+          STAFF_SELF,
+          CONTENT_VIEW)),
   /** Store keeper: vendors, stock, purchase orders, assets and the school store. */
   STORE_KEEPER(
       false, EnumSet.of(STORE_MANAGE, STORE_SELL, INVENTORY_MANAGE, STAFF_SELF, CONTENT_VIEW)),

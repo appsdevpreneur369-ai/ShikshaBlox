@@ -263,6 +263,9 @@ const FEATURE_LABEL: Record<string, string> = {
   intl_predictions: "Predicted grades",
   intl_core: "Core, projects and service",
   intl_transcript: "Transcripts",
+  guidance_profiles: "Career profiles and meetings",
+  guidance_applications: "Applications and documents",
+  guidance_outcomes: "Outcome reports",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -313,6 +316,7 @@ const MODULE_LABEL: Record<string, string> = {
   AI_COPILOT: "AI co-pilots",
   ALUMNI: "Alumni",
   INTL_PROGRAMMES: "International programmes",
+  GUIDANCE: "University & careers",
 };
 
 function formatValue(key: string, value: number) {

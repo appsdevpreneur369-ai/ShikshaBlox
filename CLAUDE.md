@@ -386,12 +386,21 @@ Not in M38 yet: unit planners and programmes of inquiry (PYP/MYP planning), IB C
 and tiers, evidence portfolios and file uploads, accreditation evidence library, grade-equivalence mapping, exam
 board upload formats (M45 holds entries), student sign-ins.
 
+**M37 University & career counselling** (Global; add-on elsewhere, granted to the demo school): package `guidance`,
+`V2026_12_01_0051`, Studio `/guidance` (menu "Universities"), "Documents asked of me" on `/my-work`, portal section
+`x/guidance`, check `guidance-check.mjs`. Permission `guidance:manage` (counsellor, admin); any staff member answers
+the requests assigned to them. Rules: documents are marked sent only while the family's consent stands (portal, or a
+signed form with where it is kept); private notes never reach families or the staff asked for documents; application
+steps follow `GuidanceRules`; one accepted place per student; an application past the shortlist is kept; opening a
+record is audited; the interest survey is our own 18 statements and is labelled as not psychometric.
+Not in M37 yet: university database, application platform exports or integrations (Common App, UCAS: to validate),
+storing or sending recommendation letters, reminders by message, student sign-ins.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
-- International: M37 University counselling.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another

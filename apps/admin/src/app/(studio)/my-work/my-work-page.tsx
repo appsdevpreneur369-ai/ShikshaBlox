@@ -9,6 +9,7 @@ import { MyInterviews } from "./my-interviews";
 import { MyIdCard } from "./my-id";
 import { MyLibrary } from "./my-library";
 import { MyPayslips } from "./my-payslips";
+import { MyRequests } from "./my-requests";
 import { MyVisitors } from "./my-visitors";
 import { MARK_LABEL, clock, day, range, type Application, type Balance } from "../staff/types";
 
@@ -210,6 +211,7 @@ export function MyWorkPage() {
         </>
       )}
       <MyInterviews />
+      <MyRequests />
       <GrowthLink />
       <MyVisitors />
       <MyIdCard />

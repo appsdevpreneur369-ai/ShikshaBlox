@@ -139,6 +139,8 @@ public enum Permission {
   INTL_MANAGE("intl:manage"),
   /** Assess own programme courses and supervise projects (M38). */
   INTL_TEACH("intl:teach"),
+  /** University and career counselling records (M37). */
+  GUIDANCE_MANAGE("guidance:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 
