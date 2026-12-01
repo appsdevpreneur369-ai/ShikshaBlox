@@ -26,6 +26,7 @@ before it).
 | 14 | M35 Trips & permissions | `feat/m35-trips` | [ ] | [ ] | [ ] |
 | 15 | M36 After-school & day-care | `feat/m36-aftercare` | [ ] | [ ] | [ ] |
 | 16 | M21 Procurement & inventory | `feat/m21-inventory` | [ ] | [ ] | [ ] |
+| 17 | M46 School store | `feat/m46-store` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -560,5 +561,31 @@ node e2e/staging-check.mjs inventory
 | `store@greenfield.test` | Download this month's purchases | CSV opens in a spreadsheet |
 
 - [ ] Who should approve purchases (school admin today), and are there spending limits?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 17. M46 School store
+
+### Automated check
+
+```
+node e2e/staging-check.mjs store
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `store@greenfield.test` | **School store**: sell two things at the counter and print the receipt | Stock falls |
+| `store@greenfield.test` | **Day's sales**: return one item | Takings and stock change |
+| Parent portal | **School store**: order for collection | **Received** |
+| `store@greenfield.test` | **Pre-orders**: ready, then hand over and take payment | Receipt created |
+| `store@greenfield.test` | **Products**: change a price; build a kit | Saved |
+
+- [ ] Do the schools need GST invoices from the store?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

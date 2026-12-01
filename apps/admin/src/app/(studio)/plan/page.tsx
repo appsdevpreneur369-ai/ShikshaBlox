@@ -218,6 +218,10 @@ const FEATURE_LABEL: Record<string, string> = {
   asset_register: "Asset register",
   asset_service: "Asset maintenance",
   purchase_export: "Purchase export",
+  store_catalogue: "Products and sizes",
+  store_pos: "Counter sales",
+  store_returns: "Returns",
+  store_preorders: "Parent pre-orders",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -256,6 +260,7 @@ const MODULE_LABEL: Record<string, string> = {
   TRIPS: "Trips",
   AFTERCARE: "After-school & day-care",
   INVENTORY: "Procurement & inventory",
+  SCHOOL_STORE: "School store",
 };
 
 function formatValue(key: string, value: number) {

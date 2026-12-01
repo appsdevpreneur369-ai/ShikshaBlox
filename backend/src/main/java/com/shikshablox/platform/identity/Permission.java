@@ -103,6 +103,10 @@ public enum Permission {
   INVENTORY_MANAGE("inventory:manage"),
   /** Approve staff requests and purchase orders (M21). */
   PURCHASE_APPROVE("purchase:approve"),
+  /** Sell at the school store counter and handle orders (M46). */
+  STORE_SELL("store:sell"),
+  /** Store products, sizes and prices (M46). */
+  STORE_MANAGE("store:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

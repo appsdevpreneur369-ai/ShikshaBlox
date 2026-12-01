@@ -42,6 +42,8 @@ import static com.shikshablox.platform.identity.Permission.RECRUITMENT_APPROVE;
 import static com.shikshablox.platform.identity.Permission.RECRUITMENT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.SCHOOL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.STAFF_SELF;
+import static com.shikshablox.platform.identity.Permission.STORE_MANAGE;
+import static com.shikshablox.platform.identity.Permission.STORE_SELL;
 import static com.shikshablox.platform.identity.Permission.STUDENTS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.SUPPORT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TIMETABLE_MANAGE;
@@ -61,6 +63,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          STORE_MANAGE,
+          STORE_SELL,
           PURCHASE_APPROVE,
           INVENTORY_MANAGE,
           AFTERCARE_MANAGE,
@@ -113,6 +117,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          STORE_MANAGE,
+          STORE_SELL,
           PURCHASE_APPROVE,
           INVENTORY_MANAGE,
           AFTERCARE_MANAGE,
@@ -208,7 +214,8 @@ public enum Role {
    * the school admin.
    */
   ACCOUNTANT(
-      false, EnumSet.of(STAFF_SELF, FEES_COLLECT, FEES_MANAGE, PAYROLL_MANAGE, CONTENT_VIEW)),
+      false,
+      EnumSet.of(STORE_SELL, STAFF_SELF, FEES_COLLECT, FEES_MANAGE, PAYROLL_MANAGE, CONTENT_VIEW)),
   /** HR office: staff records, attendance, leave, payroll preparation, hiring and appraisals. */
   HR_MANAGER(
       false,
@@ -235,7 +242,8 @@ public enum Role {
   COUNSELLOR(
       false, EnumSet.of(SUPPORT_MANAGE, BEHAVIOUR_LOG, BEHAVIOUR_MANAGE, STAFF_SELF, CONTENT_VIEW)),
   /** Store keeper: vendors, stock, purchase orders, assets and the school store. */
-  STORE_KEEPER(false, EnumSet.of(INVENTORY_MANAGE, STAFF_SELF, CONTENT_VIEW));
+  STORE_KEEPER(
+      false, EnumSet.of(STORE_MANAGE, STORE_SELL, INVENTORY_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

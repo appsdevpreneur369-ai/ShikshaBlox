@@ -276,13 +276,21 @@ over-receipt is refused; a disposed asset is frozen. CSV cells are protected aga
 Not in M21 yet: quotations comparison, vendor payments and ledger, stock locations, barcode scanning, depreciation,
 Tally XML.
 
+**M46 School store & POS** (Global; add-on elsewhere, granted to the demo school): package `store`,
+`V2026_12_01_0039`, Studio `/store`, `/print/store-receipt`, portal section `x/store`, check `store-check.mjs`. Needs
+M21 (sales are stock movements); uses M06 to add a sale to a fee account. Permissions `store:sell` (store keeper,
+accountant, admin) and `store:manage` (store keeper, admin). Rules: a size takes one or more stock items (kits); a
+sale is idempotent by `requestId` and never oversells; receipts and returns cannot be deleted; pre-orders keep the
+price shown to the parent and are paid at the counter.
+Not in M46 yet: online payment, barcode scanning, GST invoices, exchanges in one step, wallet payment (M16),
+automatic fee credit when a fees sale is returned (adjust it in Fees).
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Finance & admin: M46 School store.
 - Campus: M16 Meals, M20 Hostel,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
