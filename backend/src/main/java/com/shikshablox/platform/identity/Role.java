@@ -40,6 +40,8 @@ import static com.shikshablox.platform.identity.Permission.IDCARDS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.INVENTORY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.LIBRARY_MANAGE;
+import static com.shikshablox.platform.identity.Permission.LMS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.LMS_TEACH;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_APPROVE;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_MANAGE;
@@ -70,6 +72,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          LMS_MANAGE,
+          LMS_TEACH,
           ANALYTICS_VIEW,
           IT_MANAGE,
           FACILITIES_MANAGE,
@@ -131,6 +135,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          LMS_MANAGE,
+          LMS_TEACH,
           ANALYTICS_VIEW,
           IT_MANAGE,
           FACILITIES_MANAGE,
@@ -211,6 +217,7 @@ public enum Role {
   TEACHER(
       false,
       EnumSet.of(
+          LMS_TEACH,
           AFTERCARE_RUN,
           TRIPS_RUN,
           BEHAVIOUR_LOG,
@@ -224,6 +231,7 @@ public enum Role {
   EXAM_CELL(
       false,
       EnumSet.of(
+          LMS_TEACH,
           STAFF_SELF,
           EXAMS_MANAGE,
           MARKS_ENTER,

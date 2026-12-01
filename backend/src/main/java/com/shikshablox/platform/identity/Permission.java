@@ -121,6 +121,10 @@ public enum Permission {
   IT_MANAGE("it:manage"),
   /** Command centre and reports; each figure also needs the right to see it (M27). */
   ANALYTICS_VIEW("analytics:view"),
+  /** One's own course spaces, lessons and quizzes (M23). */
+  LMS_TEACH("lms:teach"),
+  /** Every course space (M23). */
+  LMS_MANAGE("lms:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

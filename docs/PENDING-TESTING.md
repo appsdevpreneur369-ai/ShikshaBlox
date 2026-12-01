@@ -32,6 +32,7 @@ before it).
 | 20 | M41 Facilities & bookings | `feat/m41-facilities` | [ ] | [ ] | [ ] |
 | 21 | M42 IT assets & devices | `feat/m42-itassets` | [ ] | [ ] | [ ] |
 | 22 | M27 Analytics & command centre | `feat/m27-analytics` | [ ] | [ ] | [ ] |
+| 23 | M23 Learning (LMS) | `feat/m23-lms` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -721,5 +722,30 @@ node e2e/staging-check.mjs analytics
 | `accounts@greenfield.test` | **Analytics** | Fee figures only, no staff or admissions |
 
 - [ ] Which reports from the spec's report list matter most to your first schools?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 23. M23 Learning (LMS)
+
+### Automated check
+
+```
+node e2e/staging-check.mjs learning
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` | **Learning**: open the sample course; add a live class with a link | Listed with time |
+| `teacher@greenfield.test` | Create a quiz with two questions and publish it | Published |
+| Parent portal (phone) | **Learning**: open the course, mark a lesson done, hand in the quiz | Score shown |
+| `teacher@greenfield.test` | Look at **Progress** | Lessons and best score per learner |
+
+- [ ] Do your schools need students to have their own sign-ins, apart from the parent's?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

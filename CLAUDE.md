@@ -326,13 +326,21 @@ most 5,000 rows, audits each run and protects CSV cells against formulas.
 Not in M27 yet: scheduled reports by email, charts inside custom reports, subject and teacher trends, campus
 comparison (M30), BI warehouse export.
 
+**M23 LMS & virtual classroom** (Global; add-on elsewhere, granted to the demo school): package `lms`,
+`V2026_12_01_0045`, Studio `/learning`, portal section `x/learning`, check `learning-check.mjs`. Learners use the
+family portal (students have no sign-in). Permissions `lms:teach` (teachers, exam cell: own courses) and `lms:manage`
+(admin). Rules: only `https://` links; a quiz is published only with questions; right answers are sent only when no
+attempt is left or it has closed; questions are locked once answered; a course with attempts is not deleted.
+Not in M23 yet: student sign-ins, file uploads (use M10 homework), built-in video calls (a link to the school's tool),
+question banks, written-answer questions, LTI and OneRoster (OneRoster export comes with M29).
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Learning & enterprise: M23 LMS, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
+- Learning & enterprise: M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another
