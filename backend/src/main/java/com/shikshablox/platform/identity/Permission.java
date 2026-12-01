@@ -91,6 +91,10 @@ public enum Permission {
   BEHAVIOUR_MANAGE("behaviour:manage"),
   /** Referrals, support plans, sessions and reviews (M24). */
   SUPPORT_MANAGE("support:manage"),
+  /** Propose trips and run the ones one is on (M35). */
+  TRIPS_RUN("trips:run"),
+  /** Approve trips and see every trip (M35). */
+  TRIPS_APPROVE("trips:approve"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

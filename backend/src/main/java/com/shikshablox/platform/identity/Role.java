@@ -43,6 +43,8 @@ import static com.shikshablox.platform.identity.Permission.SUPPORT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TIMETABLE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TRANSPORT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TRANSPORT_RIDE;
+import static com.shikshablox.platform.identity.Permission.TRIPS_APPROVE;
+import static com.shikshablox.platform.identity.Permission.TRIPS_RUN;
 
 import java.util.EnumSet;
 import java.util.Set;
@@ -55,6 +57,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          TRIPS_APPROVE,
+          TRIPS_RUN,
           SUPPORT_MANAGE,
           BEHAVIOUR_MANAGE,
           BEHAVIOUR_LOG,
@@ -101,6 +105,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          TRIPS_APPROVE,
+          TRIPS_RUN,
           SUPPORT_MANAGE,
           BEHAVIOUR_MANAGE,
           BEHAVIOUR_LOG,
@@ -165,6 +171,7 @@ public enum Role {
   TEACHER(
       false,
       EnumSet.of(
+          TRIPS_RUN,
           BEHAVIOUR_LOG,
           ACTIVITIES_TAKE,
           STAFF_SELF,

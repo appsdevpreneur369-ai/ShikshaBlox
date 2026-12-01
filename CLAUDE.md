@@ -248,6 +248,16 @@ shared, with its own summary, and their agreement is cleared when the wording ch
 Not in M24 yet: plan templates, document attachments, timetable of sessions, M34 restricted referrals, exam-board
 access arrangement exports.
 
+**M35 Trips, excursions & permissions** (Standard/Global): package `trips` (`Excursion*` classes; M14 has bus
+"trips"), `V2026_12_01_0036`, Studio `/trips` (menu "Excursions"), `/print/trip-pack`, portal section `x/trips`, check
+`trips-check.mjs`. Uses M06 (`FeeService.addCharge`) and reads M17 health profiles when present. Permissions
+`trips:run` (teachers) and `trips:approve` (admin). Rules: approval needs a leader, a risk assessment and an emergency
+number; a change of place, time or charge cancels approval and consent; only consented students are counted, charged
+and put in the medical pack; only the trip's staff or an approver open it, and each pack opening is audited; the log
+cannot be edited.
+Not in M35 yet: offline headcounts (print or save the pack instead), online payment, overseas passport and visa
+details, drawn signatures (a typed name is recorded).
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -255,7 +265,7 @@ access arrangement exports.
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- Campus: M16 Meals, M20 Hostel, M35 Trips, M36 After-school,
+- Campus: M16 Meals, M20 Hostel, M36 After-school,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 

@@ -23,6 +23,7 @@ before it).
 | 11 | M33 Behaviour & pastoral care | `feat/m33-behaviour` | [ ] | [ ] | [ ] |
 | 12 | M34 Safeguarding | `feat/m34-safeguarding` | [ ] | [ ] | [ ] |
 | 13 | M24 Counselling & inclusion | `feat/m24-support` | [ ] | [ ] | [ ] |
+| 14 | M35 Trips & permissions | `feat/m35-trips` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -479,5 +480,31 @@ node e2e/staging-check.mjs support
 
 - [ ] Who besides the counsellor should see support plans? School admins can today.
 - [ ] What should Standard schools pay to add this? It is in the Global plan only.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 14. M35 Trips & permissions
+
+### Automated check
+
+```
+node e2e/staging-check.mjs trips
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` | **Excursions**: propose a trip, add risks, invite a class | Waiting for approval |
+| `admin@greenfield.test` | Approve it | Approved |
+| Parent portal | **Trips and permission slips**: sign with a medical note | Recorded |
+| `admin@greenfield.test` | **Charge those who consented**; check the fee account | One charge each |
+| `teacher@greenfield.test` (phone) | Open **Contact & medical pack**, save as PDF; run a headcount | Missing names shown |
+
+- [ ] Have the school check the permission-slip wording and whether a typed name is enough.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
