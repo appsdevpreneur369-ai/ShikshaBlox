@@ -344,13 +344,24 @@ Not in M29 yet: payment, biometric, accounting and messaging connectors (need pr
 LTI, an API reference page. Webhooks are sent only while an API instance is running (Cloud Run may idle); a name that
 changes its address between the check and the send is not defended against.
 
+**M30 Multi-campus & group control** (add-on; listed under Global so it can be granted, as Greenfield has it):
+package `campusgroup`, `V2026_12_01_0047`, Studio `/group`, check `group-check.mjs`. A group links separate school
+organisations. Permission `group:manage` (admin). Demo: Greenfield leads a group with a second fictional school
+`greenfield-north` (sign-in `admin@greenfield-north.test`). Rules: a school joins only by accepting an invitation made
+with its code, and chooses what totals to share; the lead sees totals, never records; every cross-school read or write
+goes through the `across` / `inSchool` helpers in `GroupService`, each limited to the caller's group; a transfer sends
+name, class, birth date and parent contacts only, creates the student when the receiver accepts, and then marks them
+withdrawn at the sender; leaving ends sharing, policies and open offers.
+Not in M30 yet: campus-wide user roles and one sign-in across schools, central settings and website templates, staff
+transfers, group fee or academic analytics beyond the totals, transfer of marks and attendance history.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Learning & enterprise: M28 AI co-pilots, M30 Multi-campus.
+- Learning & enterprise: M28 AI co-pilots.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another

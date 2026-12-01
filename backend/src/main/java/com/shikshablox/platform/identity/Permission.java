@@ -127,6 +127,8 @@ public enum Permission {
   LMS_MANAGE("lms:manage"),
   /** API keys, webhooks and data export to other systems (M29). */
   INTEGRATIONS_MANAGE("integrations:manage"),
+  /** Group membership, sharing, policies and transfers between campuses (M30). */
+  GROUP_MANAGE("group:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

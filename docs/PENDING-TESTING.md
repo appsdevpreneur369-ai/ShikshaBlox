@@ -34,6 +34,7 @@ before it).
 | 22 | M27 Analytics & command centre | `feat/m27-analytics` | [ ] | [ ] | [ ] |
 | 23 | M23 Learning (LMS) | `feat/m23-lms` | [ ] | [ ] | [ ] |
 | 24 | M29 Integrations | `feat/m29-integrations` | [ ] | [ ] | [ ] |
+| 25 | M30 Multi-campus & group | `feat/m30-campus` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -774,5 +775,32 @@ node e2e/staging-check.mjs integrations
 | `admin@greenfield.test` | **Export**: prepare and download the files | Open in a spreadsheet |
 
 - [ ] Which systems do your first schools need connected (payment gateway, Tally, biometric, LMS)?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 25. M30 Multi-campus & group
+
+### Automated check
+
+```
+node e2e/staging-check.mjs group
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `admin@greenfield.test` | **Group > Shared totals** | North shows only what it shares |
+| `admin@greenfield-north.test` | **Group**: change what is shared | Lead's totals follow |
+| `admin@greenfield.test` | **Policies**: publish one; North adopts it with a note | Adoption counted |
+| `admin@greenfield.test` | **Transfers**: offer a made-up student to North | North sees the offer |
+| `admin@greenfield-north.test` | Accept into a class | Student appears there, withdrawn at Greenfield |
+
+- [ ] Is a group of separate schools the right shape for your multi-campus customers, or one school with several campuses sharing staff sign-ins? The second needs different work.
+- [ ] What is the price of this add-on?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

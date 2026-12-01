@@ -249,6 +249,9 @@ const FEATURE_LABEL: Record<string, string> = {
   api_access: "API keys",
   webhooks: "Webhooks",
   oneroster_export: "Learning-system export",
+  group_reports: "Shared totals",
+  group_policies: "Group policies",
+  group_transfers: "Student transfers",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -295,6 +298,7 @@ const MODULE_LABEL: Record<string, string> = {
   ANALYTICS: "Analytics",
   LMS: "Learning (LMS)",
   INTEGRATIONS: "Integrations",
+  MULTI_CAMPUS: "Multi-campus",
 };
 
 function formatValue(key: string, value: number) {
