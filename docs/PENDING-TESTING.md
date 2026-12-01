@@ -30,6 +30,7 @@ before it).
 | 18 | M16 Meals & canteen | `feat/m16-meals` | [ ] | [ ] | [ ] |
 | 19 | M20 Hostel & boarding | `feat/m20-hostel` | [ ] | [ ] | [ ] |
 | 20 | M41 Facilities & bookings | `feat/m41-facilities` | [ ] | [ ] | [ ] |
+| 21 | M42 IT assets & devices | `feat/m42-itassets` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -668,5 +669,31 @@ node e2e/staging-check.mjs facilities
 | `facilities@greenfield.test` | **Inspections**: record the water test with a certificate | Next date moves on |
 
 - [ ] Which inspections does each school's board or local authority require? The two samples are examples.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 21. M42 IT assets & devices
+
+### Automated check
+
+```
+node e2e/staging-check.mjs it
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `itadmin@greenfield.test` | **IT desk > Devices & loans**: lend a tablet to a student | **not yet accepted** |
+| Parent portal | **Devices**: accept the loan; register the child's own device | Accepted; waiting |
+| `teacher@greenfield.test` | **IT desk**: ask for help; register own laptop | Request number |
+| `itadmin@greenfield.test` | Answer the request; allow the personal device; record the return | Statuses change |
+| `itadmin@greenfield.test` | **Rules**: publish the school's own text | New version shown |
+
+- [ ] Replace the sample device rules with the school's own. Say which MDM product schools use.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

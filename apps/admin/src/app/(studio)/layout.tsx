@@ -71,6 +71,7 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
     if (permissions.includes("hostel:run")) items.push({ href: "/hostel", label: "Hostel" });
     if (permissions.includes("staff:self"))
       items.push({ href: "/facilities", label: "Facilities" });
+    if (permissions.includes("staff:self")) items.push({ href: "/it", label: "IT desk" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))
@@ -114,6 +115,7 @@ const ROLE_LABEL: Record<string, string> = {
   CANTEEN: "Canteen",
   WARDEN: "Warden",
   FACILITIES_MANAGER: "Facilities",
+  IT_ADMIN: "IT admin",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };

@@ -117,6 +117,8 @@ public enum Permission {
   HOSTEL_MANAGE("hostel:manage"),
   /** Repairs, inspections, spaces and booking decisions (M41). */
   FACILITIES_MANAGE("facilities:manage"),
+  /** Devices, loans, personal devices and IT requests (M42). */
+  IT_MANAGE("it:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

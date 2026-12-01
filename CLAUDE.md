@@ -310,13 +310,20 @@ priority (4 h, 1, 3, 7 days) counted from when it was raised; a space is never d
 spaces can require approval; inspection records cannot be changed; a failed inspection stays due.
 Not in M41 yet: parent or student reports, photos, reminders by message, recurring bookings, external hire billing.
 
+**M42 IT assets & devices** (Global; add-on elsewhere, granted to the demo school): package `itassets`,
+`V2026_12_01_0043`, Studio `/it` ("IT desk"), portal section `x/devices`, check `it-check.mjs`. Role `IT_ADMIN`;
+permission `it:manage`; every staff member sees their loans, registers a device and asks for help. Rules: a device is
+with one borrower (unique index); only a working device is lent; the borrower (staff or parent) accepts the current
+rules; personal devices need accepted rules (four at most); a student with loan history cannot be deleted.
+Not in M42 yet: MDM integration (Google Admin, Intune, Jamf), damage charges, network access control from the BYOD
+list.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Campus: M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.

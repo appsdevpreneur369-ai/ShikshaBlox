@@ -235,6 +235,10 @@ const FEATURE_LABEL: Record<string, string> = {
   fac_tickets: "Repair requests",
   fac_bookings: "Room and ground booking",
   fac_inspections: "Inspections and certificates",
+  it_register: "Device register",
+  it_loans: "Device loans",
+  it_byod: "Personal devices",
+  it_helpdesk: "IT help desk",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -277,6 +281,7 @@ const MODULE_LABEL: Record<string, string> = {
   MEALS: "Meals & canteen",
   HOSTEL: "Hostel & boarding",
   FACILITIES: "Facilities & bookings",
+  IT_ASSETS: "IT assets & devices",
 };
 
 function formatValue(key: string, value: number) {

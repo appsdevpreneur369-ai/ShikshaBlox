@@ -690,6 +690,16 @@ public class SisService implements UsageMeter {
             throw ApiException.conflict(
                 "has_wallet", "This student has a canteen wallet history. Withdraw them instead.");
           }
+          long devices =
+              jdbc.sql("select count(*) from it_loan where student_id = ?")
+                  .param(id)
+                  .query(Long.class)
+                  .single();
+          if (devices > 0) {
+            throw ApiException.conflict(
+                "has_device_loans",
+                "School devices have been lent to this student. Withdraw them instead.");
+          }
           long certificates =
               jdbc.sql(
                       "select count(*) from certificate where student_id = ? and status = 'ISSUED'")

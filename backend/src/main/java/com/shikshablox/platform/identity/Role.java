@@ -37,6 +37,7 @@ import static com.shikshablox.platform.identity.Permission.HOSTEL_RUN;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IDCARDS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.INVENTORY_MANAGE;
+import static com.shikshablox.platform.identity.Permission.IT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.LIBRARY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_APPROVE;
@@ -68,6 +69,7 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          IT_MANAGE,
           FACILITIES_MANAGE,
           HOSTEL_MANAGE,
           HOSTEL_RUN,
@@ -127,6 +129,7 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          IT_MANAGE,
           FACILITIES_MANAGE,
           HOSTEL_MANAGE,
           HOSTEL_RUN,
@@ -271,7 +274,9 @@ public enum Role {
   /** Warden or house parent: boarders, roll calls, outings and visitors (M20). */
   WARDEN(false, EnumSet.of(HOSTEL_MANAGE, HOSTEL_RUN, STAFF_SELF, CONTENT_VIEW)),
   /** Facilities manager: repairs, inspections and bookings (M41). */
-  FACILITIES_MANAGER(false, EnumSet.of(FACILITIES_MANAGE, STAFF_SELF, CONTENT_VIEW));
+  FACILITIES_MANAGER(false, EnumSet.of(FACILITIES_MANAGE, STAFF_SELF, CONTENT_VIEW)),
+  /** IT administrator: devices, loans, personal devices and the IT help desk (M42). */
+  IT_ADMIN(false, EnumSet.of(IT_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;
