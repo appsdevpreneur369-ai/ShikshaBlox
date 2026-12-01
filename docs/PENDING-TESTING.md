@@ -6,6 +6,31 @@ Testing that needs you, one section per module. Test in this order: each module 
 `main` only after its staging check passes. Until then it stays on its own branch (each branch includes the ones
 before it).
 
+## Test everything in one go
+
+All 46 modules are built. Staging runs release v62, which contains every module below.
+
+1. In a normal terminal (not with `!`, it takes more than an hour), from `D:\ShikshaBlox-Schools-ERP`:
+
+   ```
+   node e2e/staging-check-all.mjs
+   ```
+
+   It runs the 29 pending checks, pauses for the sign-in limits and ends with a list of passed and failed modules.
+   Run it between 07:00 and 21:00 India time if you add `--all` (the attendance check needs school hours).
+2. Paste the final list (and any failure text) to Claude.
+3. Do the walkthroughs below in your own time, in order.
+4. When all is well, the newest branch `feat/m37-counselling` is merged into `main`; it contains all the others.
+
+All 46 module checks passed on the development machine on 2026-12-01. That is not a staging result.
+
+### To decide before merging
+
+- [ ] The automatic build checks on GitHub (CI) are expected to fail for two older reasons: unformatted files already
+      on `main`, and an API document not refreshed since 18 November. Shall Claude fix both?
+- [ ] Security: the staff sign-in limit per network address can be bypassed by a forged header (the limit per account
+      and the lockout still work). The same header weakness is in the product website's demo form. Shall Claude fix it?
+
 ## Status at a glance
 
 | # | Module | Branch | Automated staging check | Your walkthrough | Merged to `main` |

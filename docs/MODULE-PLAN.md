@@ -1,5 +1,8 @@
 # Module build plan: dependencies and order
 
+**Status 2026-12-01: all 29 modules in this plan are built** on stacked branches, waiting for the owner's check
+(`docs/PENDING-TESTING.md`). The table is kept as the record of dependencies.
+
 Written 2026-11-30. 17 of 46 modules are on `main` (see `CLAUDE.md`). This is the order for the remaining 29,
 following the owner's rule (small and medium schools first; international last) and the activation rules in spec
 §22.10. **Hard** dependencies must exist before a module is built; **soft** ones add features when present.

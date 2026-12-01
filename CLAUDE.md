@@ -4,7 +4,9 @@ Multi-tenant, modular School ERP and school website platform by Aurora Blossom, 
 medium first, international later). Each module (M01–M46) is licensed per plan. Product spec:
 `docs/ShikshaBlox-Schools-ERP-v2.md` (module catalogue §5). Prices: `docs/PRICING-MATH.md`.
 
-**Last updated: 2026-12-01** (17 of 46 modules on `main`; M05, M22, M39, M40, M14, M15, M17, M18 and M44 built on branches, see `docs/PENDING-TESTING.md`). Update the module tables below whenever a module changes.
+**Last updated: 2026-12-01** (all 46 modules built: 17 on `main`, 29 on stacked branches awaiting the owner's
+check; `feat/m37-counselling` contains all of them; see `docs/PENDING-TESTING.md`). Update the module tables below
+whenever a module changes.
 
 ## Tech stack
 
@@ -106,7 +108,8 @@ email notification (no SMTP on staging).
 | M31 | Early years | `earlyyears` | 0020 | Early years | "Today at school" | `early-years-check.mjs` |
 | M45 | External exam entries (Standard/Global) | `externalexams` | 0021 | Board entries | "Board & external exams" | `external-exams-check.mjs` |
 
-Latest merged staging release: v50 (M06), staging check passed on 2026-11-30.
+Latest merged staging release: v50 (M06), staging check passed on 2026-11-30. Latest staging deployment: v62 (all 46
+modules, from `feat/m37-counselling`, not merged).
 
 ### Finance & administration
 
@@ -126,7 +129,8 @@ settlement, GST, TC / report-card holds for dues, Tally XML (CSV export only), d
 
 ### Built, awaiting the owner's staging check
 
-Branches are stacked (each contains the ones before it); merge each into `main` when its check passes. Owner's testing
+Branches are stacked (each contains the ones before it); fixes go on the newest branch, which is merged into
+`main` once the checks pass. Owner's testing
 tasks: `docs/PENDING-TESTING.md`. On 2026-11-30 the owner approved building further modules before testing.
 
 | ID | Module | Package | Flyway | Studio | Check |
@@ -399,12 +403,19 @@ storing or sending recommendation letters, reminders by message, student sign-in
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
-## Not built yet
+## Build status
 
+All 46 modules are built (2026-12-01). Depth that is still missing is listed per module under "Not in ... yet".
+Dependencies and the order they were built in: `docs/MODULE-PLAN.md`.
 
-Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
-Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another
-module depends on it.
+Known before merging to `main` (found 2026-12-01, not fixed):
+- CI's format check fails on files that were already unformatted on `main` (about 85).
+- CI's API document check: `docs/api/openapi.json` has not been refreshed since 2026-11-18, and refreshing it breaks
+  the Studio type check because records with the same simple name in different modules share one schema name.
+- The API takes the visitor address from the first `X-Forwarded-For` entry (`forward-headers-strategy: framework`),
+  so the per-address staff sign-in limit and the audit address can be spoofed (per-account limit and lockout still
+  hold). `apps/www/src/app/api/demo-request/route.ts` does the same, and public API forms accept `X-Client-IP` from
+  any direct caller (per-school caps still hold).
 
 Test-mode placeholders the owner is arranging (do not treat as blockers): WhatsApp Business + DLT SMS (comms runs
 in TEST provider mode), certificate e-sign, QR/RFID/biometric attendance, question bank / OMR / seating / HPC.
@@ -460,6 +471,7 @@ TAG=vN ONLY=api bash infra/gcp/deploy-staging.sh      # also: site | demo | stud
 
 # Module check on staging (run by the owner: it reads the demo sign-in value from Secret Manager)
 node e2e/staging-check.mjs <module>
+node e2e/staging-check-all.mjs                        # all pending modules, paced; over an hour
 
 # Production website
 gcloud builds submit --project <project> --region asia-south1 --config infra/gcp/cloudbuild-www.yaml --substitutions=_TAG=prodN .
@@ -472,6 +484,8 @@ The demo password is in Secret Manager (`seed-password`). Never commit secrets. 
 
 ## Gotchas
 
+- Staff sign-in is limited to 10 per account per 15 minutes and parent set-up to 10 per address: run module checks
+  in groups of about six and restart the local stack between groups.
 - Private files that belong to a student or staff member must be added to the key query in `SisService.delete` /
   `StaffService.delete`, or they stay in storage after the record is deleted.
 - School-site routes take the visitor address with `clientIp()` (`apps/site/src/lib/client-ip.ts`), never the first
