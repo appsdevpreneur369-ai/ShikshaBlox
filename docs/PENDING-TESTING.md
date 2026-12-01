@@ -8,7 +8,7 @@ before it).
 
 ## Test everything in one go
 
-All 46 modules are built. Staging runs release v62, which contains every module below.
+All 46 modules are built. Staging runs release v63, which contains every module below.
 
 1. In a normal terminal (not with `!`, it takes more than an hour), from `D:\ShikshaBlox-Schools-ERP`:
 
@@ -24,12 +24,18 @@ All 46 modules are built. Staging runs release v62, which contains every module 
 
 All 46 module checks passed on the development machine on 2026-12-01. That is not a staging result.
 
-### To decide before merging
+### Fixed on 2026-12-01 (release v63)
 
-- [ ] The automatic build checks on GitHub (CI) are expected to fail for two older reasons: unformatted files already
-      on `main`, and an API document not refreshed since 18 November. Shall Claude fix both?
-- [ ] Security: the staff sign-in limit per network address can be bypassed by a forged header (the limit per account
-      and the lockout still work). The same header weakness is in the product website's demo form. Shall Claude fix it?
+- Sign-in and public form limits can no longer be got round by faking the visitor's address. Checked on staging.
+- The problems that would have failed GitHub's automatic checks are fixed. Every step passes on the development
+  machine except starting the Docker version, which it cannot run. GitHub has not run the checks on this branch yet.
+
+### Yours to do or decide (none of these blocks your testing)
+
+- [ ] After your testing, open a pull request from `feat/m37-counselling` to `main` so GitHub runs its checks before
+      the merge.
+- [ ] Moriah's website: redeploy it when you are happy for it to change. Until then its public forms behave as before.
+- [ ] shikshablox.com: same. Before that release the address setting for Firebase Hosting must be checked.
 
 ## Status at a glance
 

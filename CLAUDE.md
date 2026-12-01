@@ -60,6 +60,8 @@ docs/                    spec, ADRs 0001-0008, OpenAPI, pricing math, progress n
   per-school `entitlement` rows. Services call `entitlements.requireModule(CODE)` / `hasModule(CODE)`.
 - **Audit**: append-only `audit_log`, written through `AuditService`.
 - **Files** (ADR 0006): private and public buckets, type detected from file signature, images re-encoded to WebP.
+- **Visitor address**: `ClientAddressFilter` takes the address the hosting platform appended to `X-Forwarded-For`;
+  `X-Client-IP` is believed only with `X-SB-Proxy` = `SB_PROXY_SECRET`. Web servers call `visitorHeaders()`.
 - **Studio -> API**: client components call `sb()` (`apps/admin/src/lib/studio.ts`) -> `/api/backend/*` bridge ->
   `/api/admin/v1/*`. Writes need the `X-Studio: 1` header.
 - **Parent portal**: phone + PIN accounts; `apps/site/src/app/api/portal/[...path]/route.ts` is an allow-list
@@ -108,7 +110,7 @@ email notification (no SMTP on staging).
 | M31 | Early years | `earlyyears` | 0020 | Early years | "Today at school" | `early-years-check.mjs` |
 | M45 | External exam entries (Standard/Global) | `externalexams` | 0021 | Board entries | "Board & external exams" | `external-exams-check.mjs` |
 
-Latest merged staging release: v50 (M06), staging check passed on 2026-11-30. Latest staging deployment: v62 (all 46
+Latest merged staging release: v50 (M06), staging check passed on 2026-11-30. Latest staging deployment: v63 (all 46
 modules, from `feat/m37-counselling`, not merged).
 
 ### Finance & administration
@@ -408,14 +410,16 @@ storing or sending recommendation letters, reminders by message, student sign-in
 All 46 modules are built (2026-12-01). Depth that is still missing is listed per module under "Not in ... yet".
 Dependencies and the order they were built in: `docs/MODULE-PLAN.md`.
 
-Known before merging to `main` (found 2026-12-01, not fixed):
-- CI's format check fails on files that were already unformatted on `main` (about 85).
-- CI's API document check: `docs/api/openapi.json` has not been refreshed since 2026-11-18, and refreshing it breaks
-  the Studio type check because records with the same simple name in different modules share one schema name.
-- The API takes the visitor address from the first `X-Forwarded-For` entry (`forward-headers-strategy: framework`),
-  so the per-address staff sign-in limit and the audit address can be spoofed (per-account limit and lockout still
-  hold). `apps/www/src/app/api/demo-request/route.ts` does the same, and public API forms accept `X-Client-IP` from
-  any direct caller (per-school caps still hold).
+Before merging to `main` (state on 2026-12-01):
+- Fixed: the format check, the API document (nested records are now named `Outer.Inner`), spoofable visitor
+  addresses, and out-of-date tests. Every CI step passes locally except starting the Docker stack, which needs Docker;
+  CI itself runs only on a pull request or a push to `main`, so it has not run on this branch.
+- Moriah's website and the production product website still run releases that do not send the proxy secret. The
+  staging API lets their public forms keep naming the address (`SB_UNSIGNED_CLIENT_IP_HOSTS`). Remove each host from
+  `infra/gcp/deploy-staging.sh` after redeploying that website.
+- Before the next production website release, check how many `X-Forwarded-For` entries Firebase Hosting adds after
+  the visitor's and set `TRUSTED_PROXY_HOPS` (see `infra/gcp/deploy-www-prod.sh`), or visitors share one limit.
+- The proxy secret reuses `site-revalidate-secret` so that nothing new is billed.
 
 Test-mode placeholders the owner is arranging (do not treat as blockers): WhatsApp Business + DLT SMS (comms runs
 in TEST provider mode), certificate e-sign, QR/RFID/biometric attendance, question bank / OMR / seating / HPC.
@@ -443,7 +447,9 @@ pnpm lint; pnpm typecheck; pnpm test; pnpm build
 docker compose up --build              # full local stack (see README.md)
 ```
 
-Docker is not running on the development machine, so `*IT` tests fail there; run
+Docker is not running on the development machine, so `*IT` tests fail there. `bash scripts/local-stack/run.sh it`
+runs everything CI runs for the backend against a throwaway local PostgreSQL (it also rewrites
+`docs/api/openapi.json`; follow with `pnpm api:generate` after API changes). Without a database, run
 `.\mvnw test "-Dtest=!*IT" "-Dsurefire.failIfNoSpecifiedTests=false"`. To exercise migrations, seed data and the
 `e2e/*-check.mjs` scripts before deploying, use the Docker-free stack in `scripts/local-stack/README.md`.
 
@@ -488,8 +494,10 @@ The demo password is in Secret Manager (`seed-password`). Never commit secrets. 
   in groups of about six and restart the local stack between groups.
 - Private files that belong to a student or staff member must be added to the key query in `SisService.delete` /
   `StaffService.delete`, or they stay in storage after the record is deleted.
-- School-site routes take the visitor address with `clientIp()` (`apps/site/src/lib/client-ip.ts`), never the first
-  `X-Forwarded-For` entry.
+- A route that calls the API for a visitor sends `visitorHeaders(request.headers)`; never read the first
+  `X-Forwarded-For` entry. The Studio, the sites and the product website need `SB_PROXY_SECRET`, or all their
+  visitors share one rate limit.
+- A new controller record is named `Outer.Inner` in the API document; `SchemaNamesTest` keeps names unique.
 - Never call `TenantContext.callAsSystem/runAsSystem` inside a transaction (it throws). RLS already lets a school
   read its own staff and role rows.
 - `JdbcClient ... .query(mapper).optional()` with a mapper returning null gives an empty Optional.

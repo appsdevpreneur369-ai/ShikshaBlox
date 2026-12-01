@@ -8,7 +8,10 @@ the `SEED_PASSWORD` value in `.env.example`, on `localhost` only.
 bash scripts/local-stack/run.sh up                      # fresh database, build, start, wait for demo data
 bash scripts/local-stack/run.sh check fees portal       # runs e2e/<name>-check.mjs, screenshots in e2e/test-results
 bash scripts/local-stack/run.sh down                    # stop everything, delete the data
+bash scripts/local-stack/run.sh it                      # backend as CI runs it: build, format check, all tests
 ```
+
+`it` uses its own cluster on port 5498 and rewrites `docs/api/openapi.json`.
 
 Needs ports 3000, 3001, 8080, 5499 and 9000. Logs are in `$SB_LOCAL_DIR` (default `/tmp/sb-local`).
 `PG_BIN` overrides the PostgreSQL folder (default `C:/Program Files/PostgreSQL/18/bin`).
