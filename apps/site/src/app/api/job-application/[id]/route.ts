@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { clientIp } from "@/lib/client-ip";
 import { normaliseHost } from "@/lib/host";
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
@@ -24,8 +25,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES) return tooLarge();
   const body = await request.arrayBuffer();
   if (body.byteLength > MAX_BYTES) return tooLarge();
-  // The last address is added by the hosting platform; earlier ones can be made up by the sender.
-  const ip = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "";
+  const ip = clientIp(request.headers);
   try {
     const res = await fetch(
       `${API}/api/public/v1/careers/${id}/applications?host=${encodeURIComponent(host)}`,

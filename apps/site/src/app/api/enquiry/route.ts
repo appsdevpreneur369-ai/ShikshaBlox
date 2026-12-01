@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { clientIp } from "@/lib/client-ip";
 import { normaliseHost } from "@/lib/host";
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
@@ -12,7 +13,7 @@ export async function POST(request: NextRequest) {
   if (!host) return NextResponse.json({ message: "Bad request" }, { status: 400 });
   const body = await request.text();
   if (body.length > 10_000) return NextResponse.json({ message: "Too large" }, { status: 413 });
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+  const ip = clientIp(request.headers);
   try {
     const res = await fetch(`${API}/api/public/v1/enquiries?host=${encodeURIComponent(host)}`, {
       method: "POST",

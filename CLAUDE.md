@@ -211,8 +211,8 @@ check `idcards-check.mjs`. Needs M04; uses M05 (staff cards), M06 (replacement f
 card). Permission `idcards:manage` (front office, school admin); `gate:operate` may check a card. Rules: one working
 card per person and one per chip number (unique indexes); the public QR page never names the holder; photographs are in
 private storage; a parent can block their own child's card.
-Not in M44 yet: writing RFID/NFC chips, vendor-specific print templates, photo cropping, removal of stored photographs
-when a student record is deleted, visitor cards (M15 passes cover visitors).
+Not in M44 yet: writing RFID/NFC chips, vendor-specific print templates, photo cropping, visitor cards (M15 passes cover
+visitors).
 
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
@@ -296,6 +296,10 @@ The demo password is in Secret Manager (`seed-password`). Never commit secrets. 
 
 ## Gotchas
 
+- Private files that belong to a student or staff member must be added to the key query in `SisService.delete` /
+  `StaffService.delete`, or they stay in storage after the record is deleted.
+- School-site routes take the visitor address with `clientIp()` (`apps/site/src/lib/client-ip.ts`), never the first
+  `X-Forwarded-For` entry.
 - Never call `TenantContext.callAsSystem/runAsSystem` inside a transaction (it throws). RLS already lets a school
   read its own staff and role rows.
 - `JdbcClient ... .query(mapper).optional()` with a mapper returning null gives an empty Optional.

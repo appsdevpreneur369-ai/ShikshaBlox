@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { clientIp } from "@/lib/client-ip";
 import { normaliseHost } from "@/lib/host";
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
@@ -68,7 +69,7 @@ async function handle(request: NextRequest, ctx: { params: Promise<{ path: strin
   if (body && body.length > 2000)
     return NextResponse.json({ detail: "Too large" }, { status: 413 });
   const token = request.cookies.get(COOKIE)?.value;
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+  const ip = clientIp(request.headers);
   let res: Response;
   try {
     res = await fetch(`${API}/api/public/v1/portal/${action}?host=${encodeURIComponent(host)}`, {

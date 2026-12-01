@@ -682,9 +682,20 @@ public class SisService implements UsageMeter {
                 "has_certificates",
                 "Certificates have been issued to this student. Withdraw them instead, or cancel the certificates first.");
           }
+          // Every private file that goes with the record, including other modules' photographs.
           List<String> k =
-              jdbc.sql("select storage_key from student_document where student_id = ?")
-                  .param(id)
+              jdbc.sql(
+                      """
+                      select storage_key from student_document where student_id = :id
+                      union all select storage_key from homework_submission
+                        where student_id = :id and storage_key is not null
+                      union all select photo_key from ey_observation
+                        where student_id = :id and photo_key is not null
+                      union all select photo_key from ey_pickup
+                        where student_id = :id and photo_key is not null
+                      union all select photo_key from idcard_photo where student_id = :id
+                      """)
+                  .param("id", id)
                   .query(String.class)
                   .list();
           jdbc.sql("delete from student where id = ?").param(id).update();

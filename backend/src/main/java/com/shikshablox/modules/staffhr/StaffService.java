@@ -607,8 +607,14 @@ public class StaffService {
       keys =
           tx.execute(t -> {
             List<String> k =
-                jdbc.sql("select storage_key from staff_document where staff_id = ?")
-                    .param(id)
+                jdbc.sql(
+                        """
+                        select storage_key from staff_document where staff_id = :id
+                        union all select file_key from training_record
+                          where staff_id = :id and file_key is not null
+                        union all select photo_key from idcard_photo where staff_id = :id
+                        """)
+                    .param("id", id)
                     .query(String.class)
                     .list();
             jdbc.sql("delete from staff where id = ?").param(id).update();
