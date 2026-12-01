@@ -11,6 +11,8 @@ import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MARK;
 import static com.shikshablox.platform.identity.Permission.AUDIT_VIEW;
 import static com.shikshablox.platform.identity.Permission.BEHAVIOUR_LOG;
 import static com.shikshablox.platform.identity.Permission.BEHAVIOUR_MANAGE;
+import static com.shikshablox.platform.identity.Permission.CANTEEN_MANAGE;
+import static com.shikshablox.platform.identity.Permission.CANTEEN_SERVE;
 import static com.shikshablox.platform.identity.Permission.CERTIFICATES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.COMMS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.COMPLIANCE_MANAGE;
@@ -63,6 +65,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          CANTEEN_MANAGE,
+          CANTEEN_SERVE,
           STORE_MANAGE,
           STORE_SELL,
           PURCHASE_APPROVE,
@@ -117,6 +121,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          CANTEEN_MANAGE,
+          CANTEEN_SERVE,
           STORE_MANAGE,
           STORE_SELL,
           PURCHASE_APPROVE,
@@ -215,7 +221,14 @@ public enum Role {
    */
   ACCOUNTANT(
       false,
-      EnumSet.of(STORE_SELL, STAFF_SELF, FEES_COLLECT, FEES_MANAGE, PAYROLL_MANAGE, CONTENT_VIEW)),
+      EnumSet.of(
+          CANTEEN_SERVE,
+          STORE_SELL,
+          STAFF_SELF,
+          FEES_COLLECT,
+          FEES_MANAGE,
+          PAYROLL_MANAGE,
+          CONTENT_VIEW)),
   /** HR office: staff records, attendance, leave, payroll preparation, hiring and appraisals. */
   HR_MANAGER(
       false,
@@ -243,7 +256,9 @@ public enum Role {
       false, EnumSet.of(SUPPORT_MANAGE, BEHAVIOUR_LOG, BEHAVIOUR_MANAGE, STAFF_SELF, CONTENT_VIEW)),
   /** Store keeper: vendors, stock, purchase orders, assets and the school store. */
   STORE_KEEPER(
-      false, EnumSet.of(STORE_MANAGE, STORE_SELL, INVENTORY_MANAGE, STAFF_SELF, CONTENT_VIEW));
+      false, EnumSet.of(STORE_MANAGE, STORE_SELL, INVENTORY_MANAGE, STAFF_SELF, CONTENT_VIEW)),
+  /** Canteen or kitchen manager: menu, serving and the canteen counter (M16). */
+  CANTEEN(false, EnumSet.of(CANTEEN_MANAGE, CANTEEN_SERVE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

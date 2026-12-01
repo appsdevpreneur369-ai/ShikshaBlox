@@ -1,5 +1,6 @@
 "use client";
 
+import { MealsFeature } from "./meals";
 import { StoreFeature } from "./store";
 import { AftercareFeature } from "./aftercare";
 import { TripsFeature } from "./trips";
@@ -17,6 +18,7 @@ export function Features() {
       <TripsFeature />
       <AftercareFeature />
       <StoreFeature />
+      <MealsFeature />
     </>
   );
 }

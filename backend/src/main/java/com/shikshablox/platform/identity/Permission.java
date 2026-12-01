@@ -107,6 +107,10 @@ public enum Permission {
   STORE_SELL("store:sell"),
   /** Store products, sizes and prices (M46). */
   STORE_MANAGE("store:manage"),
+  /** Serve meals, sell at the canteen and take wallet top-ups (M16). */
+  CANTEEN_SERVE("canteen:serve"),
+  /** Canteen items, menu, refunds and the meal register (M16). */
+  CANTEEN_MANAGE("canteen:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

@@ -27,6 +27,7 @@ before it).
 | 15 | M36 After-school & day-care | `feat/m36-aftercare` | [ ] | [ ] | [ ] |
 | 16 | M21 Procurement & inventory | `feat/m21-inventory` | [ ] | [ ] | [ ] |
 | 17 | M46 School store | `feat/m46-store` | [ ] | [ ] | [ ] |
+| 18 | M16 Meals & canteen | `feat/m16-meals` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -587,5 +588,31 @@ node e2e/staging-check.mjs store
 | `store@greenfield.test` | **Products**: change a price; build a kit | Saved |
 
 - [ ] Do the schools need GST invoices from the store?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 18. M16 Meals & canteen
+
+### Automated check
+
+```
+node e2e/staging-check.mjs meals
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `canteen@greenfield.test` | **Canteen**: find a student, top up, sell from the wallet | Balance changes |
+| `canteen@greenfield.test` | Try selling a peanut item to the child flagged for peanut | Refused with the reason |
+| Parent portal | **Meals and canteen**: set diet, allergies and a daily limit | Counter shows it |
+| `canteen@greenfield.test` | **Serving**: a class's lunch; tick who ate | Warnings in red |
+| `canteen@greenfield.test` | **Menu & dishes** and **Register** | Week's menu; daily entry saved |
+
+- [ ] Have the school confirm the allergen list and what the counter should do when allergy information is only in the health room (it is shown as a warning, not a refusal).
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

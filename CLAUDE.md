@@ -285,13 +285,22 @@ price shown to the parent and are paid at the counter.
 Not in M46 yet: online payment, barcode scanning, GST invoices, exchanges in one step, wallet payment (M16),
 automatic fee credit when a fees sale is returned (adjust it in Fees).
 
+**M16 Meals & canteen** (Global; add-on elsewhere, granted to the demo school): package `meals`,
+`V2026_12_01_0040`, Studio `/meals`, portal section `x/meals`, check `meals-check.mjs`. Role `CANTEEN`; permissions
+`canteen:serve` (canteen, accountant, admin) and `canteen:manage` (canteen, admin). Rules: a dish with an allergen the
+child must avoid is refused; the wallet is the sum of entries that cannot be changed, never goes below zero, is
+idempotent by `requestId` and respects the parent's daily limit; only today's purchase can be undone; serving screens
+warn per child (including health-room allergies); a student with wallet history cannot be deleted.
+Not in M16 yet: online top-up, meal-plan subscriptions and their billing, kitchen stock from M21, government
+PM POSHAN report formats, offline counter.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Campus: M16 Meals, M20 Hostel,
+- Campus: M20 Hostel,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 

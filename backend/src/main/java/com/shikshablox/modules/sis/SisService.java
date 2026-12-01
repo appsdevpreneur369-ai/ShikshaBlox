@@ -681,6 +681,15 @@ public class SisService implements UsageMeter {
                 "has_fee_receipts",
                 "Fee receipts exist for this student, so the record must be kept. Withdraw them instead.");
           }
+          long wallet =
+              jdbc.sql("select count(*) from meal_wallet_entry where student_id = ?")
+                  .param(id)
+                  .query(Long.class)
+                  .single();
+          if (wallet > 0) {
+            throw ApiException.conflict(
+                "has_wallet", "This student has a canteen wallet history. Withdraw them instead.");
+          }
           long certificates =
               jdbc.sql(
                       "select count(*) from certificate where student_id = ? and status = 'ISSUED'")
