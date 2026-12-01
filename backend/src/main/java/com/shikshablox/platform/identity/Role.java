@@ -5,6 +5,7 @@ import static com.shikshablox.platform.identity.Permission.ACTIVITIES_TAKE;
 import static com.shikshablox.platform.identity.Permission.ADMISSIONS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.AFTERCARE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.AFTERCARE_RUN;
+import static com.shikshablox.platform.identity.Permission.ANALYTICS_VIEW;
 import static com.shikshablox.platform.identity.Permission.APPRAISAL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MARK;
@@ -69,6 +70,7 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          ANALYTICS_VIEW,
           IT_MANAGE,
           FACILITIES_MANAGE,
           HOSTEL_MANAGE,
@@ -129,6 +131,7 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          ANALYTICS_VIEW,
           IT_MANAGE,
           FACILITIES_MANAGE,
           HOSTEL_MANAGE,
@@ -234,6 +237,7 @@ public enum Role {
   ACCOUNTANT(
       false,
       EnumSet.of(
+          ANALYTICS_VIEW,
           CANTEEN_SERVE,
           STORE_SELL,
           STAFF_SELF,

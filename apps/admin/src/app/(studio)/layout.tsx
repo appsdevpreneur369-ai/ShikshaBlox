@@ -72,6 +72,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
     if (permissions.includes("staff:self"))
       items.push({ href: "/facilities", label: "Facilities" });
     if (permissions.includes("staff:self")) items.push({ href: "/it", label: "IT desk" });
+    if (permissions.includes("analytics:view"))
+      items.push({ href: "/analytics", label: "Analytics" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))

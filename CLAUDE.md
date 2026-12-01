@@ -318,13 +318,21 @@ rules; personal devices need accepted rules (four at most); a student with loan 
 Not in M42 yet: MDM integration (Google Admin, Intune, Jamf), damage charges, network access control from the BYOD
 list.
 
+**M27 Analytics & command centre** (all plans; Lite: command centre only): package `analytics`, `V2026_12_01_0044`,
+Studio `/analytics`, check `analytics-check.mjs`. Reads other modules' tables. Permission `analytics:view` (admin,
+accountant); every figure, chart and dataset also needs its own module and permission. Rules: each figure carries its
+definition; the report builder runs only the fixed datasets and columns in `Datasets.java` (no free SQL), returns at
+most 5,000 rows, audits each run and protects CSV cells against formulas.
+Not in M27 yet: scheduled reports by email, charts inside custom reports, subject and teacher trends, campus
+comparison (M30), BI warehouse export.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
+- Learning & enterprise: M23 LMS, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another

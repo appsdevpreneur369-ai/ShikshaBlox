@@ -84,10 +84,19 @@ public final class Inputs {
     return a;
   }
 
+  /** An amount for messages, grouped the Indian way: ₹1,04,500 or ₹12.50. */
   public static String rupees(long paise) {
-    return paise % 100 == 0
-        ? "₹" + (paise / 100)
-        : "₹" + String.format(Locale.ROOT, "%.2f", paise / 100.0);
+    long absolute = Math.abs(paise);
+    String whole = String.valueOf(absolute / 100);
+    if (whole.length() > 3) {
+      int cut = whole.length() - 3;
+      whole =
+          whole.substring(0, cut).replaceAll("(?<=\\d)(?=(\\d\\d)+$)", ",")
+              + ","
+              + whole.substring(cut);
+    }
+    String part = absolute % 100 == 0 ? "" : String.format(Locale.ROOT, ".%02d", absolute % 100);
+    return (paise < 0 ? "-₹" : "₹") + whole + part;
   }
 
   /** A "contains" pattern for {@code ilike}, with the wildcards of the term escaped. */

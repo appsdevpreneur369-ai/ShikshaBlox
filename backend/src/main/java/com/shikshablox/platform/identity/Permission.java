@@ -119,6 +119,8 @@ public enum Permission {
   FACILITIES_MANAGE("facilities:manage"),
   /** Devices, loans, personal devices and IT requests (M42). */
   IT_MANAGE("it:manage"),
+  /** Command centre and reports; each figure also needs the right to see it (M27). */
+  ANALYTICS_VIEW("analytics:view"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

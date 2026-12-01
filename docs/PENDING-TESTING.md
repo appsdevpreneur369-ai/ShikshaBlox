@@ -31,6 +31,7 @@ before it).
 | 19 | M20 Hostel & boarding | `feat/m20-hostel` | [ ] | [ ] | [ ] |
 | 20 | M41 Facilities & bookings | `feat/m41-facilities` | [ ] | [ ] | [ ] |
 | 21 | M42 IT assets & devices | `feat/m42-itassets` | [ ] | [ ] | [ ] |
+| 22 | M27 Analytics & command centre | `feat/m27-analytics` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -695,5 +696,30 @@ node e2e/staging-check.mjs it
 | `itadmin@greenfield.test` | **Rules**: publish the school's own text | New version shown |
 
 - [ ] Replace the sample device rules with the school's own. Say which MDM product schools use.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 22. M27 Analytics & command centre
+
+### Automated check
+
+```
+node e2e/staging-check.mjs analytics
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `admin@greenfield.test` | **Analytics**: read each figure and its definition; open one | Matches the module screen |
+| `admin@greenfield.test` | **Report builder**: fee dues for one class; download the CSV | Opens in a spreadsheet |
+| `admin@greenfield.test` | Save the report, reload and run it | Same settings |
+| `accounts@greenfield.test` | **Analytics** | Fee figures only, no staff or admissions |
+
+- [ ] Which reports from the spec's report list matter most to your first schools?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
