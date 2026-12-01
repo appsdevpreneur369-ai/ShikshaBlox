@@ -4,7 +4,7 @@ import type { Feed, PublicPage, PublicSite } from "./types";
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
 
-export type ResolvedSite = Required<components["schemas"]["ResolvedSite"]>;
+export type ResolvedSite = Required<components["schemas"]["TenancyController.ResolvedSite"]>;
 
 /**
  * Every fetch for a host carries the `host:<host>` tag, so one on-demand revalidation call from
@@ -25,7 +25,7 @@ async function getJson<T>(url: string, host: string, seconds?: number): Promise<
 
 /** The school serving `host`, or null when no active school owns it. */
 export async function resolveSite(host: string): Promise<ResolvedSite | null> {
-  const data = await getJson<components["schemas"]["ResolvedSite"]>(
+  const data = await getJson<components["schemas"]["TenancyController.ResolvedSite"]>(
     `${API}/api/public/v1/sites/resolve?host=${encodeURIComponent(host)}`,
     host,
   );

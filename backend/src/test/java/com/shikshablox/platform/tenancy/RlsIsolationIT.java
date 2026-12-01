@@ -40,7 +40,7 @@ class RlsIsolationIT extends PostgresTestSupport {
 
   /** A raw connection as sb_app (bypasses the application entirely). */
   private Connection raw(UUID org) throws SQLException {
-    Connection c = DriverManager.getConnection(POSTGRES.getJdbcUrl(), "sb_app", "sb_app_test");
+    Connection c = DriverManager.getConnection(jdbcUrl(), "sb_app", "sb_app_test");
     try (PreparedStatement ps = c.prepareStatement("select set_config('app.org_id', ?, false)")) {
       ps.setString(1, org == null ? "" : org.toString());
       ps.execute();

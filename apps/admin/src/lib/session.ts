@@ -9,8 +9,8 @@ import { fromVisitor } from "./visitor";
  */
 export const COOKIE = { access: "sb_at", refresh: "sb_rt", mfa: "sb_mfa" } as const;
 
-export type TokenPair = components["schemas"]["TokenPair"];
-export type Me = components["schemas"]["MeResponse"];
+export type TokenPair = components["schemas"]["AuthController.TokenPair"];
+export type Me = components["schemas"]["AuthController.MeResponse"];
 
 const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
 

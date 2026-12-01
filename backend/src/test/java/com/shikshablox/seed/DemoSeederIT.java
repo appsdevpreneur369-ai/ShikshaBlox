@@ -33,7 +33,8 @@ class DemoSeederIT extends PostgresTestSupport {
   void seedsDemoSchoolsWithTheirPlansAndIsIdempotent() {
     assertThat(planOf("moriah")).isEqualTo("WEB_PRO");
     assertThat(planOf("horizon")).isEqualTo("WEB_PRO");
-    assertThat(planOf("greenfield")).isEqualTo("WEB_FREE");
+    // Greenfield is the demo for the school modules, so a later seeder raises it to Standard.
+    assertThat(planOf("greenfield")).isEqualTo("STANDARD");
     assertThat(planOf("sunrise")).isEqualTo("WEB_FREE");
 
     seeder.run(null); // second run changes nothing and does not fail

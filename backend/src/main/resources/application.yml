@@ -63,6 +63,8 @@ management:
       enabled: false
 
 springdoc:
+  # A stable order, so that the committed API document changes only when the API does.
+  writer-with-order-by-keys: true
   api-docs:
     path: /v3/api-docs
   swagger-ui:

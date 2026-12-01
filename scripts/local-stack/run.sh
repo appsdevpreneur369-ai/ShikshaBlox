@@ -3,6 +3,7 @@
 #   bash scripts/local-stack/run.sh up       fresh database, build, start everything, wait until ready
 #   bash scripts/local-stack/run.sh check fees portal     run e2e/<name>-check.mjs against it
 #   bash scripts/local-stack/run.sh down     stop everything and discard the data
+#   bash scripts/local-stack/run.sh it       what CI runs for the backend (build, format check, all tests)
 # Loopback only. The database is a separate throwaway cluster on port 5499.
 set -euo pipefail
 
@@ -89,9 +90,24 @@ check() {
   return $failed
 }
 
+# Integration tests against their own throwaway cluster, in place of the Docker container CI uses.
+it() {
+  local d="${L}-it" code=0
+  rm -rf "$d"; mkdir -p "$d"
+  "$PG/initdb.exe" -D "$d/pgdata" -U postgres --auth=trust -E UTF8 --locale=C >"$d/initdb.log" 2>&1
+  "$PG/pg_ctl.exe" -D "$d/pgdata" -l "$d/pg.log" -o "-p 5498 -h 127.0.0.1" -w start >/dev/null 2>&1
+  "$PG/psql.exe" -q -h 127.0.0.1 -p 5498 -U postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE test'
+  "$PG/psql.exe" -q -h 127.0.0.1 -p 5498 -U postgres -d test -v ON_ERROR_STOP=1     -f "$ROOT/backend/src/test/resources/db/test-init/roles.sql"
+  (cd "$ROOT/backend" && MAVEN_OPTS="-Xmx768m -XX:+UseSerialGC"     SB_TEST_DB_URL=jdbc:postgresql://127.0.0.1:5498/test ./mvnw -B verify) || code=$?
+  "$PG/pg_ctl.exe" -D "$d/pgdata" -m fast stop >/dev/null 2>&1 || true
+  rm -rf "$d"
+  return $code
+}
+
 case "${1:-}" in
   up) up ;;
   down) down ;;
+  it) it ;;
   check) shift; check "$@" ;;
-  *) echo "usage: $0 up | check <module>... | down"; exit 2 ;;
+  *) echo "usage: $0 up | check <module>... | down | it"; exit 2 ;;
 esac
