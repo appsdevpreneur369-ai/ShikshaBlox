@@ -692,6 +692,15 @@ public class SisService implements UsageMeter {
                 "has_certificates",
                 "Certificates have been issued to this student. Withdraw them instead, or cancel the certificates first.");
           }
+          long kept =
+              jdbc.sql("select count(*) from safeguarding_concern where student_id = ?")
+                  .param(id)
+                  .query(Long.class)
+                  .single();
+          if (kept > 0) {
+            throw ApiException.conflict(
+                "record_kept", "This student's record must be kept. Withdraw the student instead.");
+          }
           // Every private file that goes with the record, including other modules' photographs.
           List<String> k =
               jdbc.sql(

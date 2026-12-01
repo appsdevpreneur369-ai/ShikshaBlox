@@ -229,6 +229,16 @@ reason, never edited; praise is shared with families unless switched off, concer
 only suggest; detentions need the office; pastoral notes are read by their writer and managers and never by families.
 Not in M33 yet: parent messages, term reports, class-wide entry, links to attendance.
 
+**M34 Safeguarding & child protection** (all plans; Lite: reporting and cases): package `safeguarding`,
+`V2026_12_01_0034`, Studio `/safeguarding` (every staff member), check `safeguarding-check.mjs`. Role
+`SAFEGUARDING_LEAD` is only a sign-in: access comes from the appointed team (`safeguarding_member`) and per-case
+grants, never from a role (`AccessRules`). Rules: whoever a concern is about never sees it; others get "not found";
+every opening is audited; reports and chronology cannot be rewritten or deleted (triggers, DELETE revoked); an
+administrator outside the team sees numbers only and may take one hour of emergency access, written into the case; a
+student with a record cannot be deleted; nothing is shown to parents.
+Not in M34 yet: alerts to the lead's phone, body maps and attachments, retention schedule and export for transfers,
+staff safeguarding training records (use M40), committee minutes templates.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -236,7 +246,7 @@ Not in M33 yet: parent messages, term reports, class-wide entry, links to attend
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- Welfare & safety: M24 Counselling & inclusion, M34 Safeguarding.
+- Welfare & safety: M24 Counselling & inclusion.
 - Campus: M16 Meals, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.

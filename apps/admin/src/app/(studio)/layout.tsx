@@ -58,6 +58,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/activities", label: "Activities" });
     if (permissions.includes("behaviour:log"))
       items.push({ href: "/behaviour", label: "Behaviour" });
+    if (permissions.includes("staff:self"))
+      items.push({ href: "/safeguarding", label: "Safeguarding" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))
@@ -95,6 +97,7 @@ const ROLE_LABEL: Record<string, string> = {
   SECURITY: "Security",
   NURSE: "School nurse",
   LIBRARIAN: "Librarian",
+  SAFEGUARDING_LEAD: "Safeguarding lead",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };

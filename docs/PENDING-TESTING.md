@@ -21,6 +21,7 @@ before it).
 | 9 | M44 Digital ID cards | `feat/m44-idcards` | [ ] | [ ] | [ ] |
 | 10 | M19 Activities, sports & houses | `feat/m19-activities` | [ ] | [ ] | [ ] |
 | 11 | M33 Behaviour & pastoral care | `feat/m33-behaviour` | [ ] | [ ] | [ ] |
+| 12 | M34 Safeguarding | `feat/m34-safeguarding` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -424,5 +425,31 @@ node e2e/staging-check.mjs behaviour
 | `admin@greenfield.test` | **Set-up**: change categories and follow-up steps | Saved |
 
 - [ ] Do your schools want teachers to see each other's behaviour entries for all students (they can today)?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 12. M34 Safeguarding
+
+### Automated check
+
+```
+node e2e/staging-check.mjs safeguarding
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` (phone) | **Safeguarding**: report a made-up concern | **Received** under *Concerns I reported* |
+| `admin@greenfield.test` | **Safeguarding**: look for the case | No access; only the **Case register** (numbers) |
+| `safeguarding@greenfield.test` | **My cases**: take it on, add a referral and an action, close it | Chronology builds up |
+| `safeguarding@greenfield.test` | Give a named teacher access, then end it | Teacher can open it only meanwhile |
+| `admin@greenfield.test` | **Team & policy**: emergency access with a reason; publish the policy | Entry visible in the case; staff asked to acknowledge |
+
+- [ ] Have the school's counsel or POCSO committee check the wording on the screens (including 112 and 1098), who is in the team, and how long records must be kept. Use only made-up concerns while testing: records cannot be deleted.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

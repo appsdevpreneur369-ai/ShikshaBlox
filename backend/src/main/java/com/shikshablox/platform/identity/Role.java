@@ -204,7 +204,9 @@ public enum Role {
   /** School nurse or health officer: health records, visits and medicines. */
   NURSE(false, EnumSet.of(HEALTH_MANAGE, STAFF_SELF, CONTENT_VIEW)),
   /** Librarian: catalogue, lending and fines. */
-  LIBRARIAN(false, EnumSet.of(LIBRARY_MANAGE, STAFF_SELF, CONTENT_VIEW));
+  LIBRARIAN(false, EnumSet.of(LIBRARY_MANAGE, STAFF_SELF, CONTENT_VIEW)),
+  /** Designated safeguarding lead: a sign-in for the person who handles concerns (M34). */
+  SAFEGUARDING_LEAD(false, EnumSet.of(STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;
