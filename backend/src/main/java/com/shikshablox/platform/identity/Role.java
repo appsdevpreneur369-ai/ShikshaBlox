@@ -3,6 +3,8 @@ package com.shikshablox.platform.identity;
 import static com.shikshablox.platform.identity.Permission.ACTIVITIES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ACTIVITIES_TAKE;
 import static com.shikshablox.platform.identity.Permission.ADMISSIONS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.AFTERCARE_MANAGE;
+import static com.shikshablox.platform.identity.Permission.AFTERCARE_RUN;
 import static com.shikshablox.platform.identity.Permission.APPRAISAL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MARK;
@@ -57,6 +59,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          AFTERCARE_MANAGE,
+          AFTERCARE_RUN,
           TRIPS_APPROVE,
           TRIPS_RUN,
           SUPPORT_MANAGE,
@@ -105,6 +109,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          AFTERCARE_MANAGE,
+          AFTERCARE_RUN,
           TRIPS_APPROVE,
           TRIPS_RUN,
           SUPPORT_MANAGE,
@@ -159,6 +165,7 @@ public enum Role {
   FRONT_OFFICE(
       false,
       EnumSet.of(
+          AFTERCARE_RUN,
           STAFF_SELF,
           FRONT_OFFICE_MANAGE,
           GATE_OPERATE,
@@ -171,6 +178,7 @@ public enum Role {
   TEACHER(
       false,
       EnumSet.of(
+          AFTERCARE_RUN,
           TRIPS_RUN,
           BEHAVIOUR_LOG,
           ACTIVITIES_TAKE,

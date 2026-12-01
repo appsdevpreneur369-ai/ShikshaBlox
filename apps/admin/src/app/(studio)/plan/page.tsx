@@ -207,6 +207,10 @@ const FEATURE_LABEL: Record<string, string> = {
   trip_risk: "Risk assessments",
   trip_billing: "Trip charges",
   trip_headcount: "Trip headcounts",
+  care_programs: "Programmes",
+  care_booking: "Booking and waiting lists",
+  care_attendance: "Check-in and collection",
+  care_billing: "Care charges",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -243,6 +247,7 @@ const MODULE_LABEL: Record<string, string> = {
   SAFEGUARDING: "Safeguarding",
   STUDENT_SUPPORT: "Counselling & inclusion",
   TRIPS: "Trips",
+  AFTERCARE: "After-school & day-care",
 };
 
 function formatValue(key: string, value: number) {

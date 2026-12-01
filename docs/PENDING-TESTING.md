@@ -24,6 +24,7 @@ before it).
 | 12 | M34 Safeguarding | `feat/m34-safeguarding` | [ ] | [ ] | [ ] |
 | 13 | M24 Counselling & inclusion | `feat/m24-support` | [ ] | [ ] | [ ] |
 | 14 | M35 Trips & permissions | `feat/m35-trips` | [ ] | [ ] | [ ] |
+| 15 | M36 After-school & day-care | `feat/m36-aftercare` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -506,5 +507,31 @@ node e2e/staging-check.mjs trips
 | `teacher@greenfield.test` (phone) | Open **Contact & medical pack**, save as PDF; run a headcount | Missing names shown |
 
 - [ ] Have the school check the permission-slip wording and whether a typed name is enough.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 15. M36 After-school & day-care
+
+### Automated check
+
+```
+node e2e/staging-check.mjs aftercare
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `admin@greenfield.test` | **After school**: add an activity with 1 place, add two students | Second waits |
+| Parent portal | **After school and day-care**: book a place / enter the draw | Status shown |
+| `admin@greenfield.test` | After booking closes, **Draw places** on a lottery programme | Places and waiting numbers |
+| `teacher@greenfield.test` (phone) | Day-care: **Check in**, then **Collected** with the person's name | Parent sees today's times |
+| `admin@greenfield.test` | **Charges**: add to fees | One charge per child |
+
+- [ ] Should day-care collection be limited to the gate module's authorised collectors?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

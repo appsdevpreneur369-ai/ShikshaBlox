@@ -95,6 +95,10 @@ public enum Permission {
   TRIPS_RUN("trips:run"),
   /** Approve trips and see every trip (M35). */
   TRIPS_APPROVE("trips:approve"),
+  /** Check children in and out of after-school care (M36). */
+  AFTERCARE_RUN("aftercare:run"),
+  /** After-school programmes, bookings and charges (M36). */
+  AFTERCARE_MANAGE("aftercare:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

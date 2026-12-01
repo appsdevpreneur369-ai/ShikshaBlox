@@ -258,6 +258,15 @@ cannot be edited.
 Not in M35 yet: offline headcounts (print or save the pack instead), online payment, overseas passport and visa
 details, drawn signatures (a typed name is recorded).
 
+**M36 After-school & day-care** (Global; add-on elsewhere, granted to the demo school): package `aftercare`,
+`V2026_12_01_0037`, Studio `/aftercare`, portal section `x/aftercare`, check `aftercare-check.mjs`. Uses M06 for
+charges. Permissions `aftercare:run` (teachers, front office: check-in and collection) and `aftercare:manage` (admin).
+Rules: first-come or one draw after booking closes; waiting lists move up automatically; a collection records who
+collected; day-care hours round up to half hours per day and are charged only after the month ends; one charge per
+student, programme and period.
+Not in M36 yet: external provider sign-in, authorised-collector check against the M15 list, late-collection fees,
+online payment.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -265,7 +274,7 @@ details, drawn signatures (a typed name is recorded).
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- Campus: M16 Meals, M20 Hostel, M36 After-school,
+- Campus: M16 Meals, M20 Hostel,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 

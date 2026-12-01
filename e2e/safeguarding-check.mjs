@@ -2,7 +2,7 @@
 // case, the chronology, referrals, named and emergency access, the policy acknowledgement, the
 // protection of the student record, screens and permissions.
 // A safeguarding record cannot be deleted by design, so this check keeps one clearly named test
-// student ("Safeguarding Test Child") and adds a closed test case each time it runs.
+// student ("Safeguarding Test Child", marked as having left) and adds a closed test case each time it runs.
 // Usage: SEED_PASSWORD=... node safeguarding-check.mjs <school site url> <studio url> [outDir]
 import { start } from "./lib/check.mjs";
 
@@ -22,7 +22,10 @@ async function cleanup() {
 }
 
 await t.run(cleanup, async () => {
-  let child = (await admin.api(`lookup/students?q=${encodeURIComponent(CHILD)}`)).body?.[0];
+  // Kept as a student who has left, so that class lists and fee plans do not count the record.
+  let child = (
+    await admin.api(`sis/students?status=ALL&q=${encodeURIComponent(CHILD)}`)
+  ).body?.find((x) => x.name === CHILD);
   if (!child) {
     const sections = (await admin.api("lookup/sections")).body;
     const made = await admin.post("sis/students", {
@@ -31,6 +34,12 @@ await t.run(cleanup, async () => {
       sectionId: sections[0].id,
     });
     child = { id: made.body.student.id };
+    const gone = await admin.post(`sis/students/${child.id}/withdraw`, {
+      date: t.today,
+      reason: "Record kept for automated checks",
+      alumni: false,
+    });
+    check(gone.status < 300, `Could not withdraw the test child: ${gone.status}`);
   }
   const home = (await teacher.api("safeguarding/home")).body;
   check(

@@ -1,5 +1,6 @@
 "use client";
 
+import { AftercareFeature } from "./aftercare";
 import { TripsFeature } from "./trips";
 import { SupportFeature } from "./support";
 import { BehaviourFeature } from "./behaviour";
@@ -13,6 +14,7 @@ export function Features() {
       <BehaviourFeature />
       <SupportFeature />
       <TripsFeature />
+      <AftercareFeature />
     </>
   );
 }
