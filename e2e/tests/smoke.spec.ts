@@ -12,7 +12,8 @@ test("backend is healthy behind the proxy", async ({ page }) => {
 
 test("a school subdomain renders that school's site", async ({ page }) => {
   await page.goto(urls.site("moriah"));
-  await expect(page.getByRole("heading", { level: 1, name: "Moriah School" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Moriah School home" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
 test("an unknown school subdomain returns 404", async ({ page }) => {

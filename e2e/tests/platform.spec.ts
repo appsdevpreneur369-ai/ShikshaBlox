@@ -11,14 +11,14 @@ async function signIn(page: Page, email: string) {
   await expect(page).toHaveURL(/\/dashboard$/);
 }
 
-test("Moriah is on Web Pro and Greenfield on Web Free", async ({ page }) => {
+test("Moriah is on Web Pro and Sunrise on Web Free", async ({ page }) => {
   await signIn(page, "admin@moriah.test");
   await page.getByRole("link", { name: "Plan & usage" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Web Pro" })).toBeVisible();
   await expect(page.getByText("Approval workflow")).toBeVisible();
 
   await page.getByRole("button", { name: "Sign out" }).click();
-  await signIn(page, "admin@greenfield.test");
+  await signIn(page, "admin@sunrise.test");
   await page.goto(`${urls.admin}/plan`);
   await expect(page.getByRole("heading", { level: 1, name: "Web Free" })).toBeVisible();
   await expect(page.getByText("Not included in this plan")).toBeVisible();

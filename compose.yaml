@@ -121,6 +121,7 @@ services:
     environment:
       PORT: 3000
       SB_BASE_DOMAIN: ${SB_BASE_DOMAIN:-shikshablox.localhost}
+      SB_SITE_PROTOCOL: http
       API_INTERNAL_URL: http://backend:8080
       SITE_REVALIDATE_SECRET: ${SITE_REVALIDATE_SECRET:-dev-revalidate-secret-0123456789}
       SB_PROXY_SECRET: ${SB_PROXY_SECRET:-dev-only-proxy-secret}
@@ -136,7 +137,9 @@ services:
       - backend
     environment:
       PORT: 3001
-      SB_BASE_DOMAIN: ${SB_BASE_DOMAIN:-shikshablox.localhost}
+      # Used only for links to school websites, which here are plain HTTP on the proxy's port.
+      SB_BASE_DOMAIN: ${SB_BASE_DOMAIN:-shikshablox.localhost}${SB_HTTP_PORT_SUFFIX:-}
+      SB_SITE_PROTOCOL: http
       API_INTERNAL_URL: http://backend:8080
       SB_SECURE_COOKIES: "false" # local stack is plain HTTP
       SB_PROXY_SECRET: ${SB_PROXY_SECRET:-dev-only-proxy-secret}
