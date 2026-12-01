@@ -99,6 +99,10 @@ public enum Permission {
   AFTERCARE_RUN("aftercare:run"),
   /** After-school programmes, bookings and charges (M36). */
   AFTERCARE_MANAGE("aftercare:manage"),
+  /** Vendors, stock, purchase orders and assets (M21). */
+  INVENTORY_MANAGE("inventory:manage"),
+  /** Approve staff requests and purchase orders (M21). */
+  PURCHASE_APPROVE("purchase:approve"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

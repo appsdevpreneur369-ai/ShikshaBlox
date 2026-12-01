@@ -31,11 +31,13 @@ import static com.shikshablox.platform.identity.Permission.HEALTH_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IDCARDS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.INVENTORY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.LIBRARY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.MARKS_ENTER;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_APPROVE;
 import static com.shikshablox.platform.identity.Permission.PAYROLL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.PLATFORM_MANAGE;
+import static com.shikshablox.platform.identity.Permission.PURCHASE_APPROVE;
 import static com.shikshablox.platform.identity.Permission.RECRUITMENT_APPROVE;
 import static com.shikshablox.platform.identity.Permission.RECRUITMENT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.SCHOOL_MANAGE;
@@ -59,6 +61,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          PURCHASE_APPROVE,
+          INVENTORY_MANAGE,
           AFTERCARE_MANAGE,
           AFTERCARE_RUN,
           TRIPS_APPROVE,
@@ -109,6 +113,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          PURCHASE_APPROVE,
+          INVENTORY_MANAGE,
           AFTERCARE_MANAGE,
           AFTERCARE_RUN,
           TRIPS_APPROVE,
@@ -227,7 +233,9 @@ public enum Role {
   SAFEGUARDING_LEAD(false, EnumSet.of(STAFF_SELF, CONTENT_VIEW)),
   /** School counsellor or special educator: referrals, support plans and sessions (M24). */
   COUNSELLOR(
-      false, EnumSet.of(SUPPORT_MANAGE, BEHAVIOUR_LOG, BEHAVIOUR_MANAGE, STAFF_SELF, CONTENT_VIEW));
+      false, EnumSet.of(SUPPORT_MANAGE, BEHAVIOUR_LOG, BEHAVIOUR_MANAGE, STAFF_SELF, CONTENT_VIEW)),
+  /** Store keeper: vendors, stock, purchase orders, assets and the school store. */
+  STORE_KEEPER(false, EnumSet.of(INVENTORY_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

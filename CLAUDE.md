@@ -267,13 +267,22 @@ student, programme and period.
 Not in M36 yet: external provider sign-in, authorised-collector check against the M15 list, late-collection fees,
 online payment.
 
+**M21 Procurement & inventory** (Standard: vendors, stock, requests, orders; Global adds assets, maintenance and the
+purchase export): package `inventory`, `V2026_12_01_0038`, Studio `/inventory` (menu "Stores"), check
+`inventory-check.mjs`. Role `STORE_KEEPER`; permissions `inventory:manage` (store keeper, admin) and
+`purchase:approve` (admin); every staff member can ask for things. Rules: stock is the sum of movements, which cannot
+be changed or deleted, and never goes below zero (item row locked); orders are approved before goods are received and
+over-receipt is refused; a disposed asset is frozen. CSV cells are protected against spreadsheet formulas.
+Not in M21 yet: quotations comparison, vendor payments and ledger, stock locations, barcode scanning, depreciation,
+Tally XML.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Finance & admin: M21 Procurement & inventory, M46 School store.
+- Finance & admin: M46 School store.
 - Campus: M16 Meals, M20 Hostel,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.

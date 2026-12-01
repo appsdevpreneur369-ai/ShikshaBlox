@@ -25,6 +25,7 @@ before it).
 | 13 | M24 Counselling & inclusion | `feat/m24-support` | [ ] | [ ] | [ ] |
 | 14 | M35 Trips & permissions | `feat/m35-trips` | [ ] | [ ] | [ ] |
 | 15 | M36 After-school & day-care | `feat/m36-aftercare` | [ ] | [ ] | [ ] |
+| 16 | M21 Procurement & inventory | `feat/m21-inventory` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -533,5 +534,31 @@ node e2e/staging-check.mjs aftercare
 | `admin@greenfield.test` | **Charges**: add to fees | One charge per child |
 
 - [ ] Should day-care collection be limited to the gate module's authorised collectors?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 16. M21 Procurement & inventory
+
+### Automated check
+
+```
+node e2e/staging-check.mjs inventory
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` | **Stores**: ask for things | Waiting |
+| `admin@greenfield.test` | Approve the request; approve the sample purchase order | Approved |
+| `store@greenfield.test` | Hand out from stock; record goods received with an invoice number | Stock changes |
+| `store@greenfield.test` | **Assets**: record maintenance on the projector | Next date moves on |
+| `store@greenfield.test` | Download this month's purchases | CSV opens in a spreadsheet |
+
+- [ ] Who should approve purchases (school admin today), and are there spending limits?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
