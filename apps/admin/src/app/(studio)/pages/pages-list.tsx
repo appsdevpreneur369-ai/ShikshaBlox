@@ -4,7 +4,18 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ExternalLink, FileText, Plus, Pencil } from "lucide-react";
 import { sb, fmtDate } from "@/lib/studio";
-import { Badge, Btn, Card, Empty, Field, Loading, PageHeader, StatusBadge, inputCls, useAction } from "@/components/kit";
+import {
+  Badge,
+  Btn,
+  Card,
+  Empty,
+  Field,
+  Loading,
+  PageHeader,
+  StatusBadge,
+  inputCls,
+  useAction,
+} from "@/components/kit";
 
 type PageSummary = {
   id: string;
@@ -18,7 +29,14 @@ type PageSummary = {
   updatedAt: string;
 };
 
-export function PagesList({ site, canEdit }: { site: string; canEdit: boolean; canPublish: boolean }) {
+export function PagesList({
+  site,
+  canEdit,
+}: {
+  site: string;
+  canEdit: boolean;
+  canPublish: boolean;
+}) {
   const [pages, setPages] = useState<PageSummary[] | null>(null);
   const [creating, setCreating] = useState(false);
   const [title, setTitle] = useState("");
@@ -69,7 +87,12 @@ export function PagesList({ site, canEdit }: { site: string; canEdit: boolean; c
                 value={title}
                 onChange={(e) => {
                   setTitle(e.target.value);
-                  setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+                  setSlug(
+                    e.target.value
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, "-")
+                      .replace(/^-|-$/g, ""),
+                  );
                 }}
                 placeholder="Sports Day 2026"
               />
@@ -77,7 +100,12 @@ export function PagesList({ site, canEdit }: { site: string; canEdit: boolean; c
             <Field label="Address" hint={`${site.replace(/^https?:\/\//, "")}/${slug || "…"}`}>
               <input className={inputCls} value={slug} onChange={(e) => setSlug(e.target.value)} />
             </Field>
-            <Btn variant="primary" busy={busy === "create"} disabled={!title || !slug} onClick={create}>
+            <Btn
+              variant="primary"
+              busy={busy === "create"}
+              disabled={!title || !slug}
+              onClick={create}
+            >
               Create
             </Btn>
           </div>
@@ -92,7 +120,10 @@ export function PagesList({ site, canEdit }: { site: string; canEdit: boolean; c
         <Card className="overflow-hidden p-0">
           <ul className="divide-y divide-black/5">
             {pages.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-4 px-5 py-4 transition hover:bg-black/[0.015]">
+              <li
+                key={p.id}
+                className="flex flex-wrap items-center gap-4 px-5 py-4 transition hover:bg-black/[0.015]"
+              >
                 <span className="bg-primary/10 text-primary grid size-10 shrink-0 place-items-center rounded-xl">
                   <FileText className="size-5" aria-hidden />
                 </span>
@@ -102,7 +133,9 @@ export function PagesList({ site, canEdit }: { site: string; canEdit: boolean; c
                       {p.title}
                     </Link>
                     <StatusBadge status={p.status} />
-                    {p.hasUnpublishedChanges && p.publishedAt && <Badge tone="amber">Unpublished changes</Badge>}
+                    {p.hasUnpublishedChanges && p.publishedAt && (
+                      <Badge tone="amber">Unpublished changes</Badge>
+                    )}
                     {p.kind === "CUSTOM" && <Badge tone="blue">Custom</Badge>}
                   </div>
                   <p className="text-ink-muted mt-0.5 text-xs">
@@ -110,7 +143,12 @@ export function PagesList({ site, canEdit }: { site: string; canEdit: boolean; c
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <a href={`${site}/${p.slug}`} target="_blank" rel="noreferrer" aria-label={`View ${p.title}`}>
+                  <a
+                    href={`${site}/${p.slug}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${p.title}`}
+                  >
                     <Btn variant="ghost" size="sm">
                       <ExternalLink className="size-4" aria-hidden />
                     </Btn>

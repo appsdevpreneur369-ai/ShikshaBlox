@@ -12,7 +12,13 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
   );
 }
 
-export function Logo({ className = "", inverted = false }: { className?: string; inverted?: boolean }) {
+export function Logo({
+  className = "",
+  inverted = false,
+}: {
+  className?: string;
+  inverted?: boolean;
+}) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark />

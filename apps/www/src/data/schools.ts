@@ -23,10 +23,31 @@ export const demoSchool: DemoSchool = {
   siteUrl: process.env.SB_WWW_DEMO_URL || "https://greenfield-914241661718.asia-south1.run.app",
   summary:
     "A complete school website running on ShikshaBlox: 14 pages, notice board, events calendar, news, photo albums, staff, FAQs and an admissions enquiry form that lands in the school's Studio inbox.",
-  highlights: ["14 ready pages", "Notices & events", "Photo albums", "Admissions enquiries", "Mobile-first"],
+  highlights: [
+    "14 ready pages",
+    "Notices & events",
+    "Photo albums",
+    "Admissions enquiries",
+    "Mobile-first",
+  ],
   tour: [
-    { title: "Homepage", text: "Hero, key facts, why families choose the school, notices, gallery, events and news, all managed in Studio.", path: "/", shot: "/product/demo-desktop.webp" },
-    { title: "Facilities", text: "Every facility with photos, laid out with ready-made blocks; no designer needed.", path: "/facilities", shot: "/product/demo-facilities-desktop.webp" },
-    { title: "Gallery", text: "Albums and a masonry gallery. Student photos need a consent declaration before they go public.", path: "/gallery", shot: "/product/demo-gallery-desktop.webp" },
+    {
+      title: "Homepage",
+      text: "Hero, key facts, why families choose the school, notices, gallery, events and news, all managed in Studio.",
+      path: "/",
+      shot: "/product/demo-desktop.webp",
+    },
+    {
+      title: "Facilities",
+      text: "Every facility with photos, laid out with ready-made blocks; no designer needed.",
+      path: "/facilities",
+      shot: "/product/demo-facilities-desktop.webp",
+    },
+    {
+      title: "Gallery",
+      text: "Albums and a masonry gallery. Student photos need a consent declaration before they go public.",
+      path: "/gallery",
+      shot: "/product/demo-gallery-desktop.webp",
+    },
   ],
 };

@@ -2,7 +2,14 @@
 
 import { cn } from "@shikshablox/ui";
 import { Loader2 } from "lucide-react";
-import { createContext, useCallback, useContext, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  type ButtonHTMLAttributes,
+  type ReactNode,
+} from "react";
 
 /** Small Studio UI kit: buttons, badges, cards, headers and toasts. */
 
@@ -22,14 +29,18 @@ export function Btn({
   children,
   size = "md",
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; busy?: boolean; size?: "sm" | "md" }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: Variant;
+  busy?: boolean;
+  size?: "sm" | "md";
+}) {
   return (
     <button
       type="button"
       {...props}
       disabled={props.disabled || busy}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-full font-medium transition disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none",
+        "focus-visible:ring-primary/40 inline-flex items-center justify-center gap-1.5 rounded-full font-medium transition focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
         size === "sm" ? "h-8 px-3 text-xs" : "h-10 px-4 text-sm",
         VARIANTS[variant],
         className,
@@ -50,9 +61,20 @@ const TONES = {
   purple: "bg-purple-50 text-purple-700 ring-purple-600/20",
 } as const;
 
-export function Badge({ tone = "gray", children }: { tone?: keyof typeof TONES; children: ReactNode }) {
+export function Badge({
+  tone = "gray",
+  children,
+}: {
+  tone?: keyof typeof TONES;
+  children: ReactNode;
+}) {
   return (
-    <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset", TONES[tone])}>
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset",
+        TONES[tone],
+      )}
+    >
       {children}
     </span>
   );
@@ -87,10 +109,22 @@ export function StatusBadge({ status }: { status: string }) {
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5", className)}>{children}</div>;
+  return (
+    <div className={cn("rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5", className)}>
+      {children}
+    </div>
+  );
 }
 
-export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  subtitle,
+  actions,
+}: {
+  title: string;
+  subtitle?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -103,7 +137,11 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="text-ink-muted rounded-2xl border-2 border-dashed border-black/10 p-10 text-center text-sm">{children}</div>;
+  return (
+    <div className="text-ink-muted rounded-2xl border-2 border-dashed border-black/10 p-10 text-center text-sm">
+      {children}
+    </div>
+  );
 }
 
 export function Loading() {
@@ -117,7 +155,15 @@ export function Loading() {
 export const inputCls =
   "block w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm shadow-xs outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30";
 
-export function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: ReactNode }) {
+export function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <label className="block space-y-1.5">
       <span className="text-sm font-medium">{label}</span>

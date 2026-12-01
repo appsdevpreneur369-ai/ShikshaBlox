@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ROLES, STUDENT_BANDS, validateDemoRequest, type DemoRequest, type FieldErrors } from "@/lib/demo-request";
+import {
+  ROLES,
+  STUDENT_BANDS,
+  validateDemoRequest,
+  type DemoRequest,
+  type FieldErrors,
+} from "@/lib/demo-request";
 import { Icon } from "./Icon";
 
 const PLANS = [
@@ -61,7 +67,10 @@ export function DemoForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const body = (await res.json().catch(() => ({}))) as { message?: string; errors?: FieldErrors };
+      const body = (await res.json().catch(() => ({}))) as {
+        message?: string;
+        errors?: FieldErrors;
+      };
       if (res.ok) {
         setState("sent");
         return;
@@ -78,15 +87,20 @@ export function DemoForm() {
   if (state === "sent") {
     return (
       <div role="status" className="card p-8 text-center sm:p-10">
-        <div className="mx-auto grid size-14 place-items-center rounded-full bg-live-soft text-live">
+        <div className="bg-live-soft text-live mx-auto grid size-14 place-items-center rounded-full">
           <Icon name="check" className="size-7" strokeWidth={2.4} />
         </div>
-        <h2 className="mt-5 font-display text-2xl font-extrabold text-ink">Thank you! We&apos;ll be in touch.</h2>
-        <p className="mt-3 text-ink-2">
-          Our team will call you within one working day to schedule your demo. Meanwhile, take a look at a sample school website
-          built on ShikshaBlox.
+        <h2 className="font-display text-ink mt-5 text-2xl font-extrabold">
+          Thank you! We&apos;ll be in touch.
+        </h2>
+        <p className="text-ink-2 mt-3">
+          Our team will call you within one working day to schedule your demo. Meanwhile, take a
+          look at a sample school website built on ShikshaBlox.
         </p>
-        <a href="/schools" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink">
+        <a
+          href="/schools"
+          className="bg-brand text-brand-ink mt-6 inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold"
+        >
           See the demo school website <Icon name="arrow" className="size-4" />
         </a>
       </div>
@@ -108,14 +122,21 @@ export function DemoForm() {
     <form noValidate onSubmit={onSubmit} className="card p-6 sm:p-8" aria-label="Book a demo">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-semibold text-ink">
+          <label htmlFor="name" className="text-ink text-sm font-semibold">
             Your name <span className="text-red-600">*</span>
           </label>
-          <input id="name" name="name" autoComplete="name" required className={input} {...aria("name")} />
+          <input
+            id="name"
+            name="name"
+            autoComplete="name"
+            required
+            className={input}
+            {...aria("name")}
+          />
           {err("name")}
         </div>
         <div>
-          <label htmlFor="role" className="text-sm font-semibold text-ink">
+          <label htmlFor="role" className="text-ink text-sm font-semibold">
             Your role
           </label>
           <select id="role" name="role" className={input} defaultValue="">
@@ -126,35 +147,65 @@ export function DemoForm() {
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="school" className="text-sm font-semibold text-ink">
+          <label htmlFor="school" className="text-ink text-sm font-semibold">
             School name <span className="text-red-600">*</span>
           </label>
-          <input id="school" name="school" autoComplete="organization" required className={input} {...aria("school")} />
+          <input
+            id="school"
+            name="school"
+            autoComplete="organization"
+            required
+            className={input}
+            {...aria("school")}
+          />
           {err("school")}
         </div>
         <div>
-          <label htmlFor="phone" className="text-sm font-semibold text-ink">
+          <label htmlFor="phone" className="text-ink text-sm font-semibold">
             Mobile / WhatsApp <span className="text-red-600">*</span>
           </label>
-          <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91" required className={input} {...aria("phone")} />
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+91"
+            required
+            className={input}
+            {...aria("phone")}
+          />
           {err("phone")}
         </div>
         <div>
-          <label htmlFor="email" className="text-sm font-semibold text-ink">
+          <label htmlFor="email" className="text-ink text-sm font-semibold">
             Email
           </label>
-          <input id="email" name="email" type="email" autoComplete="email" className={input} {...aria("email")} />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            className={input}
+            {...aria("email")}
+          />
           {err("email")}
         </div>
         <div>
-          <label htmlFor="city" className="text-sm font-semibold text-ink">
+          <label htmlFor="city" className="text-ink text-sm font-semibold">
             City
           </label>
-          <input id="city" name="city" autoComplete="address-level2" className={input} {...aria("city")} />
+          <input
+            id="city"
+            name="city"
+            autoComplete="address-level2"
+            className={input}
+            {...aria("city")}
+          />
           {err("city")}
         </div>
         <div>
-          <label htmlFor="students" className="text-sm font-semibold text-ink">
+          <label htmlFor="students" className="text-ink text-sm font-semibold">
             Number of students
           </label>
           <select id="students" name="students" className={input} defaultValue="">
@@ -165,7 +216,7 @@ export function DemoForm() {
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="plan" className="text-sm font-semibold text-ink">
+          <label htmlFor="plan" className="text-ink text-sm font-semibold">
             I&apos;m interested in
           </label>
           <select id="plan" name="plan" ref={planRef} className={input} defaultValue="">
@@ -178,10 +229,16 @@ export function DemoForm() {
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="message" className="text-sm font-semibold text-ink">
-            Anything we should know? <span className="font-normal text-ink-3">(optional)</span>
+          <label htmlFor="message" className="text-ink text-sm font-semibold">
+            Anything we should know? <span className="text-ink-3 font-normal">(optional)</span>
           </label>
-          <textarea id="message" name="message" rows={4} className={`${input} py-3`} {...aria("message")} />
+          <textarea
+            id="message"
+            name="message"
+            rows={4}
+            className={`${input} py-3`}
+            {...aria("message")}
+          />
           {err("message")}
         </div>
         {/* Honeypot, hidden from people and assistive tech. */}
@@ -190,7 +247,7 @@ export function DemoForm() {
           <input id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <div className="sm:col-span-2">
-          <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-2">
+          <label className="text-ink-2 flex items-start gap-3 text-sm leading-relaxed">
             <input
               type="checkbox"
               name="consent"
@@ -198,9 +255,9 @@ export function DemoForm() {
               {...aria("consent")}
             />
             <span>
-              I agree that ShikshaBlox (Aurora Blossom) may contact me by phone, WhatsApp or email about this demo request. See
-              our{" "}
-              <a href="/privacy" className="font-semibold text-brand underline underline-offset-2">
+              I agree that ShikshaBlox (Aurora Blossom) may contact me by phone, WhatsApp or email
+              about this demo request. See our{" "}
+              <a href="/privacy" className="text-brand font-semibold underline underline-offset-2">
                 privacy policy
               </a>
               . <span className="text-red-600">*</span>
@@ -210,19 +267,22 @@ export function DemoForm() {
         </div>
       </div>
       {state === "error" && message && (
-        <p role="alert" className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200">
+        <p
+          role="alert"
+          className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-200"
+        >
           {message}
         </p>
       )}
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink transition-colors hover:bg-brand-strong disabled:opacity-70 sm:w-auto"
+        className="bg-brand text-brand-ink hover:bg-brand-strong mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors disabled:opacity-70 sm:w-auto"
       >
         {state === "sending" ? "Sending…" : "Request my free demo"}
         {state !== "sending" && <Icon name="arrow" className="size-4" />}
       </button>
-      <p className="mt-3 text-xs text-ink-3">No spam. We reply within one working day.</p>
+      <p className="text-ink-3 mt-3 text-xs">No spam. We reply within one working day.</p>
     </form>
   );
 }

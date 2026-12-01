@@ -114,9 +114,7 @@ export default async function Dashboard() {
                       className="group hover:ring-primary/40 w-full rounded-2xl bg-white p-5 text-left shadow-sm ring-1 ring-black/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md disabled:cursor-default disabled:ring-2 disabled:ring-indigo-500 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                     >
                       <p className="font-semibold">{s.name}</p>
-                      <p className="text-ink-muted text-sm">
-                        {host(s.slug)}
-                      </p>
+                      <p className="text-ink-muted text-sm">{host(s.slug)}</p>
                       <p className="text-primary mt-3 text-sm font-medium">
                         {isActive ? "Active" : "Switch to this school →"}
                       </p>

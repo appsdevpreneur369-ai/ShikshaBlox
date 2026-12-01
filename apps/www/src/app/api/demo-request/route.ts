@@ -22,30 +22,47 @@ export async function POST(request: NextRequest) {
   }
   const errors = validateDemoRequest(body);
   if (Object.keys(errors).length > 0) {
-    return NextResponse.json({ message: "Please check the highlighted fields.", errors }, { status: 400 });
+    return NextResponse.json(
+      { message: "Please check the highlighted fields.", errors },
+      { status: 400 },
+    );
   }
   const referer = request.headers.get("referer") ?? "/contact";
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
   try {
-    const res = await fetch(`${API}/api/public/v1/enquiries?host=${encodeURIComponent(SALES_HOST)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Client-IP": ip },
-      body: JSON.stringify(toEnquiry(body, referer)),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
-    });
+    const res = await fetch(
+      `${API}/api/public/v1/enquiries?host=${encodeURIComponent(SALES_HOST)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Client-IP": ip },
+        body: JSON.stringify(toEnquiry(body, referer)),
+        cache: "no-store",
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
     if (res.ok) return NextResponse.json({ status: "received" }, { status: 202 });
     if (res.status === 429) {
-      return NextResponse.json({ message: "Too many requests. Please try again in a few minutes." }, { status: 429 });
+      return NextResponse.json(
+        { message: "Too many requests. Please try again in a few minutes." },
+        { status: 429 },
+      );
     }
     const data = (await res.json().catch(() => ({}))) as { message?: string };
     console.error("demo-request rejected", res.status, data.message);
     return NextResponse.json(
-      { message: res.status === 400 && data.message ? data.message : "We couldn't send your request. Please try again." },
+      {
+        message:
+          res.status === 400 && data.message
+            ? data.message
+            : "We couldn't send your request. Please try again.",
+      },
       { status: res.status === 400 ? 400 : 502 },
     );
   } catch (e) {
     console.error("demo-request failed", e);
-    return NextResponse.json({ message: "We couldn't reach our server. Please try again." }, { status: 502 });
+    return NextResponse.json(
+      { message: "We couldn't reach our server. Please try again." },
+      { status: 502 },
+    );
   }
 }

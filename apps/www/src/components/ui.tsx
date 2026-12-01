@@ -34,7 +34,12 @@ export function ButtonLink({
   const inner = (
     <>
       {children}
-      {arrow && <Icon name="arrow" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />}
+      {arrow && (
+        <Icon
+          name="arrow"
+          className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+        />
+      )}
     </>
   );
   return external ? (
@@ -64,17 +69,17 @@ export function SectionHeading({
   return (
     <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <As className="mt-3 font-display text-3xl leading-[1.12] font-extrabold tracking-tight text-balance text-ink sm:text-4xl lg:text-[2.75rem]">
+      <As className="font-display text-ink mt-3 text-3xl leading-[1.12] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem]">
         {title}
       </As>
-      {lead && <p className="mt-4 text-lg leading-relaxed text-pretty text-ink-2">{lead}</p>}
+      {lead && <p className="text-ink-2 mt-4 text-lg leading-relaxed text-pretty">{lead}</p>}
     </div>
   );
 }
 
 export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-ink-3">
+    <nav aria-label="Breadcrumb" className="text-ink-3 text-sm">
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((i, n) => (
           <li key={i.path} className="flex items-center gap-1.5">
@@ -111,16 +116,22 @@ export function PageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="bg-mesh relative overflow-hidden border-b border-line">
+    <section className="bg-mesh border-line relative overflow-hidden border-b">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-      <div className={`container-x relative grid gap-10 py-14 sm:py-20 ${aside ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center" : ""}`}>
+      <div
+        className={`container-x relative grid gap-10 py-14 sm:py-20 ${aside ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center" : ""}`}
+      >
         <div>
           <Breadcrumbs items={crumbs} />
           {eyebrow && <div className="mt-6">{eyebrow}</div>}
-          <h1 className="mt-4 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-ink sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="font-display text-ink mt-4 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]">
             {title}
           </h1>
-          {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-ink-2 sm:text-xl">{lead}</p>}
+          {lead && (
+            <p className="text-ink-2 mt-5 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
+              {lead}
+            </p>
+          )}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
         {aside}
@@ -175,23 +186,49 @@ export function BrowserFrame({
   className?: string;
 }) {
   return (
-    <figure className={`overflow-hidden rounded-2xl border border-line bg-card shadow-pop ${className}`}>
-      <div className="flex items-center gap-2 border-b border-line bg-bg-soft px-4 py-2.5" aria-hidden="true">
+    <figure
+      className={`border-line bg-card shadow-pop overflow-hidden rounded-2xl border ${className}`}
+    >
+      <div
+        className="border-line bg-bg-soft flex items-center gap-2 border-b px-4 py-2.5"
+        aria-hidden="true"
+      >
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />
         <span className="size-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-3 truncate rounded-md bg-card px-3 py-1 text-xs text-ink-3">{url}</span>
+        <span className="bg-card text-ink-3 ml-3 truncate rounded-md px-3 py-1 text-xs">{url}</span>
       </div>
-      <Photo src={src} alt={alt} sizes={sizes} priority={priority} className="block h-auto w-full" />
+      <Photo
+        src={src}
+        alt={alt}
+        sizes={sizes}
+        priority={priority}
+        className="block h-auto w-full"
+      />
     </figure>
   );
 }
 
-export function PhoneFrame({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+export function PhoneFrame({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
   return (
-    <figure className={`rounded-[2.2rem] border-[6px] border-[#11143a] bg-[#11143a] shadow-pop ${className}`}>
+    <figure
+      className={`shadow-pop rounded-[2.2rem] border-[6px] border-[#11143a] bg-[#11143a] ${className}`}
+    >
       <div className="relative overflow-hidden rounded-[1.7rem] bg-white">
-        <Photo src={src} alt={alt} sizes="(min-width: 1024px) 180px, 30vw" className="block h-auto w-full" />
+        <Photo
+          src={src}
+          alt={alt}
+          sizes="(min-width: 1024px) 180px, 30vw"
+          className="block h-auto w-full"
+        />
       </div>
     </figure>
   );
@@ -199,16 +236,16 @@ export function PhoneFrame({ src, alt, className = "" }: { src: string; alt: str
 
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+    <div className="divide-line border-line bg-card divide-y overflow-hidden rounded-2xl border">
       {items.map((f) => (
         <details key={f.q} className="faq group">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-ink transition-colors hover:text-brand sm:px-6">
+          <summary className="text-ink hover:text-brand flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-semibold transition-colors sm:px-6">
             <span>{f.q}</span>
-            <span className="faq-icon grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition-transform duration-300">
+            <span className="faq-icon bg-brand-soft text-brand grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-300">
               <Icon name="plus" className="size-4" />
             </span>
           </summary>
-          <p className="px-5 pb-5 leading-relaxed text-ink-2 sm:px-6">{f.a}</p>
+          <p className="text-ink-2 px-5 pb-5 leading-relaxed sm:px-6">{f.a}</p>
         </details>
       ))}
     </div>
@@ -234,7 +271,7 @@ export function CtaBand({
 }) {
   return (
     <section className="container-x py-16 sm:py-24">
-      <div className="relative overflow-hidden rounded-[2rem] bg-night px-6 py-14 text-center sm:px-12 sm:py-20">
+      <div className="bg-night relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-90"
           aria-hidden="true"

@@ -33,7 +33,9 @@ export async function sb<T = unknown>(
   if (!res.ok) {
     const p = (await res.json().catch(() => ({}))) as { detail?: string };
     throw new StudioError(
-      res.status === 403 && !p.detail ? "You do not have permission to do that." : (p.detail ?? "Something went wrong. Please try again."),
+      res.status === 403 && !p.detail
+        ? "You do not have permission to do that."
+        : (p.detail ?? "Something went wrong. Please try again."),
       res.status,
     );
   }
@@ -65,5 +67,11 @@ export function thumb(m: Media | undefined): string | undefined {
 
 export const fmtDate = (iso?: string | null) =>
   iso
-    ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(iso))
+    ? new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(new Date(iso))
     : "—";

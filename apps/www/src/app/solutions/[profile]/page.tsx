@@ -37,8 +37,14 @@ export default async function SolutionPage({ params }: Props) {
         title={p.h1}
         lead={p.intro}
         aside={
-          <div className="overflow-hidden rounded-3xl border border-line shadow-pop">
-            <Photo src={p.image.src} alt={p.image.alt} sizes="(min-width: 1024px) 560px, 92vw" priority className="aspect-[4/3] h-full w-full" />
+          <div className="border-line shadow-pop overflow-hidden rounded-3xl border">
+            <Photo
+              src={p.image.src}
+              alt={p.image.alt}
+              sizes="(min-width: 1024px) 560px, 92vw"
+              priority
+              className="aspect-[4/3] h-full w-full"
+            />
           </div>
         }
       >
@@ -54,12 +60,16 @@ export default async function SolutionPage({ params }: Props) {
         {[
           ["users", "Who it's for", p.who],
           ["zap", "Go-live", p.goLive],
-          ["wallet", "Plan", plan ? `${plan.name}: ${plan.price} ${plan.period}` : `${p.plan}: see pricing`],
+          [
+            "wallet",
+            "Plan",
+            plan ? `${plan.name}: ${plan.price} ${plan.period}` : `${p.plan}: see pricing`,
+          ],
         ].map(([i, t, d]) => (
           <div key={t} className="card p-6">
-            <Icon name={i as "users"} className="size-6 text-brand" />
-            <h2 className="mt-3 text-sm font-bold tracking-wide text-ink-3 uppercase">{t}</h2>
-            <p className="mt-1 text-lg font-semibold text-ink">{d}</p>
+            <Icon name={i as "users"} className="text-brand size-6" />
+            <h2 className="text-ink-3 mt-3 text-sm font-bold tracking-wide uppercase">{t}</h2>
+            <p className="text-ink mt-1 text-lg font-semibold">{d}</p>
           </div>
         ))}
       </section>
@@ -70,7 +80,7 @@ export default async function SolutionPage({ params }: Props) {
             <SectionHeading eyebrow="Sound familiar?" title="The problems we solve" />
             <ul className="mt-8 space-y-4">
               {p.pains.map((x) => (
-                <li key={x} className="flex gap-3 text-lg text-ink-2">
+                <li key={x} className="text-ink-2 flex gap-3 text-lg">
                   <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300">
                     <Icon name="close" className="size-3.5" strokeWidth={3} />
                   </span>
@@ -80,24 +90,31 @@ export default async function SolutionPage({ params }: Props) {
             </ul>
           </div>
           <div>
-            <SectionHeading eyebrow="Your building blocks" title={`What ${p.name.toLowerCase()} switch on`} />
+            <SectionHeading
+              eyebrow="Your building blocks"
+              title={`What ${p.name.toLowerCase()} switch on`}
+            />
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {p.blocks.map((b) => {
                 const inner = (
                   <>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+                    <span className="bg-brand-soft text-brand grid size-11 shrink-0 place-items-center rounded-xl">
                       <Icon name={b.icon} />
                     </span>
                     <span>
-                      <span className="block font-semibold text-ink">{b.title}</span>
-                      <span className="block text-sm text-ink-2">{b.text}</span>
+                      <span className="text-ink block font-semibold">{b.title}</span>
+                      <span className="text-ink-2 block text-sm">{b.text}</span>
                     </span>
                   </>
                 );
                 return (
                   <li key={b.title}>
                     {b.href ? (
-                      <Link prefetch={false} href={b.href} className="card card-hover flex h-full items-center gap-4 p-5">
+                      <Link
+                        prefetch={false}
+                        href={b.href}
+                        className="card card-hover flex h-full items-center gap-4 p-5"
+                      >
                         {inner}
                       </Link>
                     ) : (
@@ -112,18 +129,24 @@ export default async function SolutionPage({ params }: Props) {
       </section>
 
       <section className="container-x py-16 sm:py-20">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink">Other school profiles</h2>
+        <h2 className="font-display text-ink text-2xl font-extrabold tracking-tight">
+          Other school profiles
+        </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
           {profiles
             .filter((o) => o.slug !== p.slug)
             .map((o) => (
               <li key={o.slug}>
-                <Link prefetch={false} href={`/solutions/${o.slug}`} className="card card-hover flex items-center justify-between gap-4 p-5">
+                <Link
+                  prefetch={false}
+                  href={`/solutions/${o.slug}`}
+                  className="card card-hover flex items-center justify-between gap-4 p-5"
+                >
                   <span>
-                    <span className="block font-semibold text-ink">{o.name}</span>
-                    <span className="block text-sm text-ink-3">{o.short}</span>
+                    <span className="text-ink block font-semibold">{o.name}</span>
+                    <span className="text-ink-3 block text-sm">{o.short}</span>
                   </span>
-                  <Icon name="arrow" className="size-5 shrink-0 text-brand" />
+                  <Icon name="arrow" className="text-brand size-5 shrink-0" />
                 </Link>
               </li>
             ))}

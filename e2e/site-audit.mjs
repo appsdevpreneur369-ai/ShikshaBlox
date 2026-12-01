@@ -56,7 +56,11 @@ const browser = await chromium.launch();
 
 for (const s of sizes) {
   const { name, defaultBrowserType, ...opts } = s;
-  const ctx = await browser.newContext({ ...opts, reducedMotion: "reduce", extraHTTPHeaders: hdrs });
+  const ctx = await browser.newContext({
+    ...opts,
+    reducedMotion: "reduce",
+    extraHTTPHeaders: hdrs,
+  });
   const page = await ctx.newPage();
   page.setDefaultTimeout(90000);
   page.setDefaultNavigationTimeout(120000);
@@ -78,7 +82,10 @@ for (const s of sizes) {
     }
     if (!res || res.status() !== 200) bad(`${name} ${path}: HTTP ${res?.status()}`);
     await page.evaluate(async () => {
-      for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 60));
+      }
       window.scrollTo(0, 0);
     });
     await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
@@ -87,15 +94,25 @@ for (const s of sizes) {
       const wide = [...document.querySelectorAll("body *")]
         .filter((el) => {
           const b = el.getBoundingClientRect();
-          return b.width > 0 && b.right > window.innerWidth + 1 && getComputedStyle(el).position !== "fixed";
+          return (
+            b.width > 0 &&
+            b.right > window.innerWidth + 1 &&
+            getComputedStyle(el).position !== "fixed"
+          );
         })
         .slice(0, 3)
         .map((el) => el.tagName.toLowerCase() + "." + [...el.classList].slice(0, 2).join("."));
       const meta = (n) => document.querySelector(`meta[name="${n}"]`)?.getAttribute("content");
       const tiny = [...document.querySelectorAll("p, li, a, span, label")].filter(
-        (el) => el.offsetParent && el.textContent.trim() && parseFloat(getComputedStyle(el).fontSize) < 12,
+        (el) =>
+          el.offsetParent &&
+          el.textContent.trim() &&
+          parseFloat(getComputedStyle(el).fontSize) < 12,
       ).length;
-      const brokenImgs = [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src).slice(0, 2);
+      const brokenImgs = [...document.images]
+        .filter((i) => i.complete && i.naturalWidth === 0)
+        .map((i) => i.src)
+        .slice(0, 2);
       // Tap targets: visible links/buttons smaller than 24x24 (WCAG 2.2 minimum), ignoring inline text links.
       const smallTargets = [...document.querySelectorAll("a, button, input, select, textarea")]
         .filter((el) => {
@@ -105,7 +122,9 @@ for (const s of sizes) {
           return !inline && (b.width < 24 || b.height < 24);
         })
         .slice(0, 3)
-        .map((el) => (el.getAttribute("aria-label") || el.textContent || el.tagName).trim().slice(0, 30));
+        .map((el) =>
+          (el.getAttribute("aria-label") || el.textContent || el.tagName).trim().slice(0, 30),
+        );
       // Hero image must not be cropped on small screens.
       const hero = document.querySelector(".sb-hero-full > img");
       let heroCrop = null;
@@ -124,14 +143,18 @@ for (const s of sizes) {
           if (b.width < 40 || b.height < 40) return false;
           const fit = getComputedStyle(im).objectFit;
           if (fit === "contain" || fit === "scale-down") return false;
-          const boxRatio = b.width / b.height, imgRatio = im.naturalWidth / im.naturalHeight;
+          const boxRatio = b.width / b.height,
+            imgRatio = im.naturalWidth / im.naturalHeight;
           return Math.abs(boxRatio / imgRatio - 1) > 0.03;
         })
         .slice(0, 3)
         .map((im) => (im.alt || im.src.split("/").slice(-2).join("/")).slice(0, 40));
       return {
         cropped,
-        overflow: Math.max(doc.scrollWidth - window.innerWidth, window.innerWidth - Math.round(window.visualViewport.width)),
+        overflow: Math.max(
+          doc.scrollWidth - window.innerWidth,
+          window.innerWidth - Math.round(window.visualViewport.width),
+        ),
         wide,
         tall: doc.scrollHeight > window.innerHeight + 50,
         title: document.title,
@@ -148,20 +171,25 @@ for (const s of sizes) {
         bodyOverflow: getComputedStyle(document.body).overflow,
       };
     });
-    if (r.overflow > 1) bad(`${name} ${path}: horizontal overflow ${r.overflow}px ${r.wide.join(", ")}`);
+    if (r.overflow > 1)
+      bad(`${name} ${path}: horizontal overflow ${r.overflow}px ${r.wide.join(", ")}`);
     if (r.tiny) bad(`${name} ${path}: ${r.tiny} text elements under 12px`);
     if (r.cropped.length) bad(`${name} ${path}: cropped images: ${r.cropped.join(" | ")}`);
     if (r.brokenImgs.length) bad(`${name} ${path}: broken images ${r.brokenImgs.join(" ")}`);
-    if (r.smallTargets.length) bad(`${name} ${path}: small tap targets: ${r.smallTargets.join(" | ")}`);
+    if (r.smallTargets.length)
+      bad(`${name} ${path}: small tap targets: ${r.smallTargets.join(" | ")}`);
     if (r.bodyOverflow === "hidden") bad(`${name} ${path}: page scroll locked`);
     if (mobile && r.heroCrop && Math.abs(r.heroCrop.ratio - 1) > 0.03)
-      bad(`${name} ${path}: hero image cropped (${r.heroCrop.fit}, ratio ${r.heroCrop.ratio.toFixed(2)})`);
+      bad(
+        `${name} ${path}: hero image cropped (${r.heroCrop.fit}, ratio ${r.heroCrop.ratio.toFixed(2)})`,
+      );
     // Scrolling actually moves the page.
     if (r.tall) {
       if (opts.hasTouch) await page.mouse.wheel(0, 600);
       else await page.mouse.wheel(0, 600);
       await page.waitForTimeout(250);
-      if ((await page.evaluate(() => window.scrollY)) < 100) bad(`${name} ${path}: page does not scroll`);
+      if ((await page.evaluate(() => window.scrollY)) < 100)
+        bad(`${name} ${path}: page does not scroll`);
     }
     if (name === "laptop") {
       if (!r.title) bad(`${path}: no title`);
@@ -174,7 +202,10 @@ for (const s of sizes) {
     }
     if (["/", "/admissions", "/contact"].includes(path)) {
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.screenshot({ path: `${out}/${name}${path === "/" ? "-home" : path.replace(/\//g, "-")}.png`, fullPage: path === "/" });
+      await page.screenshot({
+        path: `${out}/${name}${path === "/" ? "-home" : path.replace(/\//g, "-")}.png`,
+        fullPage: path === "/",
+      });
     }
   }
 
@@ -187,9 +218,12 @@ for (const s of sizes) {
       const panel = page.locator("#sb-mobile-nav");
       const box = await panel.boundingBox();
       const vh = page.viewportSize().height;
-      if (!box || box.height < Math.min(300, vh - 90)) throw new Error(`menu panel too small (${box?.height}px)`);
+      if (!box || box.height < Math.min(300, vh - 90))
+        throw new Error(`menu panel too small (${box?.height}px)`);
       await page.screenshot({ path: `${out}/${name}-menu.png` });
-      const hrefs = await panel.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      const hrefs = await panel
+        .locator("a")
+        .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
       if (hrefs.length < 8) throw new Error(`menu shows only ${hrefs.length} links`);
       for (const href of hrefs) {
         await page.goto(base + "/", { waitUntil: "domcontentloaded" });
@@ -204,7 +238,10 @@ for (const s of sizes) {
         );
         if (hit !== href) throw new Error(`menu link ${href} is covered (tap hits ${hit})`);
         await link.click();
-        await page.waitForURL((u) => u.pathname + u.hash === href || u.pathname === href.split("#")[0], { timeout: 10000 });
+        await page.waitForURL(
+          (u) => u.pathname + u.hash === href || u.pathname === href.split("#")[0],
+          { timeout: 10000 },
+        );
         await page.waitForTimeout(200);
         if (await panel.isVisible()) throw new Error(`menu stays open after tapping ${href}`);
         if ((await page.evaluate(() => getComputedStyle(document.body).overflow)) === "hidden")
@@ -216,10 +253,13 @@ for (const s of sizes) {
       await page.getByRole("button", { name: "Close menu" }).click();
       await page.mouse.wheel(0, 800);
       await page.waitForTimeout(250);
-      if ((await page.evaluate(() => window.scrollY)) < 100) throw new Error("page does not scroll after closing menu");
+      if ((await page.evaluate(() => window.scrollY)) < 100)
+        throw new Error("page does not scroll after closing menu");
       console.log(`${name}: mobile menu OK (${hrefs.length} links)`);
     } else {
-      const link = page.locator('nav[aria-label="Main"] > ul > li > a, nav[aria-label="Main"] > ul > li > span > a');
+      const link = page.locator(
+        'nav[aria-label="Main"] > ul > li > a, nav[aria-label="Main"] > ul > li > span > a',
+      );
       const hrefs = await link.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
       for (const href of hrefs) {
         await page.goto(base + "/", { waitUntil: "domcontentloaded" });
@@ -243,9 +283,13 @@ for (const s of sizes) {
   } catch (e) {
     bad(`${name}: navigation — ${e.message.split("\n")[0]}`);
   }
-  const uniq = [...new Set(errors)].filter((e) => !/favicon|maps.googleapis.com|www.google.com|net::ERR_FAILED/.test(e)); // third-party map iframe noise
+  const uniq = [...new Set(errors)].filter(
+    (e) => !/favicon|maps.googleapis.com|www.google.com|net::ERR_FAILED/.test(e),
+  ); // third-party map iframe noise
   if (uniq.length) bad(`${name}: console errors: ${uniq.slice(0, 3).join(" || ")}`);
   await ctx.close();
 }
 await browser.close();
-console.log(problems.length ? `PROBLEMS (${problems.length}):\n` + problems.join("\n") : "No problems found");
+console.log(
+  problems.length ? `PROBLEMS (${problems.length}):\n` + problems.join("\n") : "No problems found",
+);

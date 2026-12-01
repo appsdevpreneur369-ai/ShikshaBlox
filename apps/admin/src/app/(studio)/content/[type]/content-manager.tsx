@@ -2,16 +2,58 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, Bell, BookOpen, Briefcase, Calendar, ExternalLink, FileCheck, HelpCircle, Images, Newspaper, Pencil, Plus, Trash2, Users } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Bell,
+  BookOpen,
+  Briefcase,
+  Calendar,
+  ExternalLink,
+  FileCheck,
+  HelpCircle,
+  Images,
+  Newspaper,
+  Pencil,
+  Plus,
+  Trash2,
+  Users,
+} from "lucide-react";
 import { sb, fmtDate } from "@/lib/studio";
-import { Badge, Btn, Card, Empty, Field, Loading, PageHeader, StatusBadge, inputCls, useAction } from "@/components/kit";
+import {
+  Badge,
+  Btn,
+  Card,
+  Empty,
+  Field,
+  Loading,
+  PageHeader,
+  StatusBadge,
+  inputCls,
+  useAction,
+} from "@/components/kit";
 import { MediaField, MediaListField, useMedia } from "@/components/media-picker";
 import { RichText } from "@/components/rich-text";
 import { thumb } from "@/lib/studio";
 
-type FieldSpec = { name: string; kind: "TEXT" | "HTML" | "DATE" | "BOOL" | "MEDIA" | "MEDIA_LIST"; required: boolean; max: number; label: string };
+type FieldSpec = {
+  name: string;
+  kind: "TEXT" | "HTML" | "DATE" | "BOOL" | "MEDIA" | "MEDIA_LIST";
+  required: boolean;
+  max: number;
+  label: string;
+};
 type TypeSpec = { type: string; label: string; fields: FieldSpec[]; slugged: boolean };
-type Item = { id: string; type: string; slug?: string; status: string; data: Record<string, unknown>; sortOrder: number; itemDate?: string; updatedAt: string };
+type Item = {
+  id: string;
+  type: string;
+  slug?: string;
+  status: string;
+  data: Record<string, unknown>;
+  sortOrder: number;
+  itemDate?: string;
+  updatedAt: string;
+};
 
 const ICONS: Record<string, typeof Bell> = {
   notices: Bell,
@@ -23,7 +65,15 @@ const ICONS: Record<string, typeof Bell> = {
   careers: Briefcase,
   disclosures: FileCheck,
 };
-const PUBLIC_PATH: Record<string, string> = { notices: "/news", news: "/news", events: "/events", albums: "/gallery", staff: "/faculty", faqs: "/faqs", careers: "/careers" };
+const PUBLIC_PATH: Record<string, string> = {
+  notices: "/news",
+  news: "/news",
+  events: "/events",
+  albums: "/gallery",
+  staff: "/faculty",
+  faqs: "/faqs",
+  careers: "/careers",
+};
 const LONG_TEXT = new Set(["summary"]);
 const ORDERED = new Set(["staff", "faqs", "disclosures"]);
 
@@ -50,7 +100,10 @@ export function ContentManager({
   useEffect(() => {
     void sb<TypeSpec[]>("content/types").then(setTypes);
   }, []);
-  const load = useCallback(() => sb<Item[]>(`content/${type}`).then((list) => setLoaded({ type, items: list })), [type]);
+  const load = useCallback(
+    () => sb<Item[]>(`content/${type}`).then((list) => setLoaded({ type, items: list })),
+    [type],
+  );
   useEffect(() => {
     void load();
   }, [load]);
@@ -59,7 +112,11 @@ export function ContentManager({
 
   async function togglePublish(it: Item) {
     const pub = it.status !== "PUBLISHED";
-    await run(it.id, () => sb(`content/${type}/${it.id}/${pub ? "publish" : "unpublish"}`, { method: "POST" }), pub ? "Published" : "Unpublished");
+    await run(
+      it.id,
+      () => sb(`content/${type}/${it.id}/${pub ? "publish" : "unpublish"}`, { method: "POST" }),
+      pub ? "Published" : "Unpublished",
+    );
     void load();
   }
   async function remove(it: Item) {
@@ -73,7 +130,9 @@ export function ContentManager({
     const [x] = next.splice(i, 1);
     next.splice(i + d, 0, x!);
     setItems(next);
-    await run("order", () => sb(`content/${type}/order`, { method: "PUT", body: { ids: next.map((n) => n.id) } }));
+    await run("order", () =>
+      sb(`content/${type}/order`, { method: "PUT", body: { ids: next.map((n) => n.id) } }),
+    );
   }
 
   return (
@@ -115,7 +174,13 @@ export function ContentManager({
           <>
             <PageHeader
               title={spec.label}
-              subtitle={type === "disclosures" ? <DisclosureReview isAdmin={isAdmin} /> : "Changes appear on your website as soon as you publish."}
+              subtitle={
+                type === "disclosures" ? (
+                  <DisclosureReview isAdmin={isAdmin} />
+                ) : (
+                  "Changes appear on your website as soon as you publish."
+                )
+              }
               actions={
                 <>
                   {PUBLIC_PATH[type] && (
@@ -197,11 +262,19 @@ function ItemRow({
     <li className="flex flex-wrap items-center gap-4 px-5 py-3.5">
       {img ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={thumb(get(img))} alt="" className="bg-surface-muted size-12 shrink-0 rounded-lg object-cover" />
+        <img
+          src={thumb(get(img))}
+          alt=""
+          className="bg-surface-muted size-12 shrink-0 rounded-lg object-cover"
+        />
       ) : null}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={onEdit} className="text-left font-semibold hover:underline">
+          <button
+            type="button"
+            onClick={onEdit}
+            className="text-left font-semibold hover:underline"
+          >
             {String(it.data.title ?? "")}
           </button>
           <StatusBadge status={it.status} />
@@ -209,7 +282,12 @@ function ItemRow({
           {it.data.category ? <Badge tone="blue">{String(it.data.category)}</Badge> : null}
         </div>
         <p className="text-ink-muted mt-0.5 truncate text-xs">
-          {[it.data.date ? String(it.data.date).replace("T", " ") : null, it.data.role, it.data.location, Array.isArray(it.data.imageIds) ? `${it.data.imageIds.length} photos` : null]
+          {[
+            it.data.date ? String(it.data.date).replace("T", " ") : null,
+            it.data.role,
+            it.data.location,
+            Array.isArray(it.data.imageIds) ? `${it.data.imageIds.length} photos` : null,
+          ]
             .filter(Boolean)
             .join(" · ") || `Updated ${fmtDate(it.updatedAt)}`}
         </p>
@@ -217,16 +295,33 @@ function ItemRow({
       <div className="flex items-center gap-1">
         {ordered && canEdit && (
           <>
-            <Btn size="sm" variant="ghost" disabled={first} onClick={() => onMove(-1)} aria-label="Move up">
+            <Btn
+              size="sm"
+              variant="ghost"
+              disabled={first}
+              onClick={() => onMove(-1)}
+              aria-label="Move up"
+            >
               <ArrowUp className="size-3.5" aria-hidden />
             </Btn>
-            <Btn size="sm" variant="ghost" disabled={last} onClick={() => onMove(1)} aria-label="Move down">
+            <Btn
+              size="sm"
+              variant="ghost"
+              disabled={last}
+              onClick={() => onMove(1)}
+              aria-label="Move down"
+            >
               <ArrowDown className="size-3.5" aria-hidden />
             </Btn>
           </>
         )}
         {canPublish && (
-          <Btn size="sm" busy={busy} variant={it.status === "PUBLISHED" ? "secondary" : "success"} onClick={onToggle}>
+          <Btn
+            size="sm"
+            busy={busy}
+            variant={it.status === "PUBLISHED" ? "secondary" : "success"}
+            onClick={onToggle}
+          >
             {it.status === "PUBLISHED" ? "Unpublish" : "Publish"}
           </Btn>
         )}
@@ -245,9 +340,22 @@ function ItemRow({
   );
 }
 
-function ItemForm({ spec, item, canPublish, onDone }: { spec: TypeSpec; item: Item | null; canPublish: boolean; onDone: () => void }) {
+function ItemForm({
+  spec,
+  item,
+  canPublish,
+  onDone,
+}: {
+  spec: TypeSpec;
+  item: Item | null;
+  canPublish: boolean;
+  onDone: () => void;
+}) {
   const [data, setData] = useState<Record<string, unknown>>(
-    item?.data ?? (spec.fields.some((f) => f.name === "date" && f.required) ? { date: new Date().toISOString().slice(0, 10) } : {}),
+    item?.data ??
+      (spec.fields.some((f) => f.name === "date" && f.required)
+        ? { date: new Date().toISOString().slice(0, 10) }
+        : {}),
   );
   const { busy, run } = useAction();
   const set = (k: string, v: unknown) => setData((d) => ({ ...d, [k]: v }));
@@ -258,7 +366,8 @@ function ItemForm({ spec, item, canPublish, onDone }: { spec: TypeSpec; item: It
       async () => {
         if (item) {
           await sb(`content/${spec.type}/${item.id}`, { method: "PUT", body: { data } });
-          if (publish && item.status !== "PUBLISHED") await sb(`content/${spec.type}/${item.id}/publish`, { method: "POST" });
+          if (publish && item.status !== "PUBLISHED")
+            await sb(`content/${spec.type}/${item.id}/publish`, { method: "POST" });
         } else {
           await sb(`content/${spec.type}`, { body: { data, publish } });
         }
@@ -271,32 +380,63 @@ function ItemForm({ spec, item, canPublish, onDone }: { spec: TypeSpec; item: It
 
   return (
     <div>
-      <PageHeader title={item ? `Edit ${spec.label.toLowerCase().replace(/s$/, "")}` : `New ${spec.label.toLowerCase().replace(/s$/, "")}`} />
+      <PageHeader
+        title={
+          item
+            ? `Edit ${spec.label.toLowerCase().replace(/s$/, "")}`
+            : `New ${spec.label.toLowerCase().replace(/s$/, "")}`
+        }
+      />
       <Card>
         <div className="grid gap-5 md:grid-cols-2">
           {spec.fields.map((f) => {
             const lbl = `${f.label}${f.required ? " *" : ""}`;
             const v = data[f.name];
-            const wide = f.kind === "HTML" || f.kind === "MEDIA_LIST" || LONG_TEXT.has(f.name) || f.name === "title";
+            const wide =
+              f.kind === "HTML" ||
+              f.kind === "MEDIA_LIST" ||
+              LONG_TEXT.has(f.name) ||
+              f.name === "title";
             return (
               <div key={f.name} className={wide ? "md:col-span-2" : ""}>
                 {f.kind === "TEXT" && (
                   <Field label={lbl}>
                     {LONG_TEXT.has(f.name) ? (
-                      <textarea className={inputCls} rows={4} maxLength={f.max} value={(v as string) ?? ""} onChange={(e) => set(f.name, e.target.value)} />
+                      <textarea
+                        className={inputCls}
+                        rows={4}
+                        maxLength={f.max}
+                        value={(v as string) ?? ""}
+                        onChange={(e) => set(f.name, e.target.value)}
+                      />
                     ) : (
-                      <input className={inputCls} maxLength={f.max} value={(v as string) ?? ""} onChange={(e) => set(f.name, e.target.value)} />
+                      <input
+                        className={inputCls}
+                        maxLength={f.max}
+                        value={(v as string) ?? ""}
+                        onChange={(e) => set(f.name, e.target.value)}
+                      />
                     )}
                   </Field>
                 )}
                 {f.kind === "DATE" && (
                   <Field label={lbl}>
-                    <input type="date" className={inputCls} value={((v as string) ?? "").slice(0, 10)} onChange={(e) => set(f.name, e.target.value)} />
+                    <input
+                      type="date"
+                      className={inputCls}
+                      value={((v as string) ?? "").slice(0, 10)}
+                      onChange={(e) => set(f.name, e.target.value)}
+                    />
                   </Field>
                 )}
                 {f.kind === "BOOL" && (
                   <label className="mt-6 flex items-center gap-2 text-sm font-medium">
-                    <input type="checkbox" className="accent-primary size-4" checked={Boolean(v)} onChange={(e) => set(f.name, e.target.checked)} />
+                    <input
+                      type="checkbox"
+                      className="accent-primary size-4"
+                      checked={Boolean(v)}
+                      onChange={(e) => set(f.name, e.target.checked)}
+                    />
                     {f.label}
                   </label>
                 )}
@@ -308,13 +448,20 @@ function ItemForm({ spec, item, canPublish, onDone }: { spec: TypeSpec; item: It
                 )}
                 {f.kind === "MEDIA" && (
                   <Field label={lbl}>
-                    <MediaField value={v as string} onChange={(id) => set(f.name, id)} kind={f.name === "attachmentId" ? "DOCUMENT" : "IMAGE"} />
+                    <MediaField
+                      value={v as string}
+                      onChange={(id) => set(f.name, id)}
+                      kind={f.name === "attachmentId" ? "DOCUMENT" : "IMAGE"}
+                    />
                   </Field>
                 )}
                 {f.kind === "MEDIA_LIST" && (
                   <div className="space-y-1.5">
                     <span className="text-sm font-medium">{lbl}</span>
-                    <MediaListField value={(v as string[]) ?? []} onChange={(ids) => set(f.name, ids)} />
+                    <MediaListField
+                      value={(v as string[]) ?? []}
+                      onChange={(ids) => set(f.name, ids)}
+                    />
                   </div>
                 )}
               </div>
@@ -349,7 +496,22 @@ function DisclosureReview({ isAdmin }: { isAdmin: boolean }) {
       <span>Last reviewed: {state.reviewedAt ? fmtDate(state.reviewedAt) : "never"}</span>
       {state.due && <Badge tone="amber">Review due</Badge>}
       {isAdmin && (
-        <Btn size="sm" busy={busy === "rev"} onClick={async () => setState((await run("rev", () => sb<{ reviewedAt?: string; due: boolean }>("disclosures/review", { method: "POST" }), "Marked as reviewed")) ?? state)}>
+        <Btn
+          size="sm"
+          busy={busy === "rev"}
+          onClick={async () =>
+            setState(
+              (await run(
+                "rev",
+                () =>
+                  sb<{ reviewedAt?: string; due: boolean }>("disclosures/review", {
+                    method: "POST",
+                  }),
+                "Marked as reviewed",
+              )) ?? state,
+            )
+          }
+        >
           Mark reviewed today
         </Btn>
       )}

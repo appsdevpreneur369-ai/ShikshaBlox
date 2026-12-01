@@ -1,6 +1,13 @@
 import { Icon } from "@/components/Icon";
 import { ButtonLink, CtaBand, FaqList, JsonLd, PageHero, SectionHeading } from "@/components/ui";
-import { extraPlans, FOUNDING_DISCOUNT, FOUNDING_SEATS, plans, pricingFaqs, pricingPromises } from "@/data/plans";
+import {
+  extraPlans,
+  FOUNDING_DISCOUNT,
+  FOUNDING_SEATS,
+  plans,
+  pricingFaqs,
+  pricingPromises,
+} from "@/data/plans";
 import { breadcrumbLd, faqLd, pageMetadata, softwareLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -57,26 +64,38 @@ export default function PricingPage() {
             <article
               key={p.id}
               id={p.id}
-              className={`card relative flex flex-col p-6 ${p.highlight ? "ring-2 ring-brand xl:-my-3 xl:py-9" : ""}`}
+              className={`card relative flex flex-col p-6 ${p.highlight ? "ring-brand ring-2 xl:-my-3 xl:py-9" : ""}`}
             >
               {p.highlight && (
-                <span className="absolute -top-3 left-6 rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-ink">Most popular today</span>
+                <span className="bg-brand text-brand-ink absolute -top-3 left-6 rounded-full px-3 py-1 text-xs font-bold">
+                  Most popular today
+                </span>
               )}
-              <h2 className="font-display text-xl font-bold text-ink">{p.name}</h2>
-              <p className="mt-1 min-h-10 text-sm text-ink-3">{p.for}</p>
+              <h2 className="font-display text-ink text-xl font-bold">{p.name}</h2>
+              <p className="text-ink-3 mt-1 min-h-10 text-sm">{p.for}</p>
               <p className="mt-4">
-                <span className="font-display text-[2rem] leading-none font-extrabold text-ink">{p.price}</span>{" "}
-                <span className="text-sm text-ink-3">{p.period}</span>
+                <span className="font-display text-ink text-[2rem] leading-none font-extrabold">
+                  {p.price}
+                </span>{" "}
+                <span className="text-ink-3 text-sm">{p.period}</span>
               </p>
-              <p className="mt-1.5 min-h-10 text-xs text-ink-3">{p.priceNote}</p>
-              {p.founding && <p className="mt-2 text-sm font-semibold text-brand">{p.founding}</p>}
-              <ButtonLink href={p.cta.href} variant={p.highlight ? "primary" : "secondary"} className="mt-5 w-full">
+              <p className="text-ink-3 mt-1.5 min-h-10 text-xs">{p.priceNote}</p>
+              {p.founding && <p className="text-brand mt-2 text-sm font-semibold">{p.founding}</p>}
+              <ButtonLink
+                href={p.cta.href}
+                variant={p.highlight ? "primary" : "secondary"}
+                className="mt-5 w-full"
+              >
                 {p.cta.label}
               </ButtonLink>
-              <ul className="mt-6 space-y-2.5 text-sm text-ink-2">
+              <ul className="text-ink-2 mt-6 space-y-2.5 text-sm">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-2">
-                    <Icon name="check" className="mt-0.5 size-4 shrink-0 text-brand" strokeWidth={2.4} />
+                    <Icon
+                      name="check"
+                      className="text-brand mt-0.5 size-4 shrink-0"
+                      strokeWidth={2.4}
+                    />
                     {f}
                   </li>
                 ))}
@@ -87,13 +106,16 @@ export default function PricingPage() {
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {extraPlans.map((e) => (
-            <article key={e.name} className="card flex flex-col gap-3 p-6 sm:flex-row sm:items-start sm:justify-between">
+            <article
+              key={e.name}
+              className="card flex flex-col gap-3 p-6 sm:flex-row sm:items-start sm:justify-between"
+            >
               <div>
-                <h2 className="font-display text-lg font-bold text-ink">{e.name}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-2">{e.text}</p>
-                <p className="mt-2 text-xs font-semibold text-ink-3">{e.status}</p>
+                <h2 className="font-display text-ink text-lg font-bold">{e.name}</h2>
+                <p className="text-ink-2 mt-2 text-sm leading-relaxed">{e.text}</p>
+                <p className="text-ink-3 mt-2 text-xs font-semibold">{e.status}</p>
               </div>
-              <p className="shrink-0 font-display text-lg font-extrabold text-brand">{e.price}</p>
+              <p className="font-display text-brand shrink-0 text-lg font-extrabold">{e.price}</p>
             </article>
           ))}
         </div>
@@ -105,11 +127,11 @@ export default function PricingPage() {
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {pricingPromises.map((p) => (
               <li key={p.title} className="card p-6">
-                <span className="grid size-10 place-items-center rounded-xl bg-live-soft text-live">
+                <span className="bg-live-soft text-live grid size-10 place-items-center rounded-xl">
                   <Icon name="check" className="size-5" strokeWidth={2.6} />
                 </span>
-                <h3 className="mt-4 font-semibold text-ink">{p.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{p.text}</p>
+                <h3 className="text-ink mt-4 font-semibold">{p.title}</h3>
+                <p className="text-ink-2 mt-1.5 text-sm leading-relaxed">{p.text}</p>
               </li>
             ))}
           </ul>
@@ -118,19 +140,28 @@ export default function PricingPage() {
 
       <section className="container-x grid gap-10 py-16 sm:py-20 lg:grid-cols-2">
         <div>
-          <SectionHeading title="Add-on modules" lead="For plans that don't include them. Available as each module goes live." />
-          <dl className="mt-8 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+          <SectionHeading
+            title="Add-on modules"
+            lead="For plans that don't include them. Available as each module goes live."
+          />
+          <dl className="divide-line border-line bg-card mt-8 divide-y overflow-hidden rounded-2xl border">
             {addOns.map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+              <div
+                key={k}
+                className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+              >
                 <dt className="text-ink-2">{k}</dt>
-                <dd className="shrink-0 font-semibold text-ink">{v}</dd>
+                <dd className="text-ink shrink-0 font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
         </div>
         <div>
-          <SectionHeading title="Usage, at cost" lead="Pass-through charges are billed from a prepaid wallet, with budget caps and monthly statements." />
-          <dl className="mt-8 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+          <SectionHeading
+            title="Usage, at cost"
+            lead="Pass-through charges are billed from a prepaid wallet, with budget caps and monthly statements."
+          />
+          <dl className="divide-line border-line bg-card mt-8 divide-y overflow-hidden rounded-2xl border">
             {[
               ["WhatsApp messages", "Meta/BSP cost + 10%"],
               ["SMS (DLT)", "Provider cost + 10%"],
@@ -138,21 +169,27 @@ export default function PricingPage() {
               ["Online fee payments", "0% ShikshaBlox fee"],
               ["GPS SIM / data", "At cost"],
             ].map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+              <div
+                key={k}
+                className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+              >
                 <dt className="text-ink-2">{k}</dt>
-                <dd className="shrink-0 font-semibold text-ink">{v}</dd>
+                <dd className="text-ink shrink-0 font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-10">
-            <h2 className="font-display text-2xl font-extrabold text-ink">Pricing FAQ</h2>
+            <h2 className="font-display text-ink text-2xl font-extrabold">Pricing FAQ</h2>
             <div className="mt-5">
               <FaqList items={pricingFaqs} />
             </div>
           </div>
         </div>
       </section>
-      <CtaBand title="Not sure which plan fits?" text="Tell us about your school and we'll recommend the smallest plan that does the job, and show you the numbers." />
+      <CtaBand
+        title="Not sure which plan fits?"
+        text="Tell us about your school and we'll recommend the smallest plan that does the job, and show you the numbers."
+      />
     </>
   );
 }

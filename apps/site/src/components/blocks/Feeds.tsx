@@ -24,7 +24,12 @@ function Empty({ text }: { text: string }) {
   );
 }
 
-const fmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+const fmt = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
 
 export function formatDate(iso?: string) {
   if (!iso) return "";
@@ -36,17 +41,29 @@ function DateBadge({ iso }: { iso?: string }) {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  const day = new Intl.DateTimeFormat("en-IN", { day: "2-digit", timeZone: "Asia/Kolkata" }).format(d);
-  const mon = new Intl.DateTimeFormat("en-IN", { month: "short", timeZone: "Asia/Kolkata" }).format(d);
+  const day = new Intl.DateTimeFormat("en-IN", { day: "2-digit", timeZone: "Asia/Kolkata" }).format(
+    d,
+  );
+  const mon = new Intl.DateTimeFormat("en-IN", { month: "short", timeZone: "Asia/Kolkata" }).format(
+    d,
+  );
   return (
-    <span className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-accent text-on-accent">
+    <span className="bg-accent text-on-accent flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl">
       <span className="font-heading text-2xl leading-none font-extrabold">{day}</span>
       <span className="text-xs font-bold uppercase">{mon}</span>
     </span>
   );
 }
 
-export async function NoticesFeed({ host, heading, limit }: { host: string; heading?: string; limit: number }) {
+export async function NoticesFeed({
+  host,
+  heading,
+  limit,
+}: {
+  host: string;
+  heading?: string;
+  limit: number;
+}) {
   const { items, media } = await getFeed(host, "notices", { limit });
   return (
     <div className="sb-container max-w-4xl">
@@ -68,7 +85,9 @@ export async function NoticesFeed({ host, heading, limit }: { host: string; head
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-bold">{n.title}</h3>
                   {n.category && (
-                    <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">{n.category}</span>
+                    <span className="bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-xs font-semibold">
+                      {n.category}
+                    </span>
                   )}
                 </div>
                 <p className="sb-muted mt-0.5 text-sm">{formatDate(n.date)}</p>
@@ -78,7 +97,7 @@ export async function NoticesFeed({ host, heading, limit }: { host: string; head
                     href={media[n.attachmentId]!.src}
                     target="_blank"
                     rel="noopener"
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                    className="text-primary mt-3 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
                   >
                     <Download width={16} height={16} /> Download attachment
                   </a>
@@ -92,7 +111,15 @@ export async function NoticesFeed({ host, heading, limit }: { host: string; head
   );
 }
 
-export async function NewsFeed({ host, heading, limit }: { host: string; heading?: string; limit: number }) {
+export async function NewsFeed({
+  host,
+  heading,
+  limit,
+}: {
+  host: string;
+  heading?: string;
+  limit: number;
+}) {
   const { items, media } = await getFeed(host, "news", { limit });
   return (
     <div className="sb-container">
@@ -102,10 +129,19 @@ export async function NewsFeed({ host, heading, limit }: { host: string; heading
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((n) => (
-            <Link key={n.id} href={`/news/${n.slug}`} className="sb-card sb-lift sb-reveal sb-focus flex flex-col">
+            <Link
+              key={n.id}
+              href={`/news/${n.slug}`}
+              className="sb-card sb-lift sb-reveal sb-focus flex flex-col"
+            >
               <div className="sb-zoom bg-primary-soft">
                 {n.imageId && media[n.imageId]?.src ? (
-                  <Img id={n.imageId} media={media} sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-[16/10] w-full bg-primary-soft object-contain" />
+                  <Img
+                    id={n.imageId}
+                    media={media}
+                    sizes="(min-width: 1024px) 33vw, 100vw"
+                    className="bg-primary-soft aspect-[16/10] w-full object-contain"
+                  />
                 ) : (
                   <div className="aspect-[16/10]" />
                 )}
@@ -113,8 +149,10 @@ export async function NewsFeed({ host, heading, limit }: { host: string; heading
               <div className="flex flex-1 flex-col p-6">
                 <p className="sb-muted text-sm">{formatDate(n.date)}</p>
                 <h3 className="mt-1 text-xl font-bold">{n.title}</h3>
-                {n.summary && <p className="sb-muted mt-2 line-clamp-3 leading-relaxed">{n.summary}</p>}
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-primary">
+                {n.summary && (
+                  <p className="sb-muted mt-2 line-clamp-3 leading-relaxed">{n.summary}</p>
+                )}
+                <span className="text-primary mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold">
                   Read more <ArrowRight width={16} height={16} />
                 </span>
               </div>
@@ -142,15 +180,25 @@ export async function EventsFeed({
     <div className="sb-container max-w-5xl">
       <Heading heading={heading} />
       {items.length === 0 ? (
-        <Empty text={show === "past" ? "Past events will appear here." : "No upcoming events right now."} />
+        <Empty
+          text={show === "past" ? "Past events will appear here." : "No upcoming events right now."}
+        />
       ) : (
         <ul className="grid gap-5 md:grid-cols-2">
           {items.map((e) => (
             <li key={e.id}>
-              <Link href={`/events/${e.slug}`} className="sb-card sb-lift sb-reveal sb-focus flex h-full flex-col">
+              <Link
+                href={`/events/${e.slug}`}
+                className="sb-card sb-lift sb-reveal sb-focus flex h-full flex-col"
+              >
                 {e.imageId && media[e.imageId]?.src && (
                   <div className="sb-zoom">
-                    <Img id={e.imageId} media={media} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/9] w-full bg-primary-soft object-contain" />
+                    <Img
+                      id={e.imageId}
+                      media={media}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="bg-primary-soft aspect-[16/9] w-full object-contain"
+                    />
                   </div>
                 )}
                 <div className="flex flex-1 gap-4 p-6">
@@ -174,7 +222,15 @@ export async function EventsFeed({
   );
 }
 
-export async function AlbumsFeed({ host, heading, limit }: { host: string; heading?: string; limit: number }) {
+export async function AlbumsFeed({
+  host,
+  heading,
+  limit,
+}: {
+  host: string;
+  heading?: string;
+  limit: number;
+}) {
   const { items, media } = await getFeed(host, "albums", { limit });
   return (
     <div className="sb-container">
@@ -184,8 +240,17 @@ export async function AlbumsFeed({ host, heading, limit }: { host: string; headi
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((a) => (
-            <Link key={a.id} href={`/gallery/${a.slug}`} className="sb-zoom sb-reveal sb-focus group relative block overflow-hidden rounded-[calc(var(--sb-radius)*1.3)] shadow-md">
-              <Img id={a.imageId} media={media} sizes="(min-width: 1024px) 33vw, 50vw" className="aspect-[4/3] w-full bg-primary-soft object-contain" />
+            <Link
+              key={a.id}
+              href={`/gallery/${a.slug}`}
+              className="sb-zoom sb-reveal sb-focus group relative block overflow-hidden rounded-[calc(var(--sb-radius)*1.3)] shadow-md"
+            >
+              <Img
+                id={a.imageId}
+                media={media}
+                sizes="(min-width: 1024px) 33vw, 50vw"
+                className="bg-primary-soft aspect-[4/3] w-full object-contain"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                 <h3 className="text-xl font-bold">{a.title}</h3>
@@ -222,11 +287,16 @@ export async function StaffGrid({
         <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
           {items.map((s) => (
             <div key={s.id} className="sb-card sb-lift sb-reveal p-5 text-center">
-              <div className="sb-zoom mx-auto aspect-[4/5] w-full max-w-40 overflow-hidden rounded-[var(--sb-radius)] bg-primary-soft">
+              <div className="sb-zoom bg-primary-soft mx-auto aspect-[4/5] w-full max-w-40 overflow-hidden rounded-[var(--sb-radius)]">
                 {s.imageId && media[s.imageId]?.src ? (
-                  <Img id={s.imageId} media={media} sizes="160px" className="h-full w-full object-contain" />
+                  <Img
+                    id={s.imageId}
+                    media={media}
+                    sizes="160px"
+                    className="h-full w-full object-contain"
+                  />
                 ) : (
-                  <span className="font-heading flex h-full w-full items-center justify-center text-3xl font-bold text-primary">
+                  <span className="font-heading text-primary flex h-full w-full items-center justify-center text-3xl font-bold">
                     {s.title
                       .split(/\s+/)
                       .map((w) => w[0])
@@ -236,7 +306,7 @@ export async function StaffGrid({
                 )}
               </div>
               <h3 className="mt-4 font-bold">{s.title}</h3>
-              {s.role && <p className="text-sm font-medium text-primary">{s.role}</p>}
+              {s.role && <p className="text-primary text-sm font-medium">{s.role}</p>}
               {s.qualification && <p className="sb-muted mt-1 text-sm">{s.qualification}</p>}
             </div>
           ))}
@@ -246,7 +316,15 @@ export async function StaffGrid({
   );
 }
 
-export async function CareersFeed({ host, heading, intro }: { host: string; heading?: string; intro?: string }) {
+export async function CareersFeed({
+  host,
+  heading,
+  intro,
+}: {
+  host: string;
+  heading?: string;
+  intro?: string;
+}) {
   const [{ items }, careers] = await Promise.all([getFeed(host, "careers"), getCareers(host)]);
   const open = careers?.vacancies ?? [];
   return (
@@ -256,13 +334,17 @@ export async function CareersFeed({ host, heading, intro }: { host: string; head
         <ul className="mb-4 space-y-4">
           {open.map((j) => (
             <li key={j.id} className="sb-card sb-reveal flex flex-wrap items-center gap-4 p-6">
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+              <span className="bg-primary-soft text-primary inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
                 <Briefcase />
               </span>
               <span className="min-w-48 flex-1">
                 <span className="block text-lg font-bold">{j.title}</span>
                 <span className="sb-muted text-sm">
-                  {[j.department, j.location, j.closesOn ? `Apply by ${formatDate(j.closesOn)}` : null]
+                  {[
+                    j.department,
+                    j.location,
+                    j.closesOn ? `Apply by ${formatDate(j.closesOn)}` : null,
+                  ]
                     .filter(Boolean)
                     .join(" · ")}
                 </span>
@@ -288,17 +370,24 @@ export async function CareersFeed({ host, heading, intro }: { host: string; head
             <li key={j.id}>
               <details className="sb-details sb-card sb-reveal">
                 <summary className="sb-focus flex items-center gap-4 p-6">
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+                  <span className="bg-primary-soft text-primary inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
                     <Briefcase />
                   </span>
                   <span className="flex-1">
                     <span className="block text-lg font-bold">{j.title}</span>
                     <span className="sb-muted text-sm">
-                      {[j.department, j.location, j.date ? `Apply by ${formatDate(j.date)}` : null].filter(Boolean).join(" · ")}
+                      {[j.department, j.location, j.date ? `Apply by ${formatDate(j.date)}` : null]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </span>
                   </span>
                 </summary>
-                {j.bodyHtml && <div className="sb-prose border-t border-slate-100 px-6 py-5" dangerouslySetInnerHTML={{ __html: j.bodyHtml }} />}
+                {j.bodyHtml && (
+                  <div
+                    className="sb-prose border-t border-slate-100 px-6 py-5"
+                    dangerouslySetInnerHTML={{ __html: j.bodyHtml }}
+                  />
+                )}
               </details>
             </li>
           ))}
@@ -317,5 +406,7 @@ export async function FaqsFeed({
   render: (items: { question: string; answer: string }[]) => React.ReactNode;
 }) {
   const { items } = await getFeed(host, "faqs");
-  return <>{render(items.map((f: FeedItem) => ({ question: f.title, answer: f.summary ?? "" })))}</>;
+  return (
+    <>{render(items.map((f: FeedItem) => ({ question: f.title, answer: f.summary ?? "" })))}</>
+  );
 }

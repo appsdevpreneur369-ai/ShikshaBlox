@@ -31,7 +31,10 @@ type Root = { properties: { blocks: { items: { oneOf: JsonSchema[] } } } };
 const ROOT = toJsonSchema() as Root;
 
 export const BLOCK_PROPS: Record<string, JsonSchema> = Object.fromEntries(
-  ROOT.properties.blocks.items.oneOf.map((b) => [b.properties!.type!.const as string, b.properties!.props!]),
+  ROOT.properties.blocks.items.oneOf.map((b) => [
+    b.properties!.type!.const as string,
+    b.properties!.props!,
+  ]),
 );
 
 export const BLOCK_INFO: Partial<Record<BlockType, { label: string; hint: string }>> = {
@@ -106,7 +109,15 @@ export function defaultFor(s: JsonSchema, key = ""): unknown {
   if (s.anyOf) return (s.anyOf.find((a) => a.const === 3) ?? s.anyOf[0])?.const;
   switch (s.type) {
     case "string":
-      return s.minLength ? (key === "href" ? "/" : key === "label" ? "Learn more" : key === "query" ? "Guntur, Andhra Pradesh" : `New ${label(key).toLowerCase()}`) : undefined;
+      return s.minLength
+        ? key === "href"
+          ? "/"
+          : key === "label"
+            ? "Learn more"
+            : key === "query"
+              ? "Guntur, Andhra Pradesh"
+              : `New ${label(key).toLowerCase()}`
+        : undefined;
     case "number":
     case "integer":
       return s.minimum && s.minimum > 1 ? s.minimum : 6;
@@ -173,7 +184,11 @@ function SchemaField({
   if (s.enum) {
     return (
       <Field label={lbl}>
-        <select className={inputCls} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value || undefined)}>
+        <select
+          className={inputCls}
+          value={(value as string) ?? ""}
+          onChange={(e) => onChange(e.target.value || undefined)}
+        >
           {!required && <option value="">—</option>}
           {s.enum.map((o) => (
             <option key={o} value={o}>
@@ -187,7 +202,11 @@ function SchemaField({
   if (s.anyOf) {
     return (
       <Field label={lbl}>
-        <select className={inputCls} value={String(value ?? "")} onChange={(e) => onChange(Number(e.target.value))}>
+        <select
+          className={inputCls}
+          value={String(value ?? "")}
+          onChange={(e) => onChange(Number(e.target.value))}
+        >
           {s.anyOf.map((o) => (
             <option key={String(o.const)} value={String(o.const)}>
               {String(o.const)}
@@ -201,7 +220,11 @@ function SchemaField({
     if (name === "refId") return null;
     return (
       <Field label={lbl}>
-        <MediaField value={value as string} onChange={onChange} kind={name === "mediaId" ? "ANY" : "IMAGE"} />
+        <MediaField
+          value={value as string}
+          onChange={onChange}
+          kind={name === "mediaId" ? "ANY" : "IMAGE"}
+        />
       </Field>
     );
   }
@@ -218,9 +241,20 @@ function SchemaField({
     return (
       <Field label={lbl}>
         {long ? (
-          <textarea className={inputCls} rows={3} maxLength={s.maxLength} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} />
+          <textarea
+            className={inputCls}
+            rows={3}
+            maxLength={s.maxLength}
+            value={(value as string) ?? ""}
+            onChange={(e) => onChange(e.target.value)}
+          />
         ) : (
-          <input className={inputCls} maxLength={s.maxLength} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} />
+          <input
+            className={inputCls}
+            maxLength={s.maxLength}
+            value={(value as string) ?? ""}
+            onChange={(e) => onChange(e.target.value)}
+          />
         )}
       </Field>
     );
@@ -242,7 +276,12 @@ function SchemaField({
   if (s.type === "boolean") {
     return (
       <label className="flex items-center gap-2 text-sm font-medium">
-        <input type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} className="accent-primary size-4" />
+        <input
+          type="checkbox"
+          checked={Boolean(value)}
+          onChange={(e) => onChange(e.target.checked)}
+          className="accent-primary size-4"
+        />
         {label(name)}
       </label>
     );
@@ -295,23 +334,45 @@ function SchemaField({
                 {label(name).replace(/s$/, "")} {i + 1}
               </span>
               <div className="flex gap-1">
-                <Btn size="sm" variant="ghost" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up">
+                <Btn
+                  size="sm"
+                  variant="ghost"
+                  disabled={i === 0}
+                  onClick={() => move(i, -1)}
+                  aria-label="Move up"
+                >
                   <ArrowUp className="size-3.5" aria-hidden />
                 </Btn>
-                <Btn size="sm" variant="ghost" disabled={i === list.length - 1} onClick={() => move(i, 1)} aria-label="Move down">
+                <Btn
+                  size="sm"
+                  variant="ghost"
+                  disabled={i === list.length - 1}
+                  onClick={() => move(i, 1)}
+                  aria-label="Move down"
+                >
                   <ArrowDown className="size-3.5" aria-hidden />
                 </Btn>
-                <Btn size="sm" variant="ghost" onClick={() => onChange(list.filter((_, j) => j !== i))} aria-label="Remove">
+                <Btn
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => onChange(list.filter((_, j) => j !== i))}
+                  aria-label="Remove"
+                >
                   <Trash2 className="size-3.5 text-red-600" aria-hidden />
                 </Btn>
               </div>
             </div>
-            <SchemaFields schema={s.items!} value={item} onChange={(v) => onChange(list.map((x, j) => (j === i ? v : x)))} />
+            <SchemaFields
+              schema={s.items!}
+              value={item}
+              onChange={(v) => onChange(list.map((x, j) => (j === i ? v : x)))}
+            />
           </div>
         ))}
         {(s.maxItems === undefined || list.length < s.maxItems) && (
           <Btn size="sm" onClick={() => onChange([...list, defaultFor(s.items!)])}>
-            <Plus className="size-3.5" aria-hidden /> Add {label(name).toLowerCase().replace(/s$/, "")}
+            <Plus className="size-3.5" aria-hidden /> Add{" "}
+            {label(name).toLowerCase().replace(/s$/, "")}
           </Btn>
         )}
       </div>

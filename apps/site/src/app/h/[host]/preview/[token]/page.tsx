@@ -8,11 +8,18 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { robots: { index: false, follow: false }, title: "Preview" };
 
 /** Draft preview from a signed, short-lived token issued in Studio. Never cached. */
-export default async function Preview({ params }: { params: Promise<{ host: string; token: string }> }) {
+export default async function Preview({
+  params,
+}: {
+  params: Promise<{ host: string; token: string }>;
+}) {
   const { host: raw, token } = await params;
   const host = normaliseHost(decodeURIComponent(raw));
   if (!host || !/^[A-Za-z0-9_-]{10,400}~[a-f0-9]{64}$/.test(decodeURIComponent(token))) notFound();
-  const [site, page] = await Promise.all([getSite(host), getPreview(host, decodeURIComponent(token))]);
+  const [site, page] = await Promise.all([
+    getSite(host),
+    getPreview(host, decodeURIComponent(token)),
+  ]);
   if (!site || !page) notFound();
   const blocks = page.document.blocks;
   const startsWithHero = blocks[0]?.type === "hero";
@@ -29,7 +36,17 @@ export default async function Preview({ params }: { params: Promise<{ host: stri
         </section>
       )}
       {blocks.map((b, i) => (
-        <RenderBlock key={b.id} block={b} ctx={{ host, site, media: page.media, lang: page.language, first: i === 0 && startsWithHero }} />
+        <RenderBlock
+          key={b.id}
+          block={b}
+          ctx={{
+            host,
+            site,
+            media: page.media,
+            lang: page.language,
+            first: i === 0 && startsWithHero,
+          }}
+        />
       ))}
     </>
   );

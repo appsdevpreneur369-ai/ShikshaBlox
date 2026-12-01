@@ -15,7 +15,16 @@ export function absoluteUrl(host: string, path: string): string {
   return p ? `${siteOrigin(host)}/${p}` : `${siteOrigin(host)}/`;
 }
 
-const TEXT_KEYS = ["subheading", "intro", "text", "body", "html", "description", "summary", "content"];
+const TEXT_KEYS = [
+  "subheading",
+  "intro",
+  "text",
+  "body",
+  "html",
+  "description",
+  "summary",
+  "content",
+];
 
 function strip(s: string): string {
   return s
@@ -29,7 +38,10 @@ function strip(s: string): string {
 export function clip(s: string, max = 158): string {
   if (s.length <= max) return s;
   const cut = s.slice(0, max);
-  return cut.slice(0, cut.lastIndexOf(" ") > 80 ? cut.lastIndexOf(" ") : max).replace(/[,;:.\s]+$/, "") + "…";
+  return (
+    cut.slice(0, cut.lastIndexOf(" ") > 80 ? cut.lastIndexOf(" ") : max).replace(/[,;:.\s]+$/, "") +
+    "…"
+  );
 }
 
 /** A meta description from the first meaningful text in a page's blocks. */
@@ -65,7 +77,8 @@ export function enrich(desc: string, site: PublicSite): string {
   const city = site.profile.address?.city;
   const tail = `${site.name}${city ? `, ${city}` : ""}`;
   const base = desc.replace(/[.\s]+$/, "");
-  const extra = site.profile.tagline && !base.includes(site.profile.tagline) ? ` ${site.profile.tagline}.` : "";
+  const extra =
+    site.profile.tagline && !base.includes(site.profile.tagline) ? ` ${site.profile.tagline}.` : "";
   return clip(`${base} — ${tail}.${extra}`);
 }
 

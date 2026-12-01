@@ -26,7 +26,13 @@ export default defineConfig({
     { name: "pixel-7-landscape", use: { ...devices["Pixel 7 landscape"], ...chromium } },
     { name: "ipad-mini", use: { ...devices["iPad Mini"], ...chromium } },
     { name: "ipad-landscape", use: { ...devices["iPad Pro 11 landscape"], ...chromium } },
-    { name: "laptop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
-    { name: "desktop-wide", use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } } },
+    {
+      name: "laptop",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
+    },
+    {
+      name: "desktop-wide",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } },
+    },
   ],
 });

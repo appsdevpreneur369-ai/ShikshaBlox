@@ -22,7 +22,11 @@ export const site = {
   studioUrl: process.env.SB_WWW_STUDIO_URL || "https://studio.shikshablox.com",
 } as const;
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string; note?: string }[] };
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: { label: string; href: string; note?: string }[];
+};
 
 export const nav: NavItem[] = [
   {
@@ -43,7 +47,11 @@ export const nav: NavItem[] = [
     children: [
       { label: "Small schools", href: "/solutions/small-schools", note: "Up to ~600 students" },
       { label: "Medium schools", href: "/solutions/medium-schools", note: "600–2,500 students" },
-      { label: "International schools", href: "/solutions/international-schools", note: "IB · Cambridge · AP" },
+      {
+        label: "International schools",
+        href: "/solutions/international-schools",
+        note: "IB · Cambridge · AP",
+      },
       { label: "Government & Trust", href: "/solutions/government-trust", note: "Seva plan" },
     ],
   },

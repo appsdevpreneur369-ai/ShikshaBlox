@@ -9,7 +9,9 @@ export type FeedKind = "news" | "events" | "albums" | "notices";
 /** `/news/<slug>`, `/events/<slug>`, `/gallery/<slug>` detail pages for content types. */
 export function isFeedPath(segments: string[]): FeedKind | null {
   if (segments.length !== 2) return null;
-  return ({ news: "news", events: "events", gallery: "albums" } as const)[segments[0] as "news"] ?? null;
+  return (
+    ({ news: "news", events: "events", gallery: "albums" } as const)[segments[0] as "news"] ?? null
+  );
 }
 
 const BACK: Record<FeedKind, { href: string; label: string }> = {
@@ -19,14 +21,35 @@ const BACK: Record<FeedKind, { href: string; label: string }> = {
   notices: { href: "/news", label: "All notices" },
 };
 
-export function FeedDetail({ kind, item, media }: { kind: FeedKind; item: FeedItem; media: MediaMap }) {
+export function FeedDetail({
+  kind,
+  item,
+  media,
+}: {
+  kind: FeedKind;
+  item: FeedItem;
+  media: MediaMap;
+}) {
   const back = BACK[kind];
   return (
     <article>
-      <header className="relative overflow-hidden bg-primary-soft">
-        <div className="sb-blob" style={{ width: 340, height: 340, right: -100, top: -140, backgroundImage: "radial-gradient(circle, var(--sb-color-accent) 0%, var(--sb-color-accent) 55%, transparent 72%)" }} />
+      <header className="bg-primary-soft relative overflow-hidden">
+        <div
+          className="sb-blob"
+          style={{
+            width: 340,
+            height: 340,
+            right: -100,
+            top: -140,
+            backgroundImage:
+              "radial-gradient(circle, var(--sb-color-accent) 0%, var(--sb-color-accent) 55%, transparent 72%)",
+          }}
+        />
         <div className="sb-container relative max-w-4xl py-14 md:py-20">
-          <Link href={back.href} className="sb-focus -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-primary hover:underline">
+          <Link
+            href={back.href}
+            className="sb-focus text-primary -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold hover:underline"
+          >
             <ArrowRight width={16} height={16} className="rotate-180" /> {back.label}
           </Link>
           <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">{item.title}</h1>
@@ -54,8 +77,12 @@ export function FeedDetail({ kind, item, media }: { kind: FeedKind; item: FeedIt
               <Img id={item.imageId} media={media} priority className="block h-auto w-full" />
             </div>
           )}
-          {item.summary && kind === "albums" && <p className="sb-muted mb-8 text-lg">{item.summary}</p>}
-          {item.bodyHtml && <div className="sb-prose" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />}
+          {item.summary && kind === "albums" && (
+            <p className="sb-muted mb-8 text-lg">{item.summary}</p>
+          )}
+          {item.bodyHtml && (
+            <div className="sb-prose" dangerouslySetInnerHTML={{ __html: item.bodyHtml }} />
+          )}
         </div>
         {kind === "albums" && (
           <div className="sb-container">
@@ -63,11 +90,23 @@ export function FeedDetail({ kind, item, media }: { kind: FeedKind; item: FeedIt
               {(item.imageIds ?? [])
                 .filter((id) => media[id]?.src)
                 .map((id) => (
-                  <figure key={id} className="sb-zoom sb-reveal break-inside-avoid overflow-hidden rounded-[var(--sb-radius)] shadow-sm">
+                  <figure
+                    key={id}
+                    className="sb-zoom sb-reveal break-inside-avoid overflow-hidden rounded-[var(--sb-radius)] shadow-sm"
+                  >
                     <a href={media[id]!.src} target="_blank" rel="noopener">
-                      <Img id={id} media={media} sizes="(min-width: 768px) 33vw, 50vw" className="w-full" />
+                      <Img
+                        id={id}
+                        media={media}
+                        sizes="(min-width: 768px) 33vw, 50vw"
+                        className="w-full"
+                      />
                     </a>
-                    {media[id]?.caption && <figcaption className="sb-muted px-1 pt-2 text-sm">{media[id]!.caption}</figcaption>}
+                    {media[id]?.caption && (
+                      <figcaption className="sb-muted px-1 pt-2 text-sm">
+                        {media[id]!.caption}
+                      </figcaption>
+                    )}
                   </figure>
                 ))}
             </div>

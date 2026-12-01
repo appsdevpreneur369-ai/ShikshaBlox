@@ -12,11 +12,18 @@ import "./globals.css";
 // display "optional": on a slow first visit headings stay in the fallback font instead of re-painting late.
 // Body text uses the device's system UI font: zero bytes to download, so text paints immediately.
 // One variable font file covers every heading weight, so a single preloaded request serves them all.
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "optional" });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "optional",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: School ERP Software & School Website Platform`, template: `%s | ${site.name}` },
+  title: {
+    default: `${site.name}: School ERP Software & School Website Platform`,
+    template: `%s | ${site.name}`,
+  },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.company.name, url: site.company.url }],
@@ -38,7 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="sr-only z-[60] rounded-full bg-brand px-5 py-3 font-semibold text-brand-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="bg-brand text-brand-ink sr-only z-[60] rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

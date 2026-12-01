@@ -6,8 +6,6 @@ import { RenderBlock } from "@/components/blocks/Blocks";
 import { FeedDetail, isFeedPath } from "@/components/FeedDetail";
 import { absoluteUrl, describe, enrich, firstImage } from "@/lib/seo";
 
-
-
 type Params = { host: string; path?: string[] };
 
 export const revalidate = 300;
@@ -46,12 +44,20 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title,
       description,
       alternates: { canonical: url },
-      openGraph: { title, description, url, siteName: site.name, images: img ? [img] : undefined, type: "article" },
+      openGraph: {
+        title,
+        description,
+        url,
+        siteName: site.name,
+        images: img ? [img] : undefined,
+        type: "article",
+      },
       twitter: { card: img ? "summary_large_image" : "summary", title, description },
     };
   }
   const ogId = page.seo.ogImageId;
-  const og = (ogId ? page.media[ogId]?.src : undefined) ?? firstImage(page.document.blocks, page.media);
+  const og =
+    (ogId ? page.media[ogId]?.src : undefined) ?? firstImage(page.document.blocks, page.media);
   const title =
     page.seo.metaTitle ||
     (page.slug === ""
@@ -91,8 +97,18 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
   return (
     <>
       {!startsWithHero && (
-        <section className="relative overflow-hidden bg-primary-soft">
-          <div className="sb-blob" style={{ width: 340, height: 340, right: -100, top: -140, backgroundImage: "radial-gradient(circle, var(--sb-color-accent) 0%, var(--sb-color-accent) 55%, transparent 72%)" }} />
+        <section className="bg-primary-soft relative overflow-hidden">
+          <div
+            className="sb-blob"
+            style={{
+              width: 340,
+              height: 340,
+              right: -100,
+              top: -140,
+              backgroundImage:
+                "radial-gradient(circle, var(--sb-color-accent) 0%, var(--sb-color-accent) 55%, transparent 72%)",
+            }}
+          />
           <div className="sb-container relative py-14 md:py-20">
             <p className="sb-eyebrow mb-3">{site.name}</p>
             <h1 className="text-4xl font-extrabold sm:text-5xl">{page.title}</h1>
@@ -103,7 +119,13 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
         <RenderBlock
           key={b.id}
           block={b}
-          ctx={{ host, site, media: page.media, lang: page.language, first: i === 0 && startsWithHero }}
+          ctx={{
+            host,
+            site,
+            media: page.media,
+            lang: page.language,
+            first: i === 0 && startsWithHero,
+          }}
         />
       ))}
     </>

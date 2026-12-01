@@ -7,8 +7,20 @@ const TOOLS = [
   { name: "bold", icon: Bold, label: "Bold", command: "bold", arg: undefined },
   { name: "italic", icon: Italic, label: "Italic", command: "italic", arg: undefined },
   { name: "h2", icon: Heading2, label: "Heading", command: "formatBlock", arg: "h2" },
-  { name: "ul", icon: List, label: "Bulleted list", command: "insertUnorderedList", arg: undefined },
-  { name: "ol", icon: ListOrdered, label: "Numbered list", command: "insertOrderedList", arg: undefined },
+  {
+    name: "ul",
+    icon: List,
+    label: "Bulleted list",
+    command: "insertUnorderedList",
+    arg: undefined,
+  },
+  {
+    name: "ol",
+    icon: ListOrdered,
+    label: "Numbered list",
+    command: "insertOrderedList",
+    arg: undefined,
+  },
   { name: "quote", icon: Quote, label: "Quote", command: "formatBlock", arg: "blockquote" },
   { name: "link", icon: Link2, label: "Link", command: "createLink", arg: undefined },
 ] as const;
@@ -55,7 +67,7 @@ export function RichText({ value, onChange }: { value: string; onChange: (html: 
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-black/10 bg-white focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30">
+    <div className="focus-within:border-primary focus-within:ring-primary/30 overflow-hidden rounded-xl border border-black/10 bg-white focus-within:ring-2">
       <div className="flex flex-wrap gap-0.5 border-b border-black/5 bg-black/[0.02] px-1.5 py-1">
         {TOOLS.map((t) => (
           <button

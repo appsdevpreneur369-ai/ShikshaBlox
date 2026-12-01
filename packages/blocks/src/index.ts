@@ -105,7 +105,9 @@ export const blocks = {
   testimonials: def("testimonials", {
     heading,
     items: z
-      .array(z.object({ quote: text(600).min(1), author: text(80).min(1), role: text(80).optional() }))
+      .array(
+        z.object({ quote: text(600).min(1), author: text(80).min(1), role: text(80).optional() }),
+      )
       .max(9),
   }),
   steps: def("steps", {

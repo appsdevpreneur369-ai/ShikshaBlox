@@ -12,13 +12,18 @@ const STUDIO = "https://shikshablox-studio-914241661718.asia-south1.run.app";
 const module = process.argv[2] ?? "";
 const script = fileURLToPath(new URL(`./${module}-check.mjs`, import.meta.url));
 if (!/^[a-z-]+$/.test(module) || !fs.existsSync(script)) {
-  console.error("Usage: node e2e/staging-check.mjs <module>   (there must be an e2e/<module>-check.mjs)");
+  console.error(
+    "Usage: node e2e/staging-check.mjs <module>   (there must be an e2e/<module>-check.mjs)",
+  );
   process.exit(2);
 }
-const value = execSync(`gcloud secrets versions access latest --secret=seed-password --project ${PROJECT}`, {
-  encoding: "utf8",
-  stdio: ["ignore", "pipe", "inherit"],
-}).trim();
+const value = execSync(
+  `gcloud secrets versions access latest --secret=seed-password --project ${PROJECT}`,
+  {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "inherit"],
+  },
+).trim();
 // A few older checks take only the Studio address.
 const urls = /^const \[studio/m.test(fs.readFileSync(script, "utf8")) ? [STUDIO] : [SITE, STUDIO];
 const run = spawnSync(process.execPath, [script, ...urls, `test-results/staging-${module}`], {

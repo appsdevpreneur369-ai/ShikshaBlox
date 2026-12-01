@@ -13,10 +13,25 @@ options:
 steps:
   - id: www
     name: gcr.io/cloud-builders/docker
-    args: ["build", "-f", "infra/docker/next.Dockerfile", "--build-arg", "APP=www",
-           "--build-arg", "SB_WWW_SITE_URL=${_WWW_URL}", "--build-arg", "SB_WWW_NOINDEX=false",
-           "--build-arg", "SB_WWW_DEMO_URL=${_DEMO_URL}", "--build-arg", "SB_WWW_STUDIO_URL=${_STUDIO_URL}",
-           "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/www-prod:${_TAG}", "."]
+    args:
+      [
+        "build",
+        "-f",
+        "infra/docker/next.Dockerfile",
+        "--build-arg",
+        "APP=www",
+        "--build-arg",
+        "SB_WWW_SITE_URL=${_WWW_URL}",
+        "--build-arg",
+        "SB_WWW_NOINDEX=false",
+        "--build-arg",
+        "SB_WWW_DEMO_URL=${_DEMO_URL}",
+        "--build-arg",
+        "SB_WWW_STUDIO_URL=${_STUDIO_URL}",
+        "-t",
+        "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/www-prod:${_TAG}",
+        ".",
+      ]
 images:
   - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/www-prod:${_TAG}"
 timeout: 1200s

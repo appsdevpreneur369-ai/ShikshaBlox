@@ -65,7 +65,11 @@ const parent = await browser.newContext({ ...devices["Galaxy S8"], reducedMotion
 const pp = await parent.newPage();
 // Next adds its own (empty) role=alert route announcer; read the form's message.
 const alertText = async () =>
-  (await pp.locator("form [role=alert]").first().textContent({ timeout: 8000 }).catch(() => "")) ?? "";
+  (await pp
+    .locator("form [role=alert]")
+    .first()
+    .textContent({ timeout: 8000 })
+    .catch(() => "")) ?? "";
 if (link) {
   await pp.goto(link, { waitUntil: "networkidle" });
   await pp.getByLabel("Mobile number").fill("+91 90000 11111");

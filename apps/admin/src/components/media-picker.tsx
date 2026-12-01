@@ -15,9 +15,13 @@ export function useMedia(ids: string[]) {
     const missing = ids.filter((id) => id && !cache.has(id));
     if (!missing.length) return;
     let alive = true;
-    void Promise.all(missing.map((id) => sb<Media>(`media/${id}`).then((m) => cache.set(id, m)).catch(() => null))).then(
-      () => alive && force((n) => n + 1),
-    );
+    void Promise.all(
+      missing.map((id) =>
+        sb<Media>(`media/${id}`)
+          .then((m) => cache.set(id, m))
+          .catch(() => null),
+      ),
+    ).then(() => alive && force((n) => n + 1));
     return () => {
       alive = false;
     };
@@ -45,10 +49,11 @@ export function MediaLibraryDialog({
   const { busy, run } = useAction();
 
   const load = useCallback(
-    () => sb<Media[]>(`media?limit=200${kind === "ANY" ? "" : `&kind=${kind}`}`).then((m) => {
-      m.forEach((x) => cache.set(x.id, x));
-      setItems(m);
-    }),
+    () =>
+      sb<Media[]>(`media?limit=200${kind === "ANY" ? "" : `&kind=${kind}`}`).then((m) => {
+        m.forEach((x) => cache.set(x.id, x));
+        setItems(m);
+      }),
     [kind],
   );
   useEffect(() => {
@@ -78,7 +83,12 @@ export function MediaLibraryDialog({
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Media library" className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Media library"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+    >
       <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
           <h2 className="text-lg font-semibold">Media library</h2>
@@ -88,7 +98,13 @@ export function MediaLibraryDialog({
               type="file"
               hidden
               multiple={multiple}
-              accept={kind === "IMAGE" ? "image/*" : kind === "DOCUMENT" ? ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" : undefined}
+              accept={
+                kind === "IMAGE"
+                  ? "image/*"
+                  : kind === "DOCUMENT"
+                    ? ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                    : undefined
+              }
               onChange={(e) => void upload(e.target.files)}
             />
             <Btn busy={busy === "upload"} onClick={() => fileRef.current?.click()}>
@@ -116,9 +132,15 @@ export function MediaLibraryDialog({
                     >
                       {m.kind === "IMAGE" ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={thumb(m)} alt={m.altText ?? ""} className="h-full w-full object-cover" />
+                        <img
+                          src={thumb(m)}
+                          alt={m.altText ?? ""}
+                          className="h-full w-full object-cover"
+                        />
                       ) : (
-                        <span className="bg-surface-muted text-ink-muted flex h-full w-full items-center justify-center p-2 text-xs break-all">{m.filename}</span>
+                        <span className="bg-surface-muted text-ink-muted flex h-full w-full items-center justify-center p-2 text-xs break-all">
+                          {m.filename}
+                        </span>
                       )}
                       {on && (
                         <span className="bg-primary absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full text-white">
@@ -163,7 +185,11 @@ export function MediaField({
       {value ? (
         m?.kind === "IMAGE" || !m ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb(m)} alt="" className="bg-surface-muted size-20 rounded-xl object-cover ring-1 ring-black/5" />
+          <img
+            src={thumb(m)}
+            alt=""
+            className="bg-surface-muted size-20 rounded-xl object-cover ring-1 ring-black/5"
+          />
         ) : (
           <span className="bg-surface-muted rounded-xl px-3 py-2 text-xs">{m.filename}</span>
         )
@@ -197,7 +223,13 @@ export function MediaField({
   );
 }
 
-export function MediaListField({ value, onChange }: { value: string[]; onChange: (ids: string[]) => void }) {
+export function MediaListField({
+  value,
+  onChange,
+}: {
+  value: string[];
+  onChange: (ids: string[]) => void;
+}) {
   const [open, setOpen] = useState(false);
   const get = useMedia(value);
   return (
@@ -206,7 +238,11 @@ export function MediaListField({ value, onChange }: { value: string[]; onChange:
         {value.map((id, i) => (
           <li key={id} className="group relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={thumb(get(id))} alt="" className="bg-surface-muted size-16 rounded-lg object-cover ring-1 ring-black/5" />
+            <img
+              src={thumb(get(id))}
+              alt=""
+              className="bg-surface-muted size-16 rounded-lg object-cover ring-1 ring-black/5"
+            />
             <button
               type="button"
               aria-label="Remove image"
@@ -219,7 +255,8 @@ export function MediaListField({ value, onChange }: { value: string[]; onChange:
         ))}
       </ul>
       <Btn size="sm" onClick={() => setOpen(true)}>
-        <ImagePlus className="size-4" aria-hidden /> {value.length ? "Add or change photos" : "Choose photos"}
+        <ImagePlus className="size-4" aria-hidden />{" "}
+        {value.length ? "Add or change photos" : "Choose photos"}
       </Btn>
       {open && (
         <MediaLibraryDialog

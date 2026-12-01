@@ -126,16 +126,43 @@ export const extraPlans = [
 ];
 
 export const pricingPromises = [
-  { title: "Pay only for what's switched on", text: "Billing for each module starts on the day it goes live for your school, after setup, data import and training." },
-  { title: "0% fee on online fee payments", text: "Parents pay the school through your own gateway. We never take a cut of your fees." },
-  { title: "Messaging at cost + 10%", text: "WhatsApp and SMS from a prepaid wallet with caps and low-balance alerts. No surprise bills." },
-  { title: "3-year price lock", text: `For the first ${FOUNDING_SEATS} founding schools, along with ${FOUNDING_DISCOUNT}% off the first year and free data migration.` },
+  {
+    title: "Pay only for what's switched on",
+    text: "Billing for each module starts on the day it goes live for your school, after setup, data import and training.",
+  },
+  {
+    title: "0% fee on online fee payments",
+    text: "Parents pay the school through your own gateway. We never take a cut of your fees.",
+  },
+  {
+    title: "Messaging at cost + 10%",
+    text: "WhatsApp and SMS from a prepaid wallet with caps and low-balance alerts. No surprise bills.",
+  },
+  {
+    title: "3-year price lock",
+    text: `For the first ${FOUNDING_SEATS} founding schools, along with ${FOUNDING_DISCOUNT}% off the first year and free data migration.`,
+  },
 ];
 
 export const pricingFaqs = [
-  { q: "Are prices inclusive of GST?", a: "No. All prices are in Indian Rupees and exclude GST, which is added to the invoice at 18%." },
-  { q: "When does billing start?", a: "Each module is billed from the day it is switched on for your school, after setup, data import and staff training. Your website can go live within a day." },
-  { q: "How is the student count measured?", a: "Active enrolled students on the billing date. Alumni, withdrawn students and applicants are free. Net additions above 5% are trued up quarterly." },
-  { q: "Can we start with the website and add modules later?", a: "Yes. That's how ShikshaBlox is designed. Your website, enquiries and data carry over; new modules are switched on, never re-installed or migrated." },
-  { q: "Is there a free trial?", a: "Web Free is free forever. For ERP modules, we run a guided demo on a sample school with your own data scenarios." },
+  {
+    q: "Are prices inclusive of GST?",
+    a: "No. All prices are in Indian Rupees and exclude GST, which is added to the invoice at 18%.",
+  },
+  {
+    q: "When does billing start?",
+    a: "Each module is billed from the day it is switched on for your school, after setup, data import and staff training. Your website can go live within a day.",
+  },
+  {
+    q: "How is the student count measured?",
+    a: "Active enrolled students on the billing date. Alumni, withdrawn students and applicants are free. Net additions above 5% are trued up quarterly.",
+  },
+  {
+    q: "Can we start with the website and add modules later?",
+    a: "Yes. That's how ShikshaBlox is designed. Your website, enquiries and data carry over; new modules are switched on, never re-installed or migrated.",
+  },
+  {
+    q: "Is there a free trial?",
+    a: "Web Free is free forever. For ERP modules, we run a guided demo on a sample school with your own data scenarios.",
+  },
 ];

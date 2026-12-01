@@ -29,7 +29,14 @@ export function SiteFooter({ site, lang }: { site: PublicSite; lang: string }) {
     <footer className="relative mt-auto overflow-hidden bg-[color-mix(in_srgb,var(--sb-color-primary)_92%,#000)] text-white">
       <div
         className="sb-blob"
-        style={{ width: 420, height: 420, right: -120, top: -160, backgroundImage: "radial-gradient(circle, var(--sb-color-accent) 0%, var(--sb-color-accent) 55%, transparent 72%)" }}
+        style={{
+          width: 420,
+          height: 420,
+          right: -120,
+          top: -160,
+          backgroundImage:
+            "radial-gradient(circle, var(--sb-color-accent) 0%, var(--sb-color-accent) 55%, transparent 72%)",
+        }}
       />
       <div className="sb-container relative grid gap-10 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
@@ -66,7 +73,10 @@ export function SiteFooter({ site, lang }: { site: PublicSite; lang: string }) {
             {site.footer.map((m) =>
               m.href ? (
                 <li key={m.href}>
-                  <Link href={m.href} className="sb-focus text-white/95 transition hover:text-white hover:underline">
+                  <Link
+                    href={m.href}
+                    className="sb-focus text-white/95 transition hover:text-white hover:underline"
+                  >
                     {t(m.label, lang)}
                   </Link>
                 </li>
@@ -117,7 +127,12 @@ export function SiteFooter({ site, lang }: { site: PublicSite; lang: string }) {
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>
               Website by{" "}
-              <a href="https://aurora-blossom.com" target="_blank" rel="noopener" className="font-semibold text-white hover:underline">
+              <a
+                href="https://aurora-blossom.com"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-white hover:underline"
+              >
                 aurora-blossom.com
               </a>
             </span>

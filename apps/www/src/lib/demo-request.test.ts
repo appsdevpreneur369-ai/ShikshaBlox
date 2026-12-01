@@ -35,7 +35,12 @@ describe("validateDemoRequest", () => {
 describe("toEnquiry", () => {
   it("maps to the platform enquiry contract", () => {
     const p = toEnquiry(valid, "https://shikshablox.com/contact");
-    expect(p).toMatchObject({ name: "Anita Rao", phone: "+91 98765 43210", consent: true, website: "" });
+    expect(p).toMatchObject({
+      name: "Anita Rao",
+      phone: "+91 98765 43210",
+      consent: true,
+      website: "",
+    });
     expect(p.message).toContain("School: Sunrise Public School");
     expect(p.message).toContain("Students: 600–1,500");
     expect(p.gradeSought).toBe("Plan: standard");

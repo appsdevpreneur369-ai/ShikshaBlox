@@ -22,7 +22,16 @@ import {
 } from "lucide-react";
 import { BLOCK_TYPES, type Block, type BlockType } from "@shikshablox/blocks";
 import { sb, fmtDate } from "@/lib/studio";
-import { Badge, Btn, Card, Field, Loading, StatusBadge, inputCls, useAction } from "@/components/kit";
+import {
+  Badge,
+  Btn,
+  Card,
+  Field,
+  Loading,
+  StatusBadge,
+  inputCls,
+  useAction,
+} from "@/components/kit";
 import { BLOCK_INFO, BLOCK_PROPS, SchemaFields, defaultFor } from "@/components/schema-form";
 
 type PageDetail = {
@@ -44,7 +53,9 @@ const newId = () => Math.random().toString(36).slice(2, 10);
 
 function summary(b: Block): string {
   const p = b.props as Record<string, unknown>;
-  const text = (p.heading ?? p.title ?? (typeof p.html === "string" ? p.html.replace(/<[^>]+>/g, " ") : "")) as string;
+  const text = (p.heading ??
+    p.title ??
+    (typeof p.html === "string" ? p.html.replace(/<[^>]+>/g, " ") : "")) as string;
   return (text || "").trim().slice(0, 90);
 }
 
@@ -145,14 +156,20 @@ export function PageEditor({
       win?.close();
       return;
     }
-    const t = await run("preview", () => sb<{ token: string }>(`pages/${id}/preview-token?lang=en`, { method: "POST" }));
+    const t = await run("preview", () =>
+      sb<{ token: string }>(`pages/${id}/preview-token?lang=en`, { method: "POST" }),
+    );
     if (t && win) win.location.href = `${site}/preview/${t.token}`;
     else win?.close();
   }
 
   async function act(key: string, path: string, body: unknown, ok: string) {
     if (!(await ensureSaved())) return;
-    const p = await run(key, () => sb<PageDetail>(`pages/${id}/${path}?lang=en`, { method: "POST", body }), ok);
+    const p = await run(
+      key,
+      () => sb<PageDetail>(`pages/${id}/${path}?lang=en`, { method: "POST", body }),
+      ok,
+    );
     if (p) apply(p);
     if (panel === "history") void loadHistory();
   }
@@ -179,7 +196,12 @@ export function PageEditor({
               <StatusBadge status={page.status} />
               {dirty && <Badge tone="amber">Unsaved changes</Badge>}
             </div>
-            <a href={`${site}/${page.slug}`} target="_blank" rel="noreferrer" className="text-ink-muted text-xs hover:underline">
+            <a
+              href={`${site}/${page.slug}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-ink-muted text-xs hover:underline"
+            >
               {site.replace(/^https?:\/\//, "")}/{page.slug}
             </a>
           </div>
@@ -204,16 +226,36 @@ export function PageEditor({
           )}
           {canPublish ? (
             <>
-              <Btn variant="ghost" onClick={() => setPanel(panel === "schedule" ? "none" : "schedule")} aria-label="Schedule">
+              <Btn
+                variant="ghost"
+                onClick={() => setPanel(panel === "schedule" ? "none" : "schedule")}
+                aria-label="Schedule"
+              >
                 <CalendarClock className="size-4" aria-hidden />
               </Btn>
-              <Btn variant="success" busy={busy === "publish"} onClick={() => act("publish", "publish", { note: "Published from Studio" }, "Published — your website is updated")}>
+              <Btn
+                variant="success"
+                busy={busy === "publish"}
+                onClick={() =>
+                  act(
+                    "publish",
+                    "publish",
+                    { note: "Published from Studio" },
+                    "Published — your website is updated",
+                  )
+                }
+              >
                 <Rocket className="size-4" aria-hidden /> Publish
               </Btn>
             </>
           ) : (
             canEdit && (
-              <Btn variant="primary" busy={busy === "submit"} disabled={page.status === "IN_REVIEW" && !dirty} onClick={() => act("submit", "submit", { note: null }, "Sent for approval")}>
+              <Btn
+                variant="primary"
+                busy={busy === "submit"}
+                disabled={page.status === "IN_REVIEW" && !dirty}
+                onClick={() => act("submit", "submit", { note: null }, "Sent for approval")}
+              >
                 <Send className="size-4" aria-hidden /> Submit for approval
               </Btn>
             )
@@ -226,10 +268,29 @@ export function PageEditor({
           <p className="text-sm text-amber-900">This draft is waiting for approval.</p>
           {canPublish && (
             <div className="flex gap-2">
-              <Btn size="sm" variant="danger" busy={busy === "reject"} onClick={() => act("reject", "reject", { note: window.prompt("Note for the editor (optional)") }, "Sent back to the editor")}>
+              <Btn
+                size="sm"
+                variant="danger"
+                busy={busy === "reject"}
+                onClick={() =>
+                  act(
+                    "reject",
+                    "reject",
+                    { note: window.prompt("Note for the editor (optional)") },
+                    "Sent back to the editor",
+                  )
+                }
+              >
                 Request changes
               </Btn>
-              <Btn size="sm" variant="success" busy={busy === "publish"} onClick={() => act("publish", "publish", { note: "Approved" }, "Approved and published")}>
+              <Btn
+                size="sm"
+                variant="success"
+                busy={busy === "publish"}
+                onClick={() =>
+                  act("publish", "publish", { note: "Approved" }, "Approved and published")
+                }
+              >
                 Approve & publish
               </Btn>
             </div>
@@ -238,9 +299,14 @@ export function PageEditor({
       )}
       {page.status === "SCHEDULED" && (
         <Card className="mb-4 flex flex-wrap items-center justify-between gap-3 bg-purple-50 ring-purple-200">
-          <p className="text-sm text-purple-900">This draft is scheduled to publish automatically.</p>
+          <p className="text-sm text-purple-900">
+            This draft is scheduled to publish automatically.
+          </p>
           {canPublish && (
-            <Btn size="sm" onClick={() => act("cancel", "schedule/cancel", undefined, "Schedule cancelled")}>
+            <Btn
+              size="sm"
+              onClick={() => act("cancel", "schedule/cancel", undefined, "Schedule cancelled")}
+            >
               Cancel schedule
             </Btn>
           )}
@@ -251,9 +317,21 @@ export function PageEditor({
         <Card className="mb-4">
           <div className="flex flex-wrap items-end gap-3">
             <Field label="Publish on">
-              <input type="datetime-local" className={inputCls} value={when} onChange={(e) => setWhen(e.target.value)} />
+              <input
+                type="datetime-local"
+                className={inputCls}
+                value={when}
+                onChange={(e) => setWhen(e.target.value)}
+              />
             </Field>
-            <Btn variant="primary" disabled={!when} busy={busy === "schedule"} onClick={() => act("schedule", "schedule", { at: new Date(when).toISOString() }, "Scheduled")}>
+            <Btn
+              variant="primary"
+              disabled={!when}
+              busy={busy === "schedule"}
+              onClick={() =>
+                act("schedule", "schedule", { at: new Date(when).toISOString() }, "Scheduled")
+              }
+            >
               Schedule publish
             </Btn>
             <Btn variant="ghost" onClick={() => setPanel("none")}>
@@ -273,14 +351,23 @@ export function PageEditor({
           ) : (
             <ul className="divide-y divide-black/5">
               {revisions.map((r, i) => (
-                <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                <li
+                  key={r.id}
+                  className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"
+                >
                   <span>
                     <span className="font-medium">{fmtDate(r.createdAt)}</span>
                     <span className="text-ink-muted"> · {r.note ?? r.action.toLowerCase()}</span>
                     {i === 0 && <Badge tone="green">Live</Badge>}
                   </span>
                   {i > 0 && canPublish && (
-                    <Btn size="sm" busy={busy === `rb-${r.id}`} onClick={() => act(`rb-${r.id}`, "rollback", { revisionId: r.id }, "Restored this version")}>
+                    <Btn
+                      size="sm"
+                      busy={busy === `rb-${r.id}`}
+                      onClick={() =>
+                        act(`rb-${r.id}`, "rollback", { revisionId: r.id }, "Restored this version")
+                      }
+                    >
                       <Undo2 className="size-3.5" aria-hidden /> Restore
                     </Btn>
                   )}
@@ -294,7 +381,13 @@ export function PageEditor({
       <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
         <div className="space-y-2">
           <InsertBar visible={!readOnly} onClick={() => setAdding(0)} active={adding === 0} />
-          {adding === 0 && <BlockChooser types={allowed} onPick={(t) => addBlock(t, 0)} onClose={() => setAdding(null)} />}
+          {adding === 0 && (
+            <BlockChooser
+              types={allowed}
+              onPick={(t) => addBlock(t, 0)}
+              onClose={() => setAdding(null)}
+            />
+          )}
           {blocks.map((b, i) => {
             const info = BLOCK_INFO[b.type];
             const isOpen = open === b.id;
@@ -302,17 +395,40 @@ export function PageEditor({
               <div key={b.id}>
                 <Card className={`p-0 transition ${isOpen ? "ring-primary/40 ring-2" : ""}`}>
                   <div className="flex items-center gap-2 px-4 py-3">
-                    <button type="button" className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={() => setOpen(isOpen ? null : b.id)} aria-expanded={isOpen}>
-                      {isOpen ? <ChevronDown className="size-4 shrink-0" aria-hidden /> : <ChevronRight className="size-4 shrink-0" aria-hidden />}
-                      <span className="bg-primary/10 text-primary shrink-0 rounded-lg px-2 py-1 text-xs font-semibold">{info?.label ?? b.type}</span>
+                    <button
+                      type="button"
+                      className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                      onClick={() => setOpen(isOpen ? null : b.id)}
+                      aria-expanded={isOpen}
+                    >
+                      {isOpen ? (
+                        <ChevronDown className="size-4 shrink-0" aria-hidden />
+                      ) : (
+                        <ChevronRight className="size-4 shrink-0" aria-hidden />
+                      )}
+                      <span className="bg-primary/10 text-primary shrink-0 rounded-lg px-2 py-1 text-xs font-semibold">
+                        {info?.label ?? b.type}
+                      </span>
                       <span className="text-ink-muted truncate text-sm">{summary(b)}</span>
                     </button>
                     {!readOnly && (
                       <div className="flex shrink-0 gap-0.5">
-                        <Btn size="sm" variant="ghost" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up">
+                        <Btn
+                          size="sm"
+                          variant="ghost"
+                          disabled={i === 0}
+                          onClick={() => move(i, -1)}
+                          aria-label="Move up"
+                        >
                           <ArrowUp className="size-3.5" aria-hidden />
                         </Btn>
-                        <Btn size="sm" variant="ghost" disabled={i === blocks.length - 1} onClick={() => move(i, 1)} aria-label="Move down">
+                        <Btn
+                          size="sm"
+                          variant="ghost"
+                          disabled={i === blocks.length - 1}
+                          onClick={() => move(i, 1)}
+                          aria-label="Move down"
+                        >
                           <ArrowDown className="size-3.5" aria-hidden />
                         </Btn>
                         <Btn
@@ -327,7 +443,15 @@ export function PageEditor({
                         >
                           <Copy className="size-3.5" aria-hidden />
                         </Btn>
-                        <Btn size="sm" variant="ghost" aria-label="Delete" onClick={() => window.confirm("Remove this section?") && update(blocks.filter((x) => x.id !== b.id))}>
+                        <Btn
+                          size="sm"
+                          variant="ghost"
+                          aria-label="Delete"
+                          onClick={() =>
+                            window.confirm("Remove this section?") &&
+                            update(blocks.filter((x) => x.id !== b.id))
+                          }
+                        >
                           <Trash2 className="size-3.5 text-red-600" aria-hidden />
                         </Btn>
                       </div>
@@ -339,16 +463,36 @@ export function PageEditor({
                         <SchemaFields
                           schema={BLOCK_PROPS[b.type]!}
                           value={b.props as Record<string, unknown>}
-                          onChange={(props) => update(blocks.map((x) => (x.id === b.id ? ({ ...x, props } as Block) : x)))}
+                          onChange={(props) =>
+                            update(
+                              blocks.map((x) => (x.id === b.id ? ({ ...x, props } as Block) : x)),
+                            )
+                          }
                         />
                         <details className="mt-5">
-                          <summary className="text-ink-muted cursor-pointer text-xs font-medium">Section style</summary>
+                          <summary className="text-ink-muted cursor-pointer text-xs font-medium">
+                            Section style
+                          </summary>
                           <div className="mt-3 grid gap-3 sm:grid-cols-3">
                             <Field label="Background">
                               <select
                                 className={inputCls}
                                 value={b.settings?.background ?? "default"}
-                                onChange={(e) => update(blocks.map((x) => (x.id === b.id ? ({ ...x, settings: { ...x.settings, background: e.target.value as "default" } } as Block) : x)))}
+                                onChange={(e) =>
+                                  update(
+                                    blocks.map((x) =>
+                                      x.id === b.id
+                                        ? ({
+                                            ...x,
+                                            settings: {
+                                              ...x.settings,
+                                              background: e.target.value as "default",
+                                            },
+                                          } as Block)
+                                        : x,
+                                    ),
+                                  )
+                                }
                               >
                                 <option value="default">White</option>
                                 <option value="muted">Light grey</option>
@@ -360,7 +504,21 @@ export function PageEditor({
                               <select
                                 className={inputCls}
                                 value={b.settings?.spacing ?? "normal"}
-                                onChange={(e) => update(blocks.map((x) => (x.id === b.id ? ({ ...x, settings: { ...x.settings, spacing: e.target.value as "normal" } } as Block) : x)))}
+                                onChange={(e) =>
+                                  update(
+                                    blocks.map((x) =>
+                                      x.id === b.id
+                                        ? ({
+                                            ...x,
+                                            settings: {
+                                              ...x.settings,
+                                              spacing: e.target.value as "normal",
+                                            },
+                                          } as Block)
+                                        : x,
+                                    ),
+                                  )
+                                }
                               >
                                 <option value="compact">Compact</option>
                                 <option value="normal">Normal</option>
@@ -373,7 +531,16 @@ export function PageEditor({
                                 value={b.settings?.anchor ?? ""}
                                 onChange={(e) => {
                                   const v = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "");
-                                  update(blocks.map((x) => (x.id === b.id ? ({ ...x, settings: { ...x.settings, anchor: v || undefined } } as Block) : x)));
+                                  update(
+                                    blocks.map((x) =>
+                                      x.id === b.id
+                                        ? ({
+                                            ...x,
+                                            settings: { ...x.settings, anchor: v || undefined },
+                                          } as Block)
+                                        : x,
+                                    ),
+                                  );
                                 }}
                               />
                             </Field>
@@ -383,8 +550,18 @@ export function PageEditor({
                     </div>
                   )}
                 </Card>
-                <InsertBar visible={!readOnly} onClick={() => setAdding(i + 1)} active={adding === i + 1} />
-                {adding === i + 1 && <BlockChooser types={allowed} onPick={(t) => addBlock(t, i + 1)} onClose={() => setAdding(null)} />}
+                <InsertBar
+                  visible={!readOnly}
+                  onClick={() => setAdding(i + 1)}
+                  active={adding === i + 1}
+                />
+                {adding === i + 1 && (
+                  <BlockChooser
+                    types={allowed}
+                    onPick={(t) => addBlock(t, i + 1)}
+                    onClose={() => setAdding(null)}
+                  />
+                )}
               </div>
             );
           })}
@@ -395,7 +572,12 @@ export function PageEditor({
             <h2 className="mb-3 text-sm font-semibold">Page</h2>
             <div className="space-y-3">
               <Field label="Title">
-                <input className={inputCls} value={title} disabled={readOnly} onChange={(e) => (setTitle(e.target.value), setDirty(true))} />
+                <input
+                  className={inputCls}
+                  value={title}
+                  disabled={readOnly}
+                  onChange={(e) => (setTitle(e.target.value), setDirty(true))}
+                />
               </Field>
               <p className="text-ink-muted text-xs">
                 Last published: {fmtDate(page.publishedAt)}
@@ -408,10 +590,26 @@ export function PageEditor({
             <h2 className="mb-3 text-sm font-semibold">Search engines</h2>
             <div className="space-y-3">
               <Field label="Search title" hint="Up to 70 characters">
-                <input className={inputCls} maxLength={70} disabled={readOnly} value={(seo.metaTitle as string) ?? ""} onChange={(e) => (setSeo({ ...seo, metaTitle: e.target.value }), setDirty(true))} />
+                <input
+                  className={inputCls}
+                  maxLength={70}
+                  disabled={readOnly}
+                  value={(seo.metaTitle as string) ?? ""}
+                  onChange={(e) => (setSeo({ ...seo, metaTitle: e.target.value }), setDirty(true))}
+                />
               </Field>
               <Field label="Description" hint="Up to 200 characters">
-                <textarea className={inputCls} rows={3} maxLength={200} disabled={readOnly} value={(seo.metaDescription as string) ?? ""} onChange={(e) => (setSeo({ ...seo, metaDescription: e.target.value }), setDirty(true))} />
+                <textarea
+                  className={inputCls}
+                  rows={3}
+                  maxLength={200}
+                  disabled={readOnly}
+                  value={(seo.metaDescription as string) ?? ""}
+                  onChange={(e) => (
+                    setSeo({ ...seo, metaDescription: e.target.value }),
+                    setDirty(true)
+                  )}
+                />
               </Field>
             </div>
           </Card>
@@ -421,7 +619,15 @@ export function PageEditor({
   );
 }
 
-function InsertBar({ visible, onClick, active }: { visible: boolean; onClick: () => void; active: boolean }) {
+function InsertBar({
+  visible,
+  onClick,
+  active,
+}: {
+  visible: boolean;
+  onClick: () => void;
+  active: boolean;
+}) {
   if (!visible) return <div className="h-2" />;
   return (
     <div className="group flex h-7 items-center justify-center">
@@ -436,7 +642,15 @@ function InsertBar({ visible, onClick, active }: { visible: boolean; onClick: ()
   );
 }
 
-function BlockChooser({ types, onPick, onClose }: { types: BlockType[]; onPick: (t: BlockType) => void; onClose: () => void }) {
+function BlockChooser({
+  types,
+  onPick,
+  onClose,
+}: {
+  types: BlockType[];
+  onPick: (t: BlockType) => void;
+  onClose: () => void;
+}) {
   return (
     <Card className="mb-2">
       <div className="mb-3 flex items-center justify-between">
@@ -448,7 +662,11 @@ function BlockChooser({ types, onPick, onClose }: { types: BlockType[]; onPick: 
       <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {types.map((t) => (
           <li key={t}>
-            <button type="button" onClick={() => onPick(t)} className="hover:ring-primary/40 hover:bg-primary/5 w-full rounded-xl p-3 text-left ring-1 ring-black/10 transition">
+            <button
+              type="button"
+              onClick={() => onPick(t)}
+              className="hover:ring-primary/40 hover:bg-primary/5 w-full rounded-xl p-3 text-left ring-1 ring-black/10 transition"
+            >
               <span className="block text-sm font-semibold">{BLOCK_INFO[t]?.label ?? t}</span>
               <span className="text-ink-muted block text-xs">{BLOCK_INFO[t]?.hint}</span>
             </button>

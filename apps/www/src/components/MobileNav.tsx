@@ -33,7 +33,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
     <div className="lg:[@media(hover:hover)]:hidden">
       <button
         type="button"
-        className="grid size-11 place-items-center rounded-full border border-line bg-card text-ink"
+        className="border-line bg-card text-ink grid size-11 place-items-center rounded-full border"
         aria-expanded={open}
         aria-controls={id}
         aria-label={open ? "Close menu" : "Open menu"}
@@ -44,7 +44,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
       <div
         id={id}
         hidden={!open}
-        className="fixed inset-x-0 top-[4.25rem] bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-line bg-bg px-4 pt-4 pb-10"
+        className="border-line bg-bg fixed inset-x-0 top-[4.25rem] bottom-0 z-40 overflow-y-auto overscroll-contain border-t px-4 pt-4 pb-10"
       >
         <nav aria-label="Mobile">
           <ul className="space-y-1">
@@ -52,25 +52,29 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               <li key={item.label}>
                 {item.children ? (
                   <div className="py-2">
-                    <p className="px-3 pb-1 text-xs font-bold tracking-[0.08em] text-ink-3 uppercase">{item.label}</p>
+                    <p className="text-ink-3 px-3 pb-1 text-xs font-bold tracking-[0.08em] uppercase">
+                      {item.label}
+                    </p>
                     <ul>
                       {item.children.map((c) => (
                         <li key={c.href}>
-                          <Link prefetch={false}
+                          <Link
+                            prefetch={false}
                             href={c.href}
-                            className="flex min-h-12 items-center justify-between rounded-xl px-3 text-[1.02rem] font-medium text-ink hover:bg-bg-soft"
+                            className="text-ink hover:bg-bg-soft flex min-h-12 items-center justify-between rounded-xl px-3 text-[1.02rem] font-medium"
                           >
                             {c.label}
-                            {c.note && <span className="ml-3 text-xs text-ink-3">{c.note}</span>}
+                            {c.note && <span className="text-ink-3 ml-3 text-xs">{c.note}</span>}
                           </Link>
                         </li>
                       ))}
                     </ul>
                   </div>
                 ) : (
-                  <Link prefetch={false}
+                  <Link
+                    prefetch={false}
                     href={item.href}
-                    className="flex min-h-12 items-center rounded-xl px-3 text-[1.02rem] font-semibold text-ink hover:bg-bg-soft"
+                    className="text-ink hover:bg-bg-soft flex min-h-12 items-center rounded-xl px-3 text-[1.02rem] font-semibold"
                   >
                     {item.label}
                   </Link>
@@ -78,16 +82,18 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               </li>
             ))}
           </ul>
-          <div className="mt-6 grid gap-3 border-t border-line pt-6">
-            <Link prefetch={false}
+          <div className="border-line mt-6 grid gap-3 border-t pt-6">
+            <Link
+              prefetch={false}
               href="/contact"
-              className="flex min-h-12 items-center justify-center rounded-full bg-brand font-semibold text-brand-ink"
+              className="bg-brand text-brand-ink flex min-h-12 items-center justify-center rounded-full font-semibold"
             >
               Book a free demo
             </Link>
-            <Link prefetch={false}
+            <Link
+              prefetch={false}
               href="/schools"
-              className="flex min-h-12 items-center justify-center rounded-full border border-line font-semibold text-ink"
+              className="border-line text-ink flex min-h-12 items-center justify-center rounded-full border font-semibold"
             >
               See a live school website
             </Link>

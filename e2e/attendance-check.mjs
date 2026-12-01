@@ -99,14 +99,23 @@ const tiles = await tp.locator("ul li button").allTextContents();
 if (!tiles.some((t) => t.includes("Class 1 A"))) problems.push("Teacher does not see Class 1 A");
 if (tiles.some((t) => t.includes("Class 3 A"))) problems.push("Teacher sees a class not theirs");
 await tp.getByRole("button", { name: /Class 1 A/ }).click();
-await tp.getByText(`${RUN} Kid`).waitFor({ timeout: 15000 }).catch(() => problems.push("Roll call lacks the new child"));
+await tp
+  .getByText(`${RUN} Kid`)
+  .waitFor({ timeout: 15000 })
+  .catch(() => problems.push("Roll call lacks the new child"));
 const o = await tp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 if (o > 1) problems.push(`Roll call scrolls sideways by ${o}px on a phone`);
-await tp.getByRole("radiogroup", { name: `Attendance for ${RUN} Kid` }).getByRole("radio", { name: "Absent" }).click();
+await tp
+  .getByRole("radiogroup", { name: `Attendance for ${RUN} Kid` })
+  .getByRole("radio", { name: "Absent" })
+  .click();
 await tp.screenshot({ path: `${out}/roll-call-phone.png`, fullPage: true });
 const t0 = Date.now();
 await tp.getByRole("button", { name: /Save (attendance|changes)/ }).click();
-await tp.getByText(/marked on/).waitFor({ timeout: 15000 }).catch(() => problems.push("Save did not return to the class list"));
+await tp
+  .getByText(/marked on/)
+  .waitFor({ timeout: 15000 })
+  .catch(() => problems.push("Save did not return to the class list"));
 const saveSecs = (Date.now() - t0) / 1000;
 if (saveSecs > 10) problems.push(`Saving took ${saveSecs}s`);
 
@@ -115,12 +124,17 @@ let row = sheet?.rows?.find((r) => r.studentId === sid);
 if (row?.status !== "A") problems.push(`Saved status is ${row?.status}`);
 if (!row?.alert || row.alert.startsWith("Not sent")) problems.push(`Alert: ${row?.alert}`);
 // The hub dispatcher runs every 30 s.
-for (let i = 0; i < 9 && row?.alert !== "Alert sent (test mode)" && row?.alert !== "Alert sent"; i++) {
+for (
+  let i = 0;
+  i < 9 && row?.alert !== "Alert sent (test mode)" && row?.alert !== "Alert sent";
+  i++
+) {
   await new Promise((r) => setTimeout(r, 10000));
   sheet = (await teacher.api(`attendance/sheet?sectionId=${c1a?.id}&date=${TODAY}`)).body;
   row = sheet?.rows?.find((r) => r.studentId === sid);
 }
-if (!/^Alert sent/.test(row?.alert ?? "")) problems.push(`Alert not sent after 90 s: ${row?.alert}`);
+if (!/^Alert sent/.test(row?.alert ?? ""))
+  problems.push(`Alert not sent after 90 s: ${row?.alert}`);
 
 // Saving again doesn't send a second alert.
 const again = await teacher.api("attendance/sheet", {
@@ -137,10 +151,15 @@ if (again.body?.alerts !== 0) problems.push(`Re-save sent ${again.body?.alerts} 
 // Not their class; not office features.
 if ((await teacher.api(`attendance/sheet?sectionId=${c3a?.id}`)).status !== 403)
   problems.push("Teacher could open another class");
-if ((await teacher.api("attendance/settings", { method: "PUT", data: { alertLate: true } })).status !== 403)
+if (
+  (await teacher.api("attendance/settings", { method: "PUT", data: { alertLate: true } }))
+    .status !== 403
+)
   problems.push("Teacher could change settings");
-if ((await teacher.api("attendance/teachers")).status !== 403) problems.push("Teacher could manage teachers");
-if ((await teacher.api("sis/students")).status !== 403) problems.push("Teacher could open student records");
+if ((await teacher.api("attendance/teachers")).status !== 403)
+  problems.push("Teacher could manage teachers");
+if ((await teacher.api("sis/students")).status !== 403)
+  problems.push("Teacher could open student records");
 
 // A past, already-marked day: the teacher's change becomes a correction.
 const past = (await teacher.api(`attendance/sheet?sectionId=${c1a?.id}&date=${PAST}`)).body;
@@ -156,7 +175,8 @@ const corr = await teacher.api("attendance/sheet", {
     correctionReason: `${RUN} joined that day`,
   },
 });
-if (corr.body?.corrections !== 1) problems.push(`Correction request: ${corr.status} ${JSON.stringify(corr.body)?.slice(0, 200)}`);
+if (corr.body?.corrections !== 1)
+  problems.push(`Correction request: ${corr.status} ${JSON.stringify(corr.body)?.slice(0, 200)}`);
 const pending = (await api("attendance/corrections?status=PENDING")).body ?? [];
 const mine = pending.find((c) => c.studentId === sid);
 if (!mine) problems.push("Office does not see the correction");
@@ -180,15 +200,25 @@ if (link) {
   await pp.getByLabel("Choose a PIN (4–6 digits)").fill(PIN);
   await pp.getByLabel("Repeat the PIN").fill(PIN);
   await pp.getByRole("button", { name: "Create account" }).click();
-  await pp.waitForURL(/\/parent$/, { timeout: 15000 }).catch(() => problems.push("Portal setup failed"));
-  await pp.getByRole("heading", { name: "Attendance & leave" }).waitFor({ timeout: 15000 }).catch(() => problems.push("Portal has no attendance section"));
-  if (!(await pp.getByText(/: Absent/).count())) problems.push("Portal does not show today's absence");
+  await pp
+    .waitForURL(/\/parent$/, { timeout: 15000 })
+    .catch(() => problems.push("Portal setup failed"));
+  await pp
+    .getByRole("heading", { name: "Attendance & leave" })
+    .waitFor({ timeout: 15000 })
+    .catch(() => problems.push("Portal has no attendance section"));
+  if (!(await pp.getByText(/: Absent/).count()))
+    problems.push("Portal does not show today's absence");
   await pp.getByLabel("From").fill(TODAY);
   await pp.getByLabel("To (optional)").fill(shift(TODAY, 1));
   await pp.getByLabel("Reason", { exact: true }).fill(`${RUN} fever`);
   await pp.getByRole("button", { name: "Send to class teacher" }).click();
-  await pp.getByText("Sent to the class teacher").waitFor({ timeout: 10000 }).catch(() => problems.push("Leave not sent"));
-  if (!(await pp.getByText("Waiting for the class teacher").count())) problems.push("Leave status not shown");
+  await pp
+    .getByText("Sent to the class teacher")
+    .waitFor({ timeout: 10000 })
+    .catch(() => problems.push("Leave not sent"));
+  if (!(await pp.getByText("Waiting for the class teacher").count()))
+    problems.push("Leave status not shown");
   const ov = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (ov > 1) problems.push(`Portal scrolls sideways by ${ov}px`);
   await pp.screenshot({ path: `${out}/portal-leave-phone.png`, fullPage: true });
@@ -211,12 +241,16 @@ else {
   if (s2?.rows?.find((r) => r.studentId === sid)?.status !== "LV")
     problems.push("Approved leave did not turn the absence into leave");
   await pp.reload({ waitUntil: "networkidle" });
-  if (!(await pp.getByText("Approved", { exact: true }).count())) problems.push("Parent does not see the approval");
+  if (!(await pp.getByText("Approved", { exact: true }).count()))
+    problems.push("Parent does not see the approval");
 }
 // Declining needs a note.
 const demoPending = leaves.find((l) => l.studentName === "Tara Sharma");
 if (demoPending) {
-  const r = await teacher.api(`attendance/leave/${demoPending.id}/reject`, { method: "POST", data: {} });
+  const r = await teacher.api(`attendance/leave/${demoPending.id}/reject`, {
+    method: "POST",
+    data: {},
+  });
   if (r.status !== 400) problems.push(`Declining without a note returned ${r.status}`);
 }
 
@@ -227,11 +261,13 @@ if (!reg?.days?.length || !reg?.rows?.length) problems.push("Register is empty")
 if (reg?.rows?.some((r) => r.yearPercent != null && (r.yearPercent < 0 || r.yearPercent > 100)))
   problems.push("Register % out of range");
 const csv = await teacher.api(`attendance/register.csv?sectionId=${c1a?.id}&month=${month}`);
-if (csv.status !== 200 || !String(csv.body).includes("Roll no,Student")) problems.push(`Register CSV: ${csv.status}`);
+if (csv.status !== 200 || !String(csv.body).includes("Roll no,Student"))
+  problems.push(`Register CSV: ${csv.status}`);
 const concerns = (await api("attendance/concerns")).body ?? [];
 if (!concerns.some((c) => c.name === "Neel Gupta")) problems.push("Chronic absentee not listed");
 const ovw = (await api(`attendance/overview?date=${TODAY}`)).body;
-if (!ovw?.canManage || (ovw?.sections?.length ?? 0) < 5) problems.push("Office overview incomplete");
+if (!ovw?.canManage || (ovw?.sections?.length ?? 0) < 5)
+  problems.push("Office overview incomplete");
 
 // Office screens render.
 const op = office.page;
@@ -241,7 +277,10 @@ for (const tab of ["Leave", "Corrections", "Registers", "Needs attention", "Teac
   await op.waitForTimeout(1500);
   const err = await op.getByText(/Something went wrong|You do not have permission/).count();
   if (err) problems.push(`Office tab "${tab}" shows an error`);
-  await op.screenshot({ path: `${out}/office-${tab.replace(/\W+/g, "-").toLowerCase()}.png`, fullPage: true });
+  await op.screenshot({
+    path: `${out}/office-${tab.replace(/\W+/g, "-").toLowerCase()}.png`,
+    fullPage: true,
+  });
 }
 
 await cleanup();

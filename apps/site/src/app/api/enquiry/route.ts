@@ -9,7 +9,9 @@ const API = process.env.API_INTERNAL_URL ?? "http://localhost:8080";
  * backend resolves the tenant from it) and the visitor IP for rate limiting.
  */
 export async function POST(request: NextRequest) {
-  const host = normaliseHost(request.headers.get("x-forwarded-host") ?? request.headers.get("host"));
+  const host = normaliseHost(
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host"),
+  );
   if (!host) return NextResponse.json({ message: "Bad request" }, { status: 400 });
   const body = await request.text();
   if (body.length > 10_000) return NextResponse.json({ message: "Too large" }, { status: 413 });
@@ -27,6 +29,9 @@ export async function POST(request: NextRequest) {
       headers: { "Content-Type": "application/json" },
     });
   } catch {
-    return NextResponse.json({ message: "The school could not be reached. Please try again." }, { status: 502 });
+    return NextResponse.json(
+      { message: "The school could not be reached. Please try again." },
+      { status: 502 },
+    );
   }
 }

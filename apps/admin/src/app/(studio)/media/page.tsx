@@ -3,7 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, ShieldCheck, Upload } from "lucide-react";
 import { sb, thumb, type Media } from "@/lib/studio";
-import { Badge, Btn, Card, Empty, Field, Loading, PageHeader, inputCls, useAction } from "@/components/kit";
+import {
+  Badge,
+  Btn,
+  Card,
+  Empty,
+  Field,
+  Loading,
+  PageHeader,
+  inputCls,
+  useAction,
+} from "@/components/kit";
 
 export default function MediaPage() {
   const [items, setItems] = useState<Media[] | null>(null);
@@ -46,7 +56,11 @@ export default function MediaPage() {
     if (!sel) return;
     const m = await run(
       "save",
-      () => sb<Media>(`media/${sel.id}`, { method: "PATCH", body: { altText: alt, caption, containsIdentifiableStudents: students } }),
+      () =>
+        sb<Media>(`media/${sel.id}`, {
+          method: "PATCH",
+          body: { altText: alt, caption, containsIdentifiableStudents: students },
+        }),
       "Saved",
     );
     if (m) {
@@ -62,7 +76,13 @@ export default function MediaPage() {
         subtitle="Images are resized automatically for fast loading on phones."
         actions={
           <>
-            <input ref={fileRef} type="file" multiple hidden onChange={(e) => void upload(e.target.files)} />
+            <input
+              ref={fileRef}
+              type="file"
+              multiple
+              hidden
+              onChange={(e) => void upload(e.target.files)}
+            />
             <Btn variant="primary" busy={busy === "up"} onClick={() => fileRef.current?.click()}>
               <Upload className="size-4" aria-hidden /> Upload
             </Btn>
@@ -86,15 +106,25 @@ export default function MediaPage() {
                   >
                     {m.kind === "IMAGE" ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumb(m)} alt={m.altText ?? ""} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                      <img
+                        src={thumb(m)}
+                        alt={m.altText ?? ""}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
                     ) : (
-                      <span className="text-ink-muted flex h-full items-center justify-center p-3 text-xs break-all">{m.filename}</span>
+                      <span className="text-ink-muted flex h-full items-center justify-center p-3 text-xs break-all">
+                        {m.filename}
+                      </span>
                     )}
                     {!m.publishable && (
-                      <span className="absolute top-1.5 left-1.5 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-amber-950">Needs consent</span>
+                      <span className="absolute top-1.5 left-1.5 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-amber-950">
+                        Needs consent
+                      </span>
                     )}
                     {m.needsAltText && m.publishable && (
-                      <span className="absolute top-1.5 left-1.5 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-gray-700">No alt text</span>
+                      <span className="absolute top-1.5 left-1.5 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-gray-700">
+                        No alt text
+                      </span>
                     )}
                   </button>
                 </li>
@@ -106,19 +136,38 @@ export default function MediaPage() {
           <Card className="h-fit lg:sticky lg:top-24">
             {sel.kind === "IMAGE" && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={sel.variants?.medium?.url ?? thumb(sel)} alt="" className="mb-4 w-full rounded-xl" />
+              <img
+                src={sel.variants?.medium?.url ?? thumb(sel)}
+                alt=""
+                className="mb-4 w-full rounded-xl"
+              />
             )}
             <p className="truncate text-sm font-medium">{sel.filename}</p>
             <p className="text-ink-muted mb-4 text-xs">{Math.round(sel.sizeBytes / 1024)} KB</p>
             <div className="space-y-3">
               <Field label="Alt text" hint="Describe the image for visitors using screen readers.">
-                <input className={inputCls} value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={300} />
+                <input
+                  className={inputCls}
+                  value={alt}
+                  onChange={(e) => setAlt(e.target.value)}
+                  maxLength={300}
+                />
               </Field>
               <Field label="Caption">
-                <input className={inputCls} value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={1000} />
+                <input
+                  className={inputCls}
+                  value={caption}
+                  onChange={(e) => setCaption(e.target.value)}
+                  maxLength={1000}
+                />
               </Field>
               <label className="flex items-start gap-2 text-sm">
-                <input type="checkbox" className="accent-primary mt-0.5 size-4" checked={students} onChange={(e) => setStudents(e.target.checked)} />
+                <input
+                  type="checkbox"
+                  className="accent-primary mt-0.5 size-4"
+                  checked={students}
+                  onChange={(e) => setStudents(e.target.checked)}
+                />
                 <span>Shows students who can be identified</span>
               </label>
               {sel.publishable ? (
@@ -127,7 +176,8 @@ export default function MediaPage() {
                 </Badge>
               ) : (
                 <p className="flex gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
-                  <AlertTriangle className="size-4 shrink-0" aria-hidden /> Hidden from the website until a consent record covers it (Settings → Consent).
+                  <AlertTriangle className="size-4 shrink-0" aria-hidden /> Hidden from the website
+                  until a consent record covers it (Settings → Consent).
                 </p>
               )}
               <Btn variant="primary" busy={busy === "save"} onClick={() => void save()}>

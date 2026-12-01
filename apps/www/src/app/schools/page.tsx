@@ -1,6 +1,14 @@
 import Image from "next/image";
 import { Icon } from "@/components/Icon";
-import { BrowserFrame, ButtonLink, CtaBand, JsonLd, PageHero, PhoneFrame, SectionHeading } from "@/components/ui";
+import {
+  BrowserFrame,
+  ButtonLink,
+  CtaBand,
+  JsonLd,
+  PageHero,
+  PhoneFrame,
+  SectionHeading,
+} from "@/components/ui";
 import { demoSchool as s } from "@/data/schools";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
@@ -37,27 +45,50 @@ export default function SchoolsPage() {
       <section className="container-x py-16 sm:py-20" aria-labelledby="demo-school">
         <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
-            <Image src={s.logo.src} alt={`${s.name} logo`} width={s.logo.w} height={s.logo.h} className="h-16 w-auto" />
-            <h2 id="demo-school" className="mt-6 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            <Image
+              src={s.logo.src}
+              alt={`${s.name} logo`}
+              width={s.logo.w}
+              height={s.logo.h}
+              className="h-16 w-auto"
+            />
+            <h2
+              id="demo-school"
+              className="font-display text-ink mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl"
+            >
               {s.name}
             </h2>
-            <p className="mt-2 text-ink-3">{s.tagline}</p>
-            <p className="mt-5 text-lg leading-relaxed text-ink-2">{s.summary}</p>
+            <p className="text-ink-3 mt-2">{s.tagline}</p>
+            <p className="text-ink-2 mt-5 text-lg leading-relaxed">{s.summary}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {s.highlights.map((h) => (
-                <li key={h} className="rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
+                <li
+                  key={h}
+                  className="bg-brand-soft text-brand rounded-full px-3 py-1 text-sm font-semibold"
+                >
                   {h}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 rounded-2xl bg-bg-tint p-4 text-sm leading-relaxed text-ink-2">
-              <strong className="text-ink">About this demo:</strong> the school, its staff and its news are sample content, and the
-              photos are licensed stock images. Enquiries sent from the demo website go to our demo inbox.
+            <p className="bg-bg-tint text-ink-2 mt-6 rounded-2xl p-4 text-sm leading-relaxed">
+              <strong className="text-ink">About this demo:</strong> the school, its staff and its
+              news are sample content, and the photos are licensed stock images. Enquiries sent from
+              the demo website go to our demo inbox.
             </p>
           </div>
           <div className="relative pb-10">
-            <BrowserFrame src="/product/demo-desktop.webp" alt={`${s.name} homepage`} url="greenfield.shikshablox.com" sizes="(min-width: 1024px) 600px, 92vw" priority />
-            <PhoneFrame src="/product/demo-mobile.webp" alt={`${s.name} homepage on a phone`} className="absolute right-2 -bottom-2 w-[28%] max-w-[170px]" />
+            <BrowserFrame
+              src="/product/demo-desktop.webp"
+              alt={`${s.name} homepage`}
+              url="greenfield.shikshablox.com"
+              sizes="(min-width: 1024px) 600px, 92vw"
+              priority
+            />
+            <PhoneFrame
+              src="/product/demo-mobile.webp"
+              alt={`${s.name} homepage on a phone`}
+              className="absolute right-2 -bottom-2 w-[28%] max-w-[170px]"
+            />
           </div>
         </div>
       </section>
@@ -67,18 +98,26 @@ export default function SchoolsPage() {
           <SectionHeading eyebrow="Guided tour" title="Three pages worth a look" />
           <div className="mt-12 grid gap-8 lg:grid-cols-3">
             {s.tour.map((t) => (
-              <article key={t.title} className="card card-hover reveal flex flex-col overflow-hidden">
+              <article
+                key={t.title}
+                className="card card-hover reveal flex flex-col overflow-hidden"
+              >
                 <div className="bg-bg-tint p-4">
-                  <BrowserFrame src={t.shot} alt={`${t.title} page of the demo school website`} url={`${t.title} · ${s.name}`} sizes="(min-width: 1024px) 360px, 92vw" />
+                  <BrowserFrame
+                    src={t.shot}
+                    alt={`${t.title} page of the demo school website`}
+                    url={`${t.title} · ${s.name}`}
+                    sizes="(min-width: 1024px) 360px, 92vw"
+                  />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-lg font-bold text-ink">{t.title}</h3>
-                  <p className="mt-2 flex-1 leading-relaxed text-ink-2">{t.text}</p>
+                  <h3 className="font-display text-ink text-lg font-bold">{t.title}</h3>
+                  <p className="text-ink-2 mt-2 flex-1 leading-relaxed">{t.text}</p>
                   <a
                     href={`${s.siteUrl}${t.path}`}
                     target="_blank"
                     rel="noopener"
-                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline"
+                    className="text-brand mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold hover:underline"
                   >
                     Open {t.title.toLowerCase()} <Icon name="external" className="size-4" />
                   </a>
@@ -92,16 +131,28 @@ export default function SchoolsPage() {
       <section className="container-x py-16 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-3">
           {[
-            ["pencil", "Edited in Studio", "Office staff update pages, post notices and answer enquiries in ShikshaBlox Studio, with review before anything is published."],
-            ["smartphone", "Fast on every phone", "Server-rendered, image-optimised pages that load quickly on 4G and look right on any screen."],
-            ["funnel", "Enquiries never lost", "Every admission enquiry lands in the Studio inbox with status and notes, ready for your admissions team."],
+            [
+              "pencil",
+              "Edited in Studio",
+              "Office staff update pages, post notices and answer enquiries in ShikshaBlox Studio, with review before anything is published.",
+            ],
+            [
+              "smartphone",
+              "Fast on every phone",
+              "Server-rendered, image-optimised pages that load quickly on 4G and look right on any screen.",
+            ],
+            [
+              "funnel",
+              "Enquiries never lost",
+              "Every admission enquiry lands in the Studio inbox with status and notes, ready for your admissions team.",
+            ],
           ].map(([icon, title, text]) => (
             <div key={title} className="card p-7">
-              <span className="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand">
+              <span className="bg-brand-soft text-brand grid size-11 place-items-center rounded-xl">
                 <Icon name={icon as "pencil"} />
               </span>
-              <h3 className="mt-4 font-display text-lg font-bold text-ink">{title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-2">{text}</p>
+              <h3 className="font-display text-ink mt-4 text-lg font-bold">{title}</h3>
+              <p className="text-ink-2 mt-2 leading-relaxed">{text}</p>
             </div>
           ))}
         </div>

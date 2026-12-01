@@ -26,7 +26,9 @@ const hasDesktopNav = (page: Page) =>
   page.evaluate(() => window.innerWidth >= 1024 && window.matchMedia("(hover: hover)").matches);
 
 test.describe("every page", () => {
-  test("loads with one H1, title, description, canonical, footer copyright and no overflow", async ({ page }) => {
+  test("loads with one H1, title, description, canonical, footer copyright and no overflow", async ({
+    page,
+  }) => {
     test.setTimeout(180_000);
     const paths = await sitemapPaths(page);
     expect(paths.length).toBeGreaterThanOrEqual(26);
@@ -35,23 +37,38 @@ test.describe("every page", () => {
       expect(res?.status(), p).toBe(200);
       await expect(page.locator("h1"), p).toHaveCount(1);
       expect((await page.title()).length, p).toBeGreaterThan(10);
-      await expect(page.locator('meta[name="description"]'), p).toHaveAttribute("content", /.{50,}/);
-      await expect(page.locator('link[rel="canonical"]'), p).toHaveAttribute("href", /^https?:\/\//);
+      await expect(page.locator('meta[name="description"]'), p).toHaveAttribute(
+        "content",
+        /.{50,}/,
+      );
+      await expect(page.locator('link[rel="canonical"]'), p).toHaveAttribute(
+        "href",
+        /^https?:\/\//,
+      );
       await expect(page.getByTestId("copyright"), p).toContainText("Aurora Blossom");
       await expect(page.getByTestId("copyright"), p).toContainText("School ERP Software");
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
       expect(overflow, `${p} is wider than the viewport`).toBeLessThanOrEqual(0);
     }
   });
 
   test("every image loads", async ({ page }, info) => {
     test.setTimeout(180_000);
-    test.skip(info.project.name !== "iphone-13" && info.project.name !== "laptop", "two profiles are enough");
+    test.skip(
+      info.project.name !== "iphone-13" && info.project.name !== "laptop",
+      "two profiles are enough",
+    );
     for (const p of await sitemapPaths(page)) {
       await page.goto(p);
       await scrollThrough(page);
-      await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15_000 });
-      const broken = await page.evaluate(() => [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.currentSrc || i.src));
+      await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, {
+        timeout: 15_000,
+      });
+      const broken = await page.evaluate(() =>
+        [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.currentSrc || i.src),
+      );
       expect(broken, p).toEqual([]);
     }
   });
@@ -61,7 +78,9 @@ test.describe("every page", () => {
     const seen = new Set<string>();
     for (const p of await sitemapPaths(page)) {
       await page.goto(p);
-      const hrefs = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href") ?? ""));
+      const hrefs = await page.$$eval("a[href^='/']", (as) =>
+        as.map((a) => a.getAttribute("href") ?? ""),
+      );
       hrefs.forEach((h) => seen.add(h.split("#")[0]!));
     }
     for (const h of seen) {
@@ -75,8 +94,16 @@ test.describe("every page", () => {
     test.skip(info.project.name !== "laptop" && info.project.name !== "iphone-13", "two profiles");
     for (const p of await sitemapPaths(page)) {
       await page.goto(p);
-      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-      const summary = result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`);
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      const summary = result.violations.map(
+        (v) =>
+          `${v.id}: ${v.nodes
+            .map((n) => n.target.join(" "))
+            .slice(0, 3)
+            .join(", ")}`,
+      );
       expect(summary, p).toEqual([]);
     }
   });
@@ -86,19 +113,33 @@ test.describe("navigation", () => {
   test("desktop dropdown and links work", async ({ page }) => {
     await page.goto("/");
     test.skip(!(await hasDesktopNav(page)), "desktop only");
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Product" }).hover();
-    const attendance = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /Attendance/ });
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Product" })
+      .hover();
+    const attendance = page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: /Attendance/ });
     await expect(attendance).toBeVisible();
     await attendance.click();
     await expect(page).toHaveURL(/\/features\/attendance$/);
   });
 
-  test("mobile menu shows every link, navigates, closes and never locks scrolling", async ({ page }) => {
+  test("mobile menu shows every link, navigates, closes and never locks scrolling", async ({
+    page,
+  }) => {
     await page.goto("/");
     test.skip(await hasDesktopNav(page), "touch / small screens only");
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("navigation", { name: "Mobile" });
-    for (const name of ["All modules", "Small schools", "International schools", "Pricing", "Demo school", "Why us"]) {
+    for (const name of [
+      "All modules",
+      "Small schools",
+      "International schools",
+      "Pricing",
+      "Demo school",
+      "Why us",
+    ]) {
       await expect(menu.getByRole("link", { name, exact: false }).first(), name).toBeVisible();
     }
     // The page behind stays scrollable while the menu is open.
@@ -140,9 +181,14 @@ test.describe("content", () => {
 
   test("sales contacts are shown on the contact page", async ({ page }) => {
     await page.goto("/contact");
-    await expect(page.getByRole("link", { name: /WhatsApp us/ }).first()).toHaveAttribute("href", "https://wa.me/918121606633");
+    await expect(page.getByRole("link", { name: /WhatsApp us/ }).first()).toHaveAttribute(
+      "href",
+      "https://wa.me/918121606633",
+    );
     await expect(page.getByRole("link", { name: /81216 06633/ }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: /info@aurora-blossom\.com/ }).first()).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /info@aurora-blossom\.com/ }).first(),
+    ).toBeVisible();
   });
 
   test("robots and sitemap are consistent with the indexing mode", async ({ page }) => {
@@ -169,7 +215,10 @@ test.describe("demo request form", () => {
   });
 
   test("a real request reaches the ShikshaBlox sales inbox", async ({ page }, info) => {
-    test.skip(process.env.WWW_E2E_SUBMIT !== "1" || info.project.name !== "laptop", "staging only, once");
+    test.skip(
+      process.env.WWW_E2E_SUBMIT !== "1" || info.project.name !== "laptop",
+      "staging only, once",
+    );
     await page.goto("/contact");
     await page.getByLabel(/Your name/).fill("E2E Test (ignore)");
     await page.getByLabel(/School name/).fill("Playwright Test School");

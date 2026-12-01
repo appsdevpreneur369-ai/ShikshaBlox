@@ -22,7 +22,8 @@ async function siteHtml(page: Page, path: string): Promise<string> {
   }
 }
 
-let session: Awaited<ReturnType<import("@playwright/test").BrowserContext["storageState"]>> | undefined;
+let session:
+  Awaited<ReturnType<import("@playwright/test").BrowserContext["storageState"]>> | undefined;
 
 /** Signs in once per run (sign-in is rate limited) and reuses the session cookies. */
 async function signIn(page: Page) {
@@ -40,7 +41,20 @@ async function signIn(page: Page) {
 }
 
 test("the public site renders every standard page", async ({ page }) => {
-  for (const path of ["/", "/about", "/academics", "/admissions", "/facilities", "/faculty", "/events", "/gallery", "/news", "/contact", "/careers", "/faqs"]) {
+  for (const path of [
+    "/",
+    "/about",
+    "/academics",
+    "/admissions",
+    "/facilities",
+    "/faculty",
+    "/events",
+    "/gallery",
+    "/news",
+    "/contact",
+    "/careers",
+    "/faqs",
+  ]) {
     const res = await page.goto(`${SITE}${path}`);
     expect(res?.status(), path).toBe(200);
     await expect(page.locator("h1").first()).toBeVisible();
@@ -69,7 +83,9 @@ test("an enquiry from the website reaches the Studio inbox", async ({ page }) =>
   await expect(page.getByText("Saved")).toBeVisible();
 });
 
-test("editing and publishing a page updates the live site, and rollback restores it", async ({ page }) => {
+test("editing and publishing a page updates the live site, and rollback restores it", async ({
+  page,
+}) => {
   await signIn(page);
   await page.goto(`${urls.admin}/pages`);
   await page.getByRole("link", { name: "Principal's Message", exact: true }).click();
@@ -81,7 +97,10 @@ test("editing and publishing a page updates the live site, and rollback restores
   await expect(page.getByText("Draft saved")).toBeVisible();
 
   // Draft preview opens in a new tab with the unpublished change.
-  const [preview] = await Promise.all([page.waitForEvent("popup"), page.getByRole("button", { name: "Preview" }).click()]);
+  const [preview] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.getByRole("button", { name: "Preview" }).click(),
+  ]);
   await expect(preview.getByText(marker)).toBeVisible();
   await expect(preview.getByText("Preview of unpublished changes")).toBeVisible();
   await preview.close();
@@ -108,13 +127,17 @@ test("a published notice appears on the notice board", async ({ page }) => {
   await page.getByLabel("Title *", { exact: true }).fill(title);
   await page.getByLabel("Notice text").fill("Created by the automated test.");
   await page.getByRole("button", { name: "Publish" }).click();
-  await expect(page.getByRole("listitem").filter({ hasText: title }).getByText("Published")).toBeVisible();
-  await expect
-    .poll(async () => siteHtml(page, "/news"), { timeout: 15_000 })
-    .toContain(title);
+  await expect(
+    page.getByRole("listitem").filter({ hasText: title }).getByText("Published"),
+  ).toBeVisible();
+  await expect.poll(async () => siteHtml(page, "/news"), { timeout: 15_000 }).toContain(title);
 
   // Clean up.
   page.on("dialog", (d) => void d.accept());
-  await page.getByRole("listitem").filter({ hasText: title }).getByRole("button", { name: "Delete" }).click();
+  await page
+    .getByRole("listitem")
+    .filter({ hasText: title })
+    .getByRole("button", { name: "Delete" })
+    .click();
   await expect(page.getByText("Deleted")).toBeVisible();
 });
