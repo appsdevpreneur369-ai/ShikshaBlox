@@ -33,6 +33,7 @@ before it).
 | 21 | M42 IT assets & devices | `feat/m42-itassets` | [ ] | [ ] | [ ] |
 | 22 | M27 Analytics & command centre | `feat/m27-analytics` | [ ] | [ ] | [ ] |
 | 23 | M23 Learning (LMS) | `feat/m23-lms` | [ ] | [ ] | [ ] |
+| 24 | M29 Integrations | `feat/m29-integrations` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -747,5 +748,31 @@ node e2e/staging-check.mjs learning
 | `teacher@greenfield.test` | Look at **Progress** | Lessons and best score per learner |
 
 - [ ] Do your schools need students to have their own sign-ins, apart from the parent's?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 24. M29 Integrations
+
+### Automated check
+
+```
+node e2e/staging-check.mjs integrations
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `admin@greenfield.test` | **Integrations > API keys**: create a key for students | Shown once |
+| A terminal | Call `/api/public/v1/integrations/students` with header `X-Api-Key` | Student list; other paths refused |
+| `admin@greenfield.test` | Revoke the key and call again | 401 |
+| `admin@greenfield.test` | **Webhooks**: add an address you control, add a student, **Send waiting now** | Signed message received |
+| `admin@greenfield.test` | **Export**: prepare and download the files | Open in a spreadsheet |
+
+- [ ] Which systems do your first schools need connected (payment gateway, Tally, biometric, LMS)?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

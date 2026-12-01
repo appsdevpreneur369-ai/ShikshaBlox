@@ -12,11 +12,11 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.stereotype.Component;
 
 /**
- * AES-256-GCM encryption for secrets at rest (TOTP seeds). The key is derived from the configured
- * data key; output is {@code v1:<base64(iv || ciphertext)>}.
+ * AES-256-GCM encryption for secrets at rest (TOTP seeds, webhook signing secrets). The key is
+ * derived from the configured data key; output is {@code v1:<base64(iv || ciphertext)>}.
  */
 @Component
-class SecretCipher {
+public class SecretCipher {
 
   private static final SecureRandom RANDOM = new SecureRandom();
   private final SecretKeySpec key;
@@ -32,7 +32,7 @@ class SecretCipher {
     }
   }
 
-  String encrypt(String plain) {
+  public String encrypt(String plain) {
     try {
       byte[] iv = new byte[12];
       RANDOM.nextBytes(iv);
@@ -47,7 +47,7 @@ class SecretCipher {
     }
   }
 
-  String decrypt(String stored) {
+  public String decrypt(String stored) {
     if (stored == null || !stored.startsWith("v1:")) {
       throw new IllegalArgumentException("Unsupported secret format");
     }

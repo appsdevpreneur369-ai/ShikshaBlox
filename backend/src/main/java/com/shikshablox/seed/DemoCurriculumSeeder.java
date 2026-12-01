@@ -148,6 +148,13 @@ class DemoCurriculumSeeder implements ApplicationRunner {
       @SuppressWarnings("unchecked")
       List<U> units = (List<U>) pair[1];
       int order = 0;
+      // The latest month before this one that has a unit; some months have none.
+      int lastDue =
+          units.stream()
+              .mapToInt(u -> (u.month() - 4 + 12) % 12)
+              .filter(i -> i < nowIdx)
+              .max()
+              .orElse(-1);
       for (U u : units) {
         UUID unit =
             jdbc.sql(
@@ -169,7 +176,7 @@ class DemoCurriculumSeeder implements ApplicationRunner {
           }
           // Covered: every unit planned before this month, except the last topic of the most recent
           // one (behind plan).
-          boolean recent = idx == nowIdx - 1 || (nowIdx == 0 && idx == 11);
+          boolean recent = idx == lastDue;
           boolean covered =
               idx < nowIdx && !(recent && t == u.topics().size() && "English".equals(pair[0]));
           if (covered && c1a != null) {

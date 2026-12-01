@@ -37,6 +37,7 @@ import static com.shikshablox.platform.identity.Permission.HOSTEL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOSTEL_RUN;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IDCARDS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.INTEGRATIONS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.INVENTORY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.LIBRARY_MANAGE;
@@ -72,6 +73,7 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          INTEGRATIONS_MANAGE,
           LMS_MANAGE,
           LMS_TEACH,
           ANALYTICS_VIEW,
@@ -135,6 +137,7 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          INTEGRATIONS_MANAGE,
           LMS_MANAGE,
           LMS_TEACH,
           ANALYTICS_VIEW,

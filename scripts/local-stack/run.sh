@@ -35,6 +35,8 @@ up() {
     fi
   done
   rm -rf "$L"; mkdir -p "$L"
+  # The school site keeps API answers between runs; they would point at the previous database.
+  rm -rf "$ROOT/apps/site/.next/dev/cache/fetch-cache"
   "$PG/initdb.exe" -D "$L/pgdata" -U postgres --auth=trust -E UTF8 --locale=C >"$L/initdb.log" 2>&1
   "$PG/pg_ctl.exe" -D "$L/pgdata" -l "$L/pg.log" -o "-p 5499 -h 127.0.0.1" -w start >/dev/null 2>&1
   "$PG/psql.exe" -q -h 127.0.0.1 -p 5499 -U postgres -v ON_ERROR_STOP=1 <<'SQL'

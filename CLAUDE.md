@@ -334,13 +334,23 @@ attempt is left or it has closed; questions are locked once answered; a course w
 Not in M23 yet: student sign-ins, file uploads (use M10 homework), built-in video calls (a link to the school's tool),
 question banks, written-answer questions, LTI and OneRoster (OneRoster export comes with M29).
 
+**M29 Integrations & developer platform** (Global; add-on elsewhere, granted to the demo school): package
+`integrations`, `V2026_12_01_0046`, Studio `/integrations`, data API `/api/public/v1/integrations/*` (header
+`X-Api-Key`), check `integrations-check.mjs`. Permission `integrations:manage` (admin). Rules: keys are stored only
+as hashes and shown once, with scopes, revocation and a rate limit; webhooks are `https` to public hosts only
+(`WebhookGuard`, rechecked at every send, no redirects), signed with HMAC-SHA256, carry the event and record id with
+no personal data, are queued from the audit log and retried; the OneRoster-style CSV export is audited.
+Not in M29 yet: payment, biometric, accounting and messaging connectors (need provider accounts), SSO, write APIs,
+LTI, an API reference page. Webhooks are sent only while an API instance is running (Cloud Run may idle); a name that
+changes its address between the check and the send is not defended against.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Learning & enterprise: M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
+- Learning & enterprise: M28 AI co-pilots, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another

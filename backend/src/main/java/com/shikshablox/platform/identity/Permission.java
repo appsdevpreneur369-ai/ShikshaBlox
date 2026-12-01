@@ -125,6 +125,8 @@ public enum Permission {
   LMS_TEACH("lms:teach"),
   /** Every course space (M23). */
   LMS_MANAGE("lms:manage"),
+  /** API keys, webhooks and data export to other systems (M29). */
+  INTEGRATIONS_MANAGE("integrations:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 
