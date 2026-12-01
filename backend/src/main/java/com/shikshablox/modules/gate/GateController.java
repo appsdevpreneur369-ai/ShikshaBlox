@@ -104,7 +104,7 @@ class GateController {
 
   @PostMapping("/gate/visitors/{id}/check-out")
   @PreAuthorize(OPERATE)
-  @Operation(operationId = "checkOutVisitor", summary = "Record a visitor leaving")
+  @Operation(operationId = "gateCheckOutVisitor", summary = "Record a visitor leaving")
   VisitorService.Visit checkOut(@PathVariable UUID id) {
     return visitors.checkOut(id);
   }

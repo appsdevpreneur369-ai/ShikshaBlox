@@ -70,7 +70,7 @@ class MealController {
 
   @PutMapping("/menu")
   @PreAuthorize(MANAGE)
-  @Operation(operationId = "saveMenu", summary = "Set a meal's menu")
+  @Operation(operationId = "saveMealMenu", summary = "Set a meal's menu")
   MealService.Home menu(@RequestBody MenuRequest r) {
     return meals.setMenu(r.day(), r.meal(), r.itemIds());
   }

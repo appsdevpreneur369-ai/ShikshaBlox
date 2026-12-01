@@ -20,12 +20,21 @@ await t.run(cleanup, async () => {
   check((await teacher.api("analytics/centre")).status === 403, "A teacher saw analytics");
   const a = await t.student(admin, "=Nina");
   const centre = (await admin.api("analytics/centre")).body;
-  check(centre?.figures?.every((f) => f.definition), "A figure without a definition");
+  check(
+    centre?.figures?.every((f) => f.definition),
+    "A figure without a definition",
+  );
   const students = Number(centre?.figures?.find((f) => f.key === "students")?.value);
   check(students > 10, `Students: ${students}`);
-  check(centre?.charts?.some((c) => c.key === "byClass" && c.points.length), "No class chart");
+  check(
+    centre?.charts?.some((c) => c.key === "byClass" && c.points.length),
+    "No class chart",
+  );
   const forAccounts = (await accounts.api("analytics/centre")).body;
-  check(forAccounts?.figures?.some((f) => f.key === "overdue"), "Accounts miss the dues");
+  check(
+    forAccounts?.figures?.some((f) => f.key === "overdue"),
+    "Accounts miss the dues",
+  );
   check(
     !forAccounts?.charts?.some((c) => c.key === "funnel") &&
       !forAccounts?.figures?.some((f) => f.key === "leave"),
@@ -78,9 +87,8 @@ await t.run(cleanup, async () => {
   });
   check(saved.status === 201, `Save: ${saved.status}`);
   check(
-    (
-      await admin.post("analytics/reports", { name: `${RUN} class list`, dataset: "STUDENTS" })
-    ).status === 409,
+    (await admin.post("analytics/reports", { name: `${RUN} class list`, dataset: "STUDENTS" }))
+      .status === 409,
     "Two reports with one name",
   );
 
