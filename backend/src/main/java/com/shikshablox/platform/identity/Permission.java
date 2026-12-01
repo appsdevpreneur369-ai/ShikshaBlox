@@ -115,6 +115,8 @@ public enum Permission {
   HOSTEL_RUN("hostel:run"),
   /** Hostels, rooms, beds and boarding charges (M20). */
   HOSTEL_MANAGE("hostel:manage"),
+  /** Repairs, inspections, spaces and booking decisions (M41). */
+  FACILITIES_MANAGE("facilities:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

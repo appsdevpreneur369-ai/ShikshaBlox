@@ -303,13 +303,20 @@ month.
 Not in M20 yet: night alerts for unaccounted boarders, gate (M15) link for sign-out, mess menus and billing, health
 rounds, a limit of wardens to their own house.
 
+**M41 Facilities, maintenance & bookings** (Global; add-on elsewhere, granted to the demo school): package
+`facilities`, `V2026_12_01_0042`, Studio `/facilities`, check `facilities-check.mjs`. Uses M21 vendors when present.
+Role `FACILITIES_MANAGER`; permission `facilities:manage`; every staff member reports and books. Rules: due time by
+priority (4 h, 1, 3, 7 days) counted from when it was raised; a space is never double booked (space row locked);
+spaces can require approval; inspection records cannot be changed; a failed inspection stays due.
+Not in M41 yet: parent or student reports, photos, reminders by message, recurring bookings, external hire billing.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Campus: M41 Facilities, M42 IT assets.
+- Campus: M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.

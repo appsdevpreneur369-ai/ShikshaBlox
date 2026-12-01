@@ -23,6 +23,7 @@ import static com.shikshablox.platform.identity.Permission.CURRICULUM_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ENGAGEMENT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ENQUIRY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.EXAMS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.FACILITIES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.FEES_APPROVE;
 import static com.shikshablox.platform.identity.Permission.FEES_COLLECT;
 import static com.shikshablox.platform.identity.Permission.FEES_MANAGE;
@@ -67,6 +68,7 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          FACILITIES_MANAGE,
           HOSTEL_MANAGE,
           HOSTEL_RUN,
           CANTEEN_MANAGE,
@@ -125,6 +127,7 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          FACILITIES_MANAGE,
           HOSTEL_MANAGE,
           HOSTEL_RUN,
           CANTEEN_MANAGE,
@@ -266,7 +269,9 @@ public enum Role {
   /** Canteen or kitchen manager: menu, serving and the canteen counter (M16). */
   CANTEEN(false, EnumSet.of(CANTEEN_MANAGE, CANTEEN_SERVE, STAFF_SELF, CONTENT_VIEW)),
   /** Warden or house parent: boarders, roll calls, outings and visitors (M20). */
-  WARDEN(false, EnumSet.of(HOSTEL_MANAGE, HOSTEL_RUN, STAFF_SELF, CONTENT_VIEW));
+  WARDEN(false, EnumSet.of(HOSTEL_MANAGE, HOSTEL_RUN, STAFF_SELF, CONTENT_VIEW)),
+  /** Facilities manager: repairs, inspections and bookings (M41). */
+  FACILITIES_MANAGER(false, EnumSet.of(FACILITIES_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

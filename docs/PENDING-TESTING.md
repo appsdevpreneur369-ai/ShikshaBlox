@@ -29,6 +29,7 @@ before it).
 | 17 | M46 School store | `feat/m46-store` | [ ] | [ ] | [ ] |
 | 18 | M16 Meals & canteen | `feat/m16-meals` | [ ] | [ ] | [ ] |
 | 19 | M20 Hostel & boarding | `feat/m20-hostel` | [ ] | [ ] | [ ] |
+| 20 | M41 Facilities & bookings | `feat/m41-facilities` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -642,5 +643,30 @@ node e2e/staging-check.mjs hostel
 
 - [ ] Should a warden see only their own house? Today every warden sees all.
 - [ ] What is the price of this add-on?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 20. M41 Facilities & bookings
+
+### Automated check
+
+```
+node e2e/staging-check.mjs facilities
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` (phone) | **Facilities**: report a problem; book the hall | Request number; booking waiting |
+| `facilities@greenfield.test` | **Work list**: assign, progress, close with a note | Teacher sees the note |
+| `facilities@greenfield.test` | Approve the booking; try an overlapping one | Second refused |
+| `facilities@greenfield.test` | **Inspections**: record the water test with a certificate | Next date moves on |
+
+- [ ] Which inspections does each school's board or local authority require? The two samples are examples.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
