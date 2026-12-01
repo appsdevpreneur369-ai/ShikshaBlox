@@ -22,6 +22,7 @@ before it).
 | 10 | M19 Activities, sports & houses | `feat/m19-activities` | [ ] | [ ] | [ ] |
 | 11 | M33 Behaviour & pastoral care | `feat/m33-behaviour` | [ ] | [ ] | [ ] |
 | 12 | M34 Safeguarding | `feat/m34-safeguarding` | [ ] | [ ] | [ ] |
+| 13 | M24 Counselling & inclusion | `feat/m24-support` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -451,5 +452,32 @@ node e2e/staging-check.mjs safeguarding
 | `admin@greenfield.test` | **Team & policy**: emergency access with a reason; publish the policy | Entry visible in the case; staff asked to acknowledge |
 
 - [ ] Have the school's counsel or POCSO committee check the wording on the screens (including 112 and 1098), who is in the team, and how long records must be kept. Use only made-up concerns while testing: records cannot be deleted.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 13. M24 Counselling & inclusion
+
+### Automated check
+
+```
+node e2e/staging-check.mjs support
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` | **Student support**: refer a student | Waiting under *My referrals* |
+| `counsellor@greenfield.test` | Accept it, draft a plan, add goals, start it | Review date required |
+| `counsellor@greenfield.test` | Record a confidential session; open the plan as admin | Admin cannot read that note |
+| `teacher@greenfield.test` | Look at **In the classroom** | Adjustment only |
+| Parent portal | **Learning support**: read and agree | Agreement date shown to the counsellor |
+
+- [ ] Who besides the counsellor should see support plans? School admins can today.
+- [ ] What should Standard schools pay to add this? It is in the Global plan only.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

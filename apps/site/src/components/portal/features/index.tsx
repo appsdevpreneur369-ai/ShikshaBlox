@@ -1,5 +1,6 @@
 "use client";
 
+import { SupportFeature } from "./support";
 import { BehaviourFeature } from "./behaviour";
 import { ActivitiesFeature } from "./activities";
 
@@ -9,6 +10,7 @@ export function Features() {
     <>
       <ActivitiesFeature />
       <BehaviourFeature />
+      <SupportFeature />
     </>
   );
 }

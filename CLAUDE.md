@@ -239,6 +239,15 @@ student with a record cannot be deleted; nothing is shown to parents.
 Not in M34 yet: alerts to the lead's phone, body maps and attachments, retention schedule and export for transfers,
 staff safeguarding training records (use M40), committee minutes templates.
 
+**M24 Counselling, inclusion & student support** (Global; add-on elsewhere, granted to the demo school): package
+`support`, `V2026_12_01_0035`, Studio `/support`, portal section `x/support`, check `support-check.mjs`. Role
+`COUNSELLOR` (also behaviour logging and management); permission `support:manage` (counsellor, admin). Rules: any
+staff member refers; teachers see only the classroom adjustment of running non-counselling plans; a confidential
+session note is read only by its writer (database refuses updates to sessions); the family sees only a plan marked as
+shared, with its own summary, and their agreement is cleared when the wording changes.
+Not in M24 yet: plan templates, document attachments, timetable of sessions, M34 restricted referrals, exam-board
+access arrangement exports.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -246,7 +255,6 @@ staff safeguarding training records (use M40), committee minutes templates.
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- Welfare & safety: M24 Counselling & inclusion.
 - Campus: M16 Meals, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.

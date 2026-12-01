@@ -89,6 +89,8 @@ public enum Permission {
   BEHAVIOUR_LOG("behaviour:log"),
   /** Categories, follow-up steps, detentions and every pastoral note (M33). */
   BEHAVIOUR_MANAGE("behaviour:manage"),
+  /** Referrals, support plans, sessions and reviews (M24). */
+  SUPPORT_MANAGE("support:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

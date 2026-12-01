@@ -39,6 +39,7 @@ import static com.shikshablox.platform.identity.Permission.RECRUITMENT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.SCHOOL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.STAFF_SELF;
 import static com.shikshablox.platform.identity.Permission.STUDENTS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.SUPPORT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TIMETABLE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TRANSPORT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.TRANSPORT_RIDE;
@@ -54,6 +55,7 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          SUPPORT_MANAGE,
           BEHAVIOUR_MANAGE,
           BEHAVIOUR_LOG,
           ACTIVITIES_MANAGE,
@@ -99,6 +101,7 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          SUPPORT_MANAGE,
           BEHAVIOUR_MANAGE,
           BEHAVIOUR_LOG,
           ACTIVITIES_MANAGE,
@@ -206,7 +209,10 @@ public enum Role {
   /** Librarian: catalogue, lending and fines. */
   LIBRARIAN(false, EnumSet.of(LIBRARY_MANAGE, STAFF_SELF, CONTENT_VIEW)),
   /** Designated safeguarding lead: a sign-in for the person who handles concerns (M34). */
-  SAFEGUARDING_LEAD(false, EnumSet.of(STAFF_SELF, CONTENT_VIEW));
+  SAFEGUARDING_LEAD(false, EnumSet.of(STAFF_SELF, CONTENT_VIEW)),
+  /** School counsellor or special educator: referrals, support plans and sessions (M24). */
+  COUNSELLOR(
+      false, EnumSet.of(SUPPORT_MANAGE, BEHAVIOUR_LOG, BEHAVIOUR_MANAGE, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

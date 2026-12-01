@@ -198,6 +198,10 @@ const FEATURE_LABEL: Record<string, string> = {
   referrals: "Referrals",
   named_access: "Named access",
   policy_ack: "Policy acknowledgements",
+  support_referrals: "Staff referrals",
+  support_plans: "Support plans",
+  support_sessions: "Sessions and reviews",
+  support_family: "Family sharing",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -232,6 +236,7 @@ const MODULE_LABEL: Record<string, string> = {
   ACTIVITIES: "Activities & houses",
   BEHAVIOUR: "Behaviour & pastoral care",
   SAFEGUARDING: "Safeguarding",
+  STUDENT_SUPPORT: "Counselling & inclusion",
 };
 
 function formatValue(key: string, value: number) {

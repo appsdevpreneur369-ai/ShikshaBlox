@@ -60,6 +60,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/behaviour", label: "Behaviour" });
     if (permissions.includes("staff:self"))
       items.push({ href: "/safeguarding", label: "Safeguarding" });
+    if (permissions.includes("staff:self"))
+      items.push({ href: "/support", label: "Student support" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))
@@ -86,7 +88,7 @@ const ROLE_LABEL: Record<string, string> = {
   PLATFORM_SUPER_ADMIN: "Platform admin",
   SCHOOL_ADMIN: "School admin",
   CONTENT_APPROVER: "Approver",
-  ADMISSIONS_COUNSELLOR: "Counsellor",
+  ADMISSIONS_COUNSELLOR: "Admissions counsellor",
   FRONT_OFFICE: "Front office",
   TEACHER: "Teacher",
   EXAM_CELL: "Exam cell",
@@ -98,6 +100,7 @@ const ROLE_LABEL: Record<string, string> = {
   NURSE: "School nurse",
   LIBRARIAN: "Librarian",
   SAFEGUARDING_LEAD: "Safeguarding lead",
+  COUNSELLOR: "Counsellor / inclusion",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };
