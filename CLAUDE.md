@@ -365,12 +365,21 @@ month; every request and decision is recorded.
 Not in M28 yet: a real AI provider (needs the owner's account and a data-protection decision), search, anomaly
 detection, natural-language analytics, translation, document reading, credit billing.
 
+**M25 Alumni & community** (Global; add-on elsewhere, granted to the demo school): package `alumni`,
+`V2026_12_01_0049`, Studio `/alumni`, school website `/alumni` (a CMS page with that name is kept above the forms),
+check `alumni-check.mjs`. Permission `alumni:manage` (admin, front office). Rules: website registrations need consent,
+are rate limited and wait for the office; the contact CSV lists only verified people who agreed; one reply per
+telephone number per event, within its places; gifts are a record only, cancelled and never deleted; former students
+brought in from the SIS carry a parent's contact and are not marked as contactable.
+Not in M25 yet: alumni sign-in and member directory for alumni, emailing alumni, online giving and receipts (80G),
+job board, class reunions pages.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
-- International: M38 International Programmes, M37 University counselling, M25 Alumni.
+- International: M38 International Programmes, M37 University counselling.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another

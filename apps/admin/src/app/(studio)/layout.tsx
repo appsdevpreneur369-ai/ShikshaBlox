@@ -79,6 +79,7 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/integrations", label: "Integrations" });
     if (permissions.includes("group:manage")) items.push({ href: "/group", label: "Group" });
     if (permissions.includes("ai:use")) items.push({ href: "/assistant", label: "Assistant" });
+    if (permissions.includes("alumni:manage")) items.push({ href: "/alumni", label: "Alumni" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))

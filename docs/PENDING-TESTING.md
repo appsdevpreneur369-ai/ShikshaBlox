@@ -36,6 +36,7 @@ before it).
 | 24 | M29 Integrations | `feat/m29-integrations` | [ ] | [ ] | [ ] |
 | 25 | M30 Multi-campus & group | `feat/m30-campus` | [ ] | [ ] | [ ] |
 | 26 | M28 AI co-pilots | `feat/m28-assistant` | [ ] | [ ] | [ ] |
+| 27 | M25 Alumni & community | `feat/m25-alumni` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -828,5 +829,30 @@ node e2e/staging-check.mjs assistant
 
 - [ ] Choose the AI provider and approve what may be sent to it; until then this is a template writer and must not be sold as AI.
 - [ ] How many credits does each plan include, and at what price?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 27. M25 Alumni & community
+
+### Automated check
+
+```
+node e2e/staging-check.mjs alumni
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| Anyone | School site `/alumni` on a phone: register and reply to the event | Thank-you messages |
+| `frontoffice@greenfield.test` | **Alumni**: check the registration, verify it | Appears on the contact CSV |
+| `admin@greenfield.test` | **Events**, **Mentoring**, **Gifts** with made-up entries | Totals and replies right |
+
+- [ ] May former students' records start with a parent's phone number, or should only the name and year be copied?
+- [ ] Gifts: are online payment and tax receipts needed? Both need your accountant's advice first.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

@@ -133,6 +133,8 @@ public enum Permission {
   AI_USE("ai:use"),
   /** Switch drafting help on or off and set its monthly limit (M28). */
   AI_MANAGE("ai:manage"),
+  /** Alumni records, events, mentoring and gifts (M25). */
+  ALUMNI_MANAGE("alumni:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

@@ -255,6 +255,10 @@ const FEATURE_LABEL: Record<string, string> = {
   ai_drafting: "Notices and messages",
   ai_report_comments: "Report comments",
   ai_lesson_support: "Lesson outlines",
+  alumni_directory: "Alumni directory",
+  alumni_events: "Alumni events",
+  alumni_mentoring: "Mentoring",
+  alumni_giving: "Gifts and pledges",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -303,6 +307,7 @@ const MODULE_LABEL: Record<string, string> = {
   INTEGRATIONS: "Integrations",
   MULTI_CAMPUS: "Multi-campus",
   AI_COPILOT: "AI co-pilots",
+  ALUMNI: "Alumni",
 };
 
 function formatValue(key: string, value: number) {
