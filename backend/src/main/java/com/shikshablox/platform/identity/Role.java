@@ -1,5 +1,7 @@
 package com.shikshablox.platform.identity;
 
+import static com.shikshablox.platform.identity.Permission.ACTIVITIES_MANAGE;
+import static com.shikshablox.platform.identity.Permission.ACTIVITIES_TAKE;
 import static com.shikshablox.platform.identity.Permission.ADMISSIONS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.APPRAISAL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MANAGE;
@@ -50,6 +52,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          ACTIVITIES_MANAGE,
+          ACTIVITIES_TAKE,
           PLATFORM_MANAGE,
           SCHOOL_MANAGE,
           CONTENT_EDIT,
@@ -91,6 +95,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          ACTIVITIES_MANAGE,
+          ACTIVITIES_TAKE,
           SCHOOL_MANAGE,
           CONTENT_EDIT,
           CONTENT_PUBLISH,
@@ -147,7 +153,10 @@ public enum Role {
           CERTIFICATES_MANAGE,
           CONTENT_VIEW)),
   /** Teacher: attendance and leave for their assigned sections. */
-  TEACHER(false, EnumSet.of(STAFF_SELF, ATTENDANCE_MARK, MARKS_ENTER, HOMEWORK_POST, CONTENT_VIEW)),
+  TEACHER(
+      false,
+      EnumSet.of(
+          ACTIVITIES_TAKE, STAFF_SELF, ATTENDANCE_MARK, MARKS_ENTER, HOMEWORK_POST, CONTENT_VIEW)),
   /** Exam cell / exams officer: exams, marks moderation, publishing, report cards. */
   EXAM_CELL(
       false,

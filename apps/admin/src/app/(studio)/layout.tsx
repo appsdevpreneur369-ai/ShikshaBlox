@@ -36,10 +36,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
     if (permissions.includes("homework:post") || permissions.includes("school:manage"))
       items.push({ href: "/early-years", label: "Early years" });
     if (permissions.includes("hr:manage")) items.push({ href: "/staff", label: "Staff" });
-    if (permissions.includes("staff:self"))
-      items.push({ href: "/my-work", label: "My work" });
-    if (permissions.includes("payroll:manage"))
-      items.push({ href: "/payroll", label: "Payroll" });
+    if (permissions.includes("staff:self")) items.push({ href: "/my-work", label: "My work" });
+    if (permissions.includes("payroll:manage")) items.push({ href: "/payroll", label: "Payroll" });
     if (permissions.includes("recruitment:manage"))
       items.push({ href: "/recruitment", label: "Recruitment" });
     if (permissions.includes("appraisal:manage"))
@@ -50,14 +48,14 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/my-trips", label: "My trips" });
     if (permissions.includes("idcards:manage") || permissions.includes("gate:operate"))
       items.push({ href: "/id-cards", label: "ID cards" });
-    if (permissions.includes("library:manage"))
-      items.push({ href: "/library", label: "Library" });
+    if (permissions.includes("library:manage")) items.push({ href: "/library", label: "Library" });
     if (permissions.includes("health:manage"))
       items.push({ href: "/health", label: "Health room" });
-    if (permissions.includes("gate:operate"))
-      items.push({ href: "/gate", label: "Gate & safety" });
+    if (permissions.includes("gate:operate")) items.push({ href: "/gate", label: "Gate & safety" });
     else if (permissions.includes("attendance:mark"))
       items.push({ href: "/gate", label: "Headcount" });
+    if (permissions.includes("activities:take"))
+      items.push({ href: "/activities", label: "Activities" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))

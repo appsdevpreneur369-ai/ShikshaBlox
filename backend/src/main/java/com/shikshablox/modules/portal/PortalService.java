@@ -1,5 +1,6 @@
 package com.shikshablox.modules.portal;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.shikshablox.modules.attendance.AttendanceService;
 import com.shikshablox.modules.attendance.LeaveService;
 import com.shikshablox.modules.certificates.CertificateService;
@@ -18,6 +19,7 @@ import com.shikshablox.modules.timetable.TimetableService;
 import com.shikshablox.modules.transport.TripService;
 import com.shikshablox.platform.audit.AuditService;
 import com.shikshablox.platform.entitlement.EntitlementService;
+import com.shikshablox.platform.shared.FamilyFeature;
 import com.shikshablox.platform.shared.RateLimiter;
 import com.shikshablox.platform.shared.web.ApiException;
 import com.shikshablox.platform.tenancy.Organization;
@@ -137,6 +139,7 @@ public class PortalService {
   private final ReleaseService releases;
   private final RecordService health;
   private final ReaderService library;
+  private final List<FamilyFeature> features;
   private final CardService idCards;
   private final PaymentService fees;
   private final String dummyHash;
@@ -164,6 +167,7 @@ public class PortalService {
       ReleaseService releases,
       RecordService health,
       ReaderService library,
+      List<FamilyFeature> features,
       CardService idCards) {
     this.resolver = resolver;
     this.jdbc = jdbc;
@@ -187,6 +191,7 @@ public class PortalService {
     this.releases = releases;
     this.health = health;
     this.library = library;
+    this.features = features;
     this.idCards = idCards;
     this.dummyHash = passwords.encode("no-account-" + token(8));
   }
@@ -738,6 +743,43 @@ public class PortalService {
           return null;
         });
     return library(host, token);
+  }
+
+  /** What a module shows this family; {@code data} is null when the plan does not include it. */
+  public record FeatureView(Object data) {}
+
+  public FeatureView feature(String host, String token, String key) {
+    FamilyFeature f = featureFor(key);
+    return asParent(host, token, c -> new FeatureView(f.view(family(c.guardianId()))));
+  }
+
+  public FeatureView featureAct(
+      String host, String token, String key, String action, JsonNode body) {
+    FamilyFeature f = featureFor(key);
+    asParent(
+        host,
+        token,
+        c -> {
+          if (!limiter.tryAcquire("portal-feature:" + c.accountId(), 60, Duration.ofMinutes(10))) {
+            throw ApiException.tooManyRequests();
+          }
+          f.act(family(c.guardianId()), action, body);
+          return null;
+        });
+    return feature(host, token, key);
+  }
+
+  private FamilyFeature featureFor(String key) {
+    return features.stream()
+        .filter(f -> f.key().equals(key))
+        .findFirst()
+        .orElseThrow(() -> ApiException.notFound("Page"));
+  }
+
+  private FamilyFeature.Family family(UUID guardianId) {
+    return new FamilyFeature.Family(
+        guardianId,
+        children(guardianId).stream().map(c -> new FamilyFeature.Child(c.id(), c.name())).toList());
   }
 
   public record ChildCard(UUID studentId, String name, CardService.Digital id) {}

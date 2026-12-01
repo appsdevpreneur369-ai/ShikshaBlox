@@ -81,6 +81,10 @@ public enum Permission {
   LIBRARY_MANAGE("library:manage"),
   /** ID card designs, photographs, issue and replacement (M44). */
   IDCARDS_MANAGE("idcards:manage"),
+  /** Award house points, run one's own clubs and record achievements (M19). */
+  ACTIVITIES_TAKE("activities:take"),
+  /** Houses, clubs, teams, fixtures and every record of them (M19). */
+  ACTIVITIES_MANAGE("activities:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

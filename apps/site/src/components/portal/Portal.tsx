@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { call } from "./api";
+import { Features } from "./features";
 
 type Child = {
   id: string;
@@ -131,37 +133,6 @@ const time = (t: string) => {
     new Date(2000, 0, 1, h, m),
   );
 };
-
-async function call<T>(
-  path: string,
-  method = "GET",
-  body?: unknown,
-): Promise<{ ok: boolean; status: number; data?: T; message?: string }> {
-  try {
-    const res = await fetch(`/api/portal/${path}`, {
-      method,
-      headers: { "Content-Type": "application/json", "X-Portal": "1" },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      cache: "no-store",
-    });
-    const data = (await res.json().catch(() => undefined)) as (T & { detail?: string }) | undefined;
-    if (res.ok) return { ok: true, status: res.status, data };
-    return {
-      ok: false,
-      status: res.status,
-      message:
-        res.status === 429
-          ? "Too many attempts. Please wait 15 minutes and try again."
-          : (data?.detail ?? "Something went wrong. Please try again."),
-    };
-  } catch {
-    return {
-      ok: false,
-      status: 0,
-      message: "We could not reach the school. Please check your connection.",
-    };
-  }
-}
 
 // ------------------------------------------------------------------ sign-in & setup
 
@@ -469,6 +440,8 @@ export function ParentPortal() {
       {books.length > 0 && <LibrarySection items={books} onChanged={setBooks} />}
 
       <IdCardSection items={idCards} onChanged={setIdCards} />
+
+      <Features />
 
       {early.length > 0 && <EarlyYearsSection items={early} />}
 

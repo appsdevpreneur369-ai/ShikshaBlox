@@ -25,6 +25,9 @@ const READS = new Set([
   "library",
   "id-cards",
 ]);
+/** Module pages for the family; the backend answers only for pages a module registers. */
+const FEATURE = /^x\/[a-z-]{2,30}$/;
+const FEATURE_ACTION = /^x\/[a-z-]{2,30}\/[a-z-]{2,30}$/;
 const BOOK_CANCEL = /^library\/reservations\/[0-9a-f-]{36}\/cancel$/;
 const MEDICINE = /^medicines\/[0-9a-f-]{36}\/(answer|withdraw)$/;
 const PICKUP_CANCEL = /^pickups\/[0-9a-f-]{36}\/cancel$/;
@@ -44,7 +47,8 @@ async function handle(request: NextRequest, ctx: { params: Promise<{ path: strin
   const action = path.join("/");
   const method = request.method;
   const allowed =
-    (method === "GET" && (READS.has(action) || CERT.test(action) || HW_FILE.test(action))) ||
+    (method === "GET" &&
+      (READS.has(action) || FEATURE.test(action) || CERT.test(action) || HW_FILE.test(action))) ||
     (method === "PUT" && action === "preferences") ||
     (method === "POST" &&
       (action === "login" ||
@@ -56,6 +60,7 @@ async function handle(request: NextRequest, ctx: { params: Promise<{ path: strin
         LEAVE_CANCEL.test(action) ||
         PICKUP_CANCEL.test(action) ||
         action === "id-cards/lost" ||
+        FEATURE_ACTION.test(action) ||
         action === "library/search" ||
         action === "library/reserve" ||
         BOOK_CANCEL.test(action) ||

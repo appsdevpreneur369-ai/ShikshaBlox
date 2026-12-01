@@ -19,6 +19,7 @@ before it).
 | 7 | M17 Health room | `feat/m17-health` | [ ] | [ ] | [ ] |
 | 8 | M18 Library | `feat/m18-library` | [ ] | [ ] | [ ] |
 | 9 | M44 Digital ID cards | `feat/m44-idcards` | [ ] | [ ] | [ ] |
+| 10 | M19 Activities, sports & houses | `feat/m19-activities` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -369,5 +370,32 @@ do the same). It changes the student card design while it runs and puts it back.
 - [ ] Print one sheet at 100% scale and measure a card; tell me your card printer or printing firm if the layout needs
       to match their template.
 - [ ] Test an RFID / NFC reader if you have one (type the chip number into **Check a card** with the reader).
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 10. M19 Activities, sports & houses
+
+### Automated check
+
+```
+node e2e/staging-check.mjs activities
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `admin@greenfield.test` | **Activities**: look at the houses, **Share a class out**, change a house colour | Houses stay level |
+| `teacher@greenfield.test` (phone) | Award points to a student; cancel the entry | Total moves both ways |
+| `admin@greenfield.test` | Add a club with 1 place and parent sign-up; add two students | Second is **Waiting** |
+| `teacher@greenfield.test` | Open a group you lead; take attendance; record a match result | Saved |
+| Parent portal | **Activities and houses**: join and leave a club | Place or waiting list shown |
+| `teacher@greenfield.test` | **Achievements**: add one and print the certificate | Certificate with number |
+
+- [ ] Are the limits for teachers (1-10 points at a time, no deductions) right for your schools?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

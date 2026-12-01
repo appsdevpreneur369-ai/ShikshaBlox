@@ -261,6 +261,26 @@ class PortalController {
     return portal.reportCardLost(host, token, r.studentId());
   }
 
+  @GetMapping(P + "/x/{key}")
+  @Operation(operationId = "portalFeature", summary = "A module's page for the family")
+  PortalService.FeatureView feature(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @PathVariable String key) {
+    return portal.feature(host, token, key);
+  }
+
+  @PostMapping(P + "/x/{key}/{action}")
+  @Operation(operationId = "portalFeatureAction", summary = "Something the parent does")
+  PortalService.FeatureView featureAction(
+      @RequestParam String host,
+      @RequestHeader(value = H, required = false) String token,
+      @PathVariable String key,
+      @PathVariable String action,
+      @RequestBody com.fasterxml.jackson.databind.JsonNode body) {
+    return portal.featureAct(host, token, key, action, body);
+  }
+
   record BookRequest(UUID studentId, UUID titleId) {}
 
   @GetMapping(P + "/library")

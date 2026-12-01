@@ -214,6 +214,14 @@ private storage; a parent can block their own child's card.
 Not in M44 yet: writing RFID/NFC chips, vendor-specific print templates, photo cropping, visitor cards (M15 passes cover
 visitors).
 
+**M19 Activities, sports & houses** (all plans; Lite has houses, points and achievements): package `activities`,
+`V2026_12_01_0032`, Studio `/activities`, `/print/achievement-certificate`, portal section via `x/activities`, check
+`activities-check.mjs`. Permissions `activities:take` (teachers: points 1-10, own groups, achievements) and
+`activities:manage` (admin: houses, groups, any points -50..100). Rules: points are cancelled, never deleted (own
+entry, same day, unless manager); a full group has a waiting list and the longest wait gets the next place; parents sign
+up only where sign-up is open.
+Not in M19 yet: term-wise registration windows, fees for activities (M36), M32 certificate templates, galleries.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -222,7 +230,7 @@ visitors).
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
 - Welfare & safety: M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
-- Campus: M16 Meals, M19 Activities & houses, M20 Hostel, M35 Trips, M36 After-school,
+- Campus: M16 Meals, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 

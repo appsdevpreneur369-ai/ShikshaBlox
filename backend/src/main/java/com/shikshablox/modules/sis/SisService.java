@@ -645,6 +645,16 @@ public class SisService implements UsageMeter {
     return student(id);
   }
 
+  /** Puts a student in a house (M19), or takes them out when {@code house} is null. */
+  public void setHouse(UUID studentId, String house) {
+    entitlements.requireModule(MODULE);
+    if (jdbc.sql("update student set house = ? where id = ?").params(house, studentId).update()
+        == 0) {
+      throw ApiException.notFound("Student");
+    }
+    audit.record("sis.house_changed", "student", studentId.toString(), null, null);
+  }
+
   /** Deletes a student created by mistake (only while they have at most one year of records). */
   public void delete(UUID id) {
     entitlements.requireModule(MODULE);
