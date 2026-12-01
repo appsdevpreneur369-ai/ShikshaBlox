@@ -355,13 +355,22 @@ withdrawn at the sender; leaving ends sharing, policies and open offers.
 Not in M30 yet: campus-wide user roles and one sign-in across schools, central settings and website templates, staff
 transfers, group fee or academic analytics beyond the totals, transfer of marks and attendance history.
 
+**M28 AI co-pilots** (add-on; listed under Global so it can be granted, as the demo school has it): package
+`assistant`, `V2026_12_01_0048`, Studio `/assistant`, check `assistant-check.mjs`. **No AI provider is connected:**
+`TemplateWriter` (the test writer behind the `AiProvider` interface) arranges the person's points and records into
+templates and calls nothing outside. Permissions `ai:use` (teachers, exam cell, front office, editors, admin) and
+`ai:manage` (admin). Rules: nothing is sent or published from here; only the writer approves their draft; a report
+comment shows the records it rests on and carries a first name only; the school can switch it off and caps drafts per
+month; every request and decision is recorded.
+Not in M28 yet: a real AI provider (needs the owner's account and a data-protection decision), search, anomaly
+detection, natural-language analytics, translation, document reading, credit billing.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Learning & enterprise: M28 AI co-pilots.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another

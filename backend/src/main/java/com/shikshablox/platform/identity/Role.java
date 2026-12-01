@@ -5,6 +5,8 @@ import static com.shikshablox.platform.identity.Permission.ACTIVITIES_TAKE;
 import static com.shikshablox.platform.identity.Permission.ADMISSIONS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.AFTERCARE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.AFTERCARE_RUN;
+import static com.shikshablox.platform.identity.Permission.AI_MANAGE;
+import static com.shikshablox.platform.identity.Permission.AI_USE;
 import static com.shikshablox.platform.identity.Permission.ANALYTICS_VIEW;
 import static com.shikshablox.platform.identity.Permission.APPRAISAL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MANAGE;
@@ -74,6 +76,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          AI_MANAGE,
+          AI_USE,
           GROUP_MANAGE,
           INTEGRATIONS_MANAGE,
           LMS_MANAGE,
@@ -139,6 +143,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          AI_MANAGE,
+          AI_USE,
           GROUP_MANAGE,
           INTEGRATIONS_MANAGE,
           LMS_MANAGE,
@@ -201,7 +207,7 @@ public enum Role {
           STAFF_SELF,
           AUDIT_VIEW)),
   CONTENT_APPROVER(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_PUBLISH, CONTENT_VIEW)),
-  CONTENT_EDITOR(false, EnumSet.of(STAFF_SELF, CONTENT_EDIT, CONTENT_VIEW)),
+  CONTENT_EDITOR(false, EnumSet.of(AI_USE, STAFF_SELF, CONTENT_EDIT, CONTENT_VIEW)),
   VIEWER(false, EnumSet.of(CONTENT_VIEW)),
   /** Works admission leads and the enquiry inbox; read-only elsewhere. */
   ADMISSIONS_COUNSELLOR(
@@ -210,6 +216,7 @@ public enum Role {
   FRONT_OFFICE(
       false,
       EnumSet.of(
+          AI_USE,
           AFTERCARE_RUN,
           STAFF_SELF,
           FRONT_OFFICE_MANAGE,
@@ -223,6 +230,7 @@ public enum Role {
   TEACHER(
       false,
       EnumSet.of(
+          AI_USE,
           LMS_TEACH,
           AFTERCARE_RUN,
           TRIPS_RUN,
@@ -237,6 +245,7 @@ public enum Role {
   EXAM_CELL(
       false,
       EnumSet.of(
+          AI_USE,
           LMS_TEACH,
           STAFF_SELF,
           EXAMS_MANAGE,

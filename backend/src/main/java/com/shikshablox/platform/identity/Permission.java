@@ -129,6 +129,10 @@ public enum Permission {
   INTEGRATIONS_MANAGE("integrations:manage"),
   /** Group membership, sharing, policies and transfers between campuses (M30). */
   GROUP_MANAGE("group:manage"),
+  /** Ask for drafts and approve one's own (M28). */
+  AI_USE("ai:use"),
+  /** Switch drafting help on or off and set its monthly limit (M28). */
+  AI_MANAGE("ai:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

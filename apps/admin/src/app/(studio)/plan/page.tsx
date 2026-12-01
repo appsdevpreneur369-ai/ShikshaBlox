@@ -252,6 +252,9 @@ const FEATURE_LABEL: Record<string, string> = {
   group_reports: "Shared totals",
   group_policies: "Group policies",
   group_transfers: "Student transfers",
+  ai_drafting: "Notices and messages",
+  ai_report_comments: "Report comments",
+  ai_lesson_support: "Lesson outlines",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -299,6 +302,7 @@ const MODULE_LABEL: Record<string, string> = {
   LMS: "Learning (LMS)",
   INTEGRATIONS: "Integrations",
   MULTI_CAMPUS: "Multi-campus",
+  AI_COPILOT: "AI co-pilots",
 };
 
 function formatValue(key: string, value: number) {

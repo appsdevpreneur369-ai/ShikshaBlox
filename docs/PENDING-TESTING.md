@@ -35,6 +35,7 @@ before it).
 | 23 | M23 Learning (LMS) | `feat/m23-lms` | [ ] | [ ] | [ ] |
 | 24 | M29 Integrations | `feat/m29-integrations` | [ ] | [ ] | [ ] |
 | 25 | M30 Multi-campus & group | `feat/m30-campus` | [ ] | [ ] | [ ] |
+| 26 | M28 AI co-pilots | `feat/m28-assistant` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -802,5 +803,30 @@ node e2e/staging-check.mjs group
 
 - [ ] Is a group of separate schools the right shape for your multi-campus customers, or one school with several campuses sharing staff sign-ins? The second needs different work.
 - [ ] What is the price of this add-on?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 26. M28 AI co-pilots
+
+### Automated check
+
+```
+node e2e/staging-check.mjs assistant
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` | **Assistant**: notice from three points; edit and approve | Approved text with Copy |
+| `teacher@greenfield.test` | Report comment for a student | Records listed under the draft |
+| `admin@greenfield.test` | **School settings**: switch off, then set a limit | Teacher is told why |
+
+- [ ] Choose the AI provider and approve what may be sent to it; until then this is a template writer and must not be sold as AI.
+- [ ] How many credits does each plan include, and at what price?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
