@@ -68,6 +68,7 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
     if (permissions.includes("staff:self")) items.push({ href: "/inventory", label: "Stores" });
     if (permissions.includes("store:sell")) items.push({ href: "/store", label: "School store" });
     if (permissions.includes("canteen:serve")) items.push({ href: "/meals", label: "Canteen" });
+    if (permissions.includes("hostel:run")) items.push({ href: "/hostel", label: "Hostel" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))
@@ -109,6 +110,7 @@ const ROLE_LABEL: Record<string, string> = {
   COUNSELLOR: "Counsellor / inclusion",
   STORE_KEEPER: "Store keeper",
   CANTEEN: "Canteen",
+  WARDEN: "Warden",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };

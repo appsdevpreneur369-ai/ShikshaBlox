@@ -294,14 +294,22 @@ warn per child (including health-room allergies); a student with wallet history 
 Not in M16 yet: online top-up, meal-plan subscriptions and their billing, kitchen stock from M21, government
 PM POSHAN report formats, offline counter.
 
+**M20 Hostel & boarding** (add-on; listed under Global so it can be granted, as the demo school has it): package
+`hostel`, `V2026_12_01_0041`, Studio `/hostel`, portal section `x/hostel`, check `hostel-check.mjs`. Needs M04; uses
+M06 for charges. Role `WARDEN`; permissions `hostel:run` and `hostel:manage` (warden, admin). Rules: one bed per
+boarder and one boarder per bed (unique indexes); boys' / girls' houses refuse the other; outings go asked, approved,
+out, back and cannot overlap; a roll call is saved only when everyone is marked; one boarding charge per boarder and
+month.
+Not in M20 yet: night alerts for unaccounted boarders, gate (M15) link for sign-out, mess menus and billing, health
+rounds, a limit of wardens to their own house.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
-- Campus: M20 Hostel,
-  M41 Facilities, M42 IT assets.
+- Campus: M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.

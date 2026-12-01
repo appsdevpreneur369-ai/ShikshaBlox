@@ -28,6 +28,7 @@ before it).
 | 16 | M21 Procurement & inventory | `feat/m21-inventory` | [ ] | [ ] | [ ] |
 | 17 | M46 School store | `feat/m46-store` | [ ] | [ ] | [ ] |
 | 18 | M16 Meals & canteen | `feat/m16-meals` | [ ] | [ ] | [ ] |
+| 19 | M20 Hostel & boarding | `feat/m20-hostel` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -614,5 +615,32 @@ node e2e/staging-check.mjs meals
 | `canteen@greenfield.test` | **Menu & dishes** and **Register** | Week's menu; daily entry saved |
 
 - [ ] Have the school confirm the allergen list and what the counter should do when allergy information is only in the health room (it is shown as a warning, not a refusal).
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 19. M20 Hostel & boarding
+
+### Automated check
+
+```
+node e2e/staging-check.mjs hostel
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `warden@greenfield.test` | **Hostel > Hostels & rooms**: add a room; **Boarders**: give a bed | Bed shown taken |
+| Parent portal | **Hostel**: ask for an outing; send a message | Warden sees both |
+| `warden@greenfield.test` (phone) | Approve, **Leaving now**, later **Back now** | Status follows |
+| `warden@greenfield.test` (phone) | **Roll call**: mark everyone and save | Out boarder preset |
+| `admin@greenfield.test` | **Charges**: add the month's boarding charges | One per boarder |
+
+- [ ] Should a warden see only their own house? Today every warden sees all.
+- [ ] What is the price of this add-on?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

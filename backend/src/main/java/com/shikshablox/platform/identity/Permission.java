@@ -111,6 +111,10 @@ public enum Permission {
   CANTEEN_SERVE("canteen:serve"),
   /** Canteen items, menu, refunds and the meal register (M16). */
   CANTEEN_MANAGE("canteen:manage"),
+  /** Roll calls, outings, visitors and messages of boarders (M20). */
+  HOSTEL_RUN("hostel:run"),
+  /** Hostels, rooms, beds and boarding charges (M20). */
+  HOSTEL_MANAGE("hostel:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

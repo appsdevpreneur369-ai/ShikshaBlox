@@ -31,6 +31,8 @@ import static com.shikshablox.platform.identity.Permission.GATE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.GATE_OPERATE;
 import static com.shikshablox.platform.identity.Permission.HEALTH_MANAGE;
 import static com.shikshablox.platform.identity.Permission.HOMEWORK_POST;
+import static com.shikshablox.platform.identity.Permission.HOSTEL_MANAGE;
+import static com.shikshablox.platform.identity.Permission.HOSTEL_RUN;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IDCARDS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.INVENTORY_MANAGE;
@@ -65,6 +67,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          HOSTEL_MANAGE,
+          HOSTEL_RUN,
           CANTEEN_MANAGE,
           CANTEEN_SERVE,
           STORE_MANAGE,
@@ -121,6 +125,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          HOSTEL_MANAGE,
+          HOSTEL_RUN,
           CANTEEN_MANAGE,
           CANTEEN_SERVE,
           STORE_MANAGE,
@@ -258,7 +264,9 @@ public enum Role {
   STORE_KEEPER(
       false, EnumSet.of(STORE_MANAGE, STORE_SELL, INVENTORY_MANAGE, STAFF_SELF, CONTENT_VIEW)),
   /** Canteen or kitchen manager: menu, serving and the canteen counter (M16). */
-  CANTEEN(false, EnumSet.of(CANTEEN_MANAGE, CANTEEN_SERVE, STAFF_SELF, CONTENT_VIEW));
+  CANTEEN(false, EnumSet.of(CANTEEN_MANAGE, CANTEEN_SERVE, STAFF_SELF, CONTENT_VIEW)),
+  /** Warden or house parent: boarders, roll calls, outings and visitors (M20). */
+  WARDEN(false, EnumSet.of(HOSTEL_MANAGE, HOSTEL_RUN, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

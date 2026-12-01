@@ -226,6 +226,12 @@ const FEATURE_LABEL: Record<string, string> = {
   meal_allergy: "Diet and allergy flags",
   meal_wallet: "Canteen wallet",
   meal_register: "Serving and meal register",
+  hostel_rooms: "Rooms and beds",
+  hostel_rollcall: "Roll calls",
+  hostel_outings: "Outings and leave",
+  hostel_visitors: "Boarder visitors",
+  hostel_messages: "House-parent messages",
+  hostel_billing: "Boarding charges",
 };
 
 const MODULE_LABEL: Record<string, string> = {
@@ -266,6 +272,7 @@ const MODULE_LABEL: Record<string, string> = {
   INVENTORY: "Procurement & inventory",
   SCHOOL_STORE: "School store",
   MEALS: "Meals & canteen",
+  HOSTEL: "Hostel & boarding",
 };
 
 function formatValue(key: string, value: number) {
