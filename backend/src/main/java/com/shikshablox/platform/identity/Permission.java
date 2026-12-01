@@ -85,6 +85,10 @@ public enum Permission {
   ACTIVITIES_TAKE("activities:take"),
   /** Houses, clubs, teams, fixtures and every record of them (M19). */
   ACTIVITIES_MANAGE("activities:manage"),
+  /** Record behaviour and see a student's record (M33). */
+  BEHAVIOUR_LOG("behaviour:log"),
+  /** Categories, follow-up steps, detentions and every pastoral note (M33). */
+  BEHAVIOUR_MANAGE("behaviour:manage"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

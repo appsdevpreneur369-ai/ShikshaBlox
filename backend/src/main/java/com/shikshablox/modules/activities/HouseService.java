@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.dao.DuplicateKeyException;
@@ -284,6 +285,37 @@ public class HouseService {
     audit.record(
         "activities.points", "activity_house", house.toString(), null, Map.of("points", points));
     return overview();
+  }
+
+  /**
+   * House points that follow from a record elsewhere (M33 praise). Returns the entry, or empty when
+   * the school has no houses or the student is in none.
+   */
+  public Optional<UUID> credit(UUID studentId, int points, String reason) {
+    if (points < 1 || !support.has("house_points")) {
+      return Optional.empty();
+    }
+    return jdbc.sql(
+            "insert into activity_point (organization_id, house_id, student_id, points, reason, academic_year, awarded_by)"
+                + " select ?, h.id, s.id, ?, ?, ?, ? from student s join activity_house h on h.name = s.house"
+                + " where s.id = ? returning id")
+        .params(
+            TenantContext.requireOrganizationId(),
+            Math.min(points, 10),
+            reason,
+            support.year(),
+            support.me(),
+            studentId)
+        .query(UUID.class)
+        .optional();
+  }
+
+  /** Takes back points given by {@link #credit} when the record behind them is cancelled. */
+  public void withdraw(UUID pointId) {
+    jdbc.sql(
+            "update activity_point set cancelled_at = now(), cancelled_by = ? where id = ? and cancelled_at is null")
+        .params(support.me(), pointId)
+        .update();
   }
 
   public Overview cancelPoint(UUID id) {

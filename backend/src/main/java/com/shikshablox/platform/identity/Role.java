@@ -7,6 +7,8 @@ import static com.shikshablox.platform.identity.Permission.APPRAISAL_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MANAGE;
 import static com.shikshablox.platform.identity.Permission.ATTENDANCE_MARK;
 import static com.shikshablox.platform.identity.Permission.AUDIT_VIEW;
+import static com.shikshablox.platform.identity.Permission.BEHAVIOUR_LOG;
+import static com.shikshablox.platform.identity.Permission.BEHAVIOUR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.CERTIFICATES_MANAGE;
 import static com.shikshablox.platform.identity.Permission.COMMS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.COMPLIANCE_MANAGE;
@@ -52,6 +54,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          BEHAVIOUR_MANAGE,
+          BEHAVIOUR_LOG,
           ACTIVITIES_MANAGE,
           ACTIVITIES_TAKE,
           PLATFORM_MANAGE,
@@ -95,6 +99,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          BEHAVIOUR_MANAGE,
+          BEHAVIOUR_LOG,
           ACTIVITIES_MANAGE,
           ACTIVITIES_TAKE,
           SCHOOL_MANAGE,
@@ -156,7 +162,13 @@ public enum Role {
   TEACHER(
       false,
       EnumSet.of(
-          ACTIVITIES_TAKE, STAFF_SELF, ATTENDANCE_MARK, MARKS_ENTER, HOMEWORK_POST, CONTENT_VIEW)),
+          BEHAVIOUR_LOG,
+          ACTIVITIES_TAKE,
+          STAFF_SELF,
+          ATTENDANCE_MARK,
+          MARKS_ENTER,
+          HOMEWORK_POST,
+          CONTENT_VIEW)),
   /** Exam cell / exams officer: exams, marks moderation, publishing, report cards. */
   EXAM_CELL(
       false,

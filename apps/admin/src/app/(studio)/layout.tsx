@@ -56,6 +56,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
       items.push({ href: "/gate", label: "Headcount" });
     if (permissions.includes("activities:take"))
       items.push({ href: "/activities", label: "Activities" });
+    if (permissions.includes("behaviour:log"))
+      items.push({ href: "/behaviour", label: "Behaviour" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))

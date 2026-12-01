@@ -222,6 +222,13 @@ entry, same day, unless manager); a full group has a waiting list and the longes
 up only where sign-up is open.
 Not in M19 yet: term-wise registration windows, fees for activities (M36), M32 certificate templates, galleries.
 
+**M33 Behaviour & pastoral care** (all plans; Lite records only): package `behaviour`, `V2026_12_01_0033`, Studio
+`/behaviour`, portal section `x/behaviour`, check `behaviour-check.mjs`. Uses M19 (`HouseService.credit`) when present.
+Permissions `behaviour:log` (teachers, admin) and `behaviour:manage` (admin). Rules: entries are cancelled with a
+reason, never edited; praise is shared with families unless switched off, concerns only when chosen; follow-up steps
+only suggest; detentions need the office; pastoral notes are read by their writer and managers and never by families.
+Not in M33 yet: parent messages, term reports, class-wide entry, links to attendance.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
@@ -229,7 +236,7 @@ Not in M19 yet: term-wise registration windows, fees for activities (M36), M32 c
 
 - International: M38 International Programmes, M37 University counselling, M25 Alumni.
 - Finance & admin: M21 Procurement & inventory, M46 School store.
-- Welfare & safety: M24 Counselling & inclusion, M33 Behaviour, M34 Safeguarding.
+- Welfare & safety: M24 Counselling & inclusion, M34 Safeguarding.
 - Campus: M16 Meals, M20 Hostel, M35 Trips, M36 After-school,
   M41 Facilities, M42 IT assets.
 - Learning & enterprise: M23 LMS, M27 Analytics, M28 AI co-pilots, M29 Integrations, M30 Multi-campus.

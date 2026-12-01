@@ -20,6 +20,7 @@ before it).
 | 8 | M18 Library | `feat/m18-library` | [ ] | [ ] | [ ] |
 | 9 | M44 Digital ID cards | `feat/m44-idcards` | [ ] | [ ] | [ ] |
 | 10 | M19 Activities, sports & houses | `feat/m19-activities` | [ ] | [ ] | [ ] |
+| 11 | M33 Behaviour & pastoral care | `feat/m33-behaviour` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -397,5 +398,31 @@ node e2e/staging-check.mjs activities
 | `teacher@greenfield.test` | **Achievements**: add one and print the certificate | Certificate with number |
 
 - [ ] Are the limits for teachers (1-10 points at a time, no deductions) right for your schools?
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 11. M33 Behaviour & pastoral care
+
+### Automated check
+
+```
+node e2e/staging-check.mjs behaviour
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 15 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `teacher@greenfield.test` (phone) | **Behaviour**: find a student, record praise with house points | Totals update |
+| `teacher@greenfield.test` | Record two serious concerns, one shown to family | Student appears under **Follow-up** |
+| `teacher@greenfield.test` | Plan a parent meeting; write a pastoral note | Saved; suggestion clears |
+| Parent portal | **Praise and behaviour**: read and press **I have seen this** | Only shared items shown |
+| `admin@greenfield.test` | **Set-up**: change categories and follow-up steps | Saved |
+
+- [ ] Do your schools want teachers to see each other's behaviour entries for all students (they can today)?
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:
