@@ -42,6 +42,8 @@ import static com.shikshablox.platform.identity.Permission.HOSTEL_RUN;
 import static com.shikshablox.platform.identity.Permission.HR_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IDCARDS_MANAGE;
 import static com.shikshablox.platform.identity.Permission.INTEGRATIONS_MANAGE;
+import static com.shikshablox.platform.identity.Permission.INTL_MANAGE;
+import static com.shikshablox.platform.identity.Permission.INTL_TEACH;
 import static com.shikshablox.platform.identity.Permission.INVENTORY_MANAGE;
 import static com.shikshablox.platform.identity.Permission.IT_MANAGE;
 import static com.shikshablox.platform.identity.Permission.LIBRARY_MANAGE;
@@ -77,6 +79,8 @@ public enum Role {
   PLATFORM_SUPER_ADMIN(
       true,
       EnumSet.of(
+          INTL_TEACH,
+          INTL_MANAGE,
           ALUMNI_MANAGE,
           AI_MANAGE,
           AI_USE,
@@ -145,6 +149,8 @@ public enum Role {
   SCHOOL_ADMIN(
       false,
       EnumSet.of(
+          INTL_TEACH,
+          INTL_MANAGE,
           ALUMNI_MANAGE,
           AI_MANAGE,
           AI_USE,
@@ -234,6 +240,7 @@ public enum Role {
   TEACHER(
       false,
       EnumSet.of(
+          INTL_TEACH,
           AI_USE,
           LMS_TEACH,
           AFTERCARE_RUN,
@@ -249,6 +256,7 @@ public enum Role {
   EXAM_CELL(
       false,
       EnumSet.of(
+          INTL_TEACH,
           AI_USE,
           LMS_TEACH,
           STAFF_SELF,
@@ -307,7 +315,9 @@ public enum Role {
   /** Facilities manager: repairs, inspections and bookings (M41). */
   FACILITIES_MANAGER(false, EnumSet.of(FACILITIES_MANAGE, STAFF_SELF, CONTENT_VIEW)),
   /** IT administrator: devices, loans, personal devices and the IT help desk (M42). */
-  IT_ADMIN(false, EnumSet.of(IT_MANAGE, STAFF_SELF, CONTENT_VIEW));
+  IT_ADMIN(false, EnumSet.of(IT_MANAGE, STAFF_SELF, CONTENT_VIEW)),
+  /** Coordinates international programmes (M38). */
+  PROGRAMME_COORDINATOR(false, EnumSet.of(INTL_MANAGE, INTL_TEACH, STAFF_SELF, CONTENT_VIEW));
 
   private final boolean platform;
   private final Set<Permission> permissions;

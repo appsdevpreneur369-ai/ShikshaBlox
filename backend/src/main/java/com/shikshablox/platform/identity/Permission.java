@@ -135,6 +135,10 @@ public enum Permission {
   AI_MANAGE("ai:manage"),
   /** Alumni records, events, mentoring and gifts (M25). */
   ALUMNI_MANAGE("alumni:manage"),
+  /** Programme setup, enrolment, approvals and transcripts (M38). */
+  INTL_MANAGE("intl:manage"),
+  /** Assess own programme courses and supervise projects (M38). */
+  INTL_TEACH("intl:teach"),
   /** Read the audit log. */
   AUDIT_VIEW("audit:view");
 

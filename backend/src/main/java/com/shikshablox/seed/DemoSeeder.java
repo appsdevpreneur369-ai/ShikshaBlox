@@ -99,6 +99,7 @@ class DemoSeeder implements ApplicationRunner {
       seedUser(org, "security", "Gate Security", Role.SECURITY);
       seedUser(org, "nurse", "School Nurse", Role.NURSE);
       seedUser(org, "librarian", "School Librarian", Role.LIBRARIAN);
+      seedUser(org, "coordinator", "Programme Coordinator", Role.PROGRAMME_COORDINATOR);
       seedUser(org, "itadmin", "IT Administrator", Role.IT_ADMIN);
       seedUser(org, "facilities", "Facilities Manager", Role.FACILITIES_MANAGER);
       seedUser(org, "warden", "Hostel Warden", Role.WARDEN);

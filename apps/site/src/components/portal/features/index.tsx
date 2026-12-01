@@ -1,5 +1,6 @@
 "use client";
 
+import { ProgrammeFeature } from "./programme";
 import { LearningFeature } from "./learning";
 import { DevicesFeature } from "./devices";
 import { HostelFeature } from "./hostel";
@@ -25,6 +26,7 @@ export function Features() {
       <HostelFeature />
       <DevicesFeature />
       <LearningFeature />
+      <ProgrammeFeature />
     </>
   );
 }

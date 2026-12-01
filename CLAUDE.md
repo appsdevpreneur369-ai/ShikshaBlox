@@ -374,12 +374,24 @@ brought in from the SIS carry a parent's contact and are not marked as contactab
 Not in M25 yet: alumni sign-in and member directory for alumni, emailing alumni, online giving and receipts (80G),
 job board, class reunions pages.
 
+**M38 International programmes** (Global; add-on elsewhere, granted to the demo school): package `programmes`,
+`V2026_12_01_0050`, Studio `/programmes`, `/print/transcript`, portal section `x/programme`, check
+`programmes-check.mjs`. Role `PROGRAMME_COORDINATOR`; permissions `intl:manage` (coordinator, admin) and
+`intl:teach` (teachers, exam cell: own courses and supervision only). Grading models: four criteria with boundaries
+to 1-7, 1-7, A*-G, 9-1, 1-5, A+-F with credits and GPA, narrative (`GradeRules`, unit tested). Rules: results are
+drafts until the coordinator approves and families see only approved ones; a predicted grade is decided by someone
+other than its proposer and its history cannot be rewritten (database trigger, DELETE revoked); the diploma check is
+labelled indicative; nothing claims an IB, Cambridge or College Board endorsement.
+Not in M38 yet: unit planners and programmes of inquiry (PYP/MYP planning), IB CP structure, Cambridge components
+and tiers, evidence portfolios and file uploads, accreditation evidence library, grade-equivalence mapping, exam
+board upload formats (M45 holds entries), student sign-ins.
+
 ### Product website
 `apps/www` is **live at https://shikshablox.com** (since 2026-11-30).
 
 ## Not built yet
 
-- International: M38 International Programmes, M37 University counselling.
+- International: M37 University counselling.
 
 Build order (owner's decision): front door & engagement, then student & academic core, small -> medium depth first.
 Remaining modules, their dependencies and order: `docs/MODULE-PLAN.md`. M38 International Programmes is parked until last, unless another

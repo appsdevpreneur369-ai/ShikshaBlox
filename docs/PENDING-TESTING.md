@@ -37,6 +37,7 @@ before it).
 | 25 | M30 Multi-campus & group | `feat/m30-campus` | [ ] | [ ] | [ ] |
 | 26 | M28 AI co-pilots | `feat/m28-assistant` | [ ] | [ ] | [ ] |
 | 27 | M25 Alumni & community | `feat/m25-alumni` | [ ] | [ ] | [ ] |
+| 28 | M38 International programmes | `feat/m38-international` | [ ] | [ ] | [ ] |
 
 Already tested and merged: everything up to M45 External exams and M06 Fees (checks passed on staging).
 
@@ -854,5 +855,31 @@ node e2e/staging-check.mjs alumni
 
 - [ ] May former students' records start with a parent's phone number, or should only the name and year be copied?
 - [ ] Gifts: are online payment and tax receipts needed? Both need your accountant's advice first.
+- [ ] Walkthrough done on: ________ (desktop / phone)
+- Notes:
+
+---
+
+## 28. M38 International programmes
+
+### Automated check
+
+```
+node e2e/staging-check.mjs programmes
+```
+
+- [ ] Passed on: ________
+
+### Walkthrough (about 25 minutes)
+
+| Sign in as | Do | Expect |
+|---|---|---|
+| `coordinator@greenfield.test` | **Programmes > Setup**: add a course; put a student in a programme | Course on the student |
+| `teacher@greenfield.test` | **Courses**: assess work, enter a term result, predict a grade | Suggestion shown; waits for approval |
+| `coordinator@greenfield.test` | **Approvals**; core grades; **Transcript** | Only approved grades printed |
+| Demo parent or a made-up one | Portal **Programme**: write a reflection | Coordinator sees it |
+
+- [ ] Have an IB or Cambridge coordinator check the grade boundaries, the diploma conditions and the transcript before any school relies on them or the programme is advertised.
+- [ ] Which programmes will your first international school run? Their planners are the next piece of work.
 - [ ] Walkthrough done on: ________ (desktop / phone)
 - Notes:

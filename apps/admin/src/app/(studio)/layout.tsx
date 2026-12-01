@@ -80,6 +80,8 @@ function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
     if (permissions.includes("group:manage")) items.push({ href: "/group", label: "Group" });
     if (permissions.includes("ai:use")) items.push({ href: "/assistant", label: "Assistant" });
     if (permissions.includes("alumni:manage")) items.push({ href: "/alumni", label: "Alumni" });
+    if (permissions.includes("intl:teach"))
+      items.push({ href: "/programmes", label: "Programmes" });
     if (permissions.includes("certificates:manage"))
       items.push({ href: "/certificates", label: "Certificates" });
     if (permissions.includes("admissions:manage"))
@@ -124,6 +126,7 @@ const ROLE_LABEL: Record<string, string> = {
   WARDEN: "Warden",
   FACILITIES_MANAGER: "Facilities",
   IT_ADMIN: "IT admin",
+  PROGRAMME_COORDINATOR: "Programme coordinator",
   CONTENT_EDITOR: "Editor",
   VIEWER: "Viewer",
 };
