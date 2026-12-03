@@ -84,6 +84,24 @@ Depth built: small and medium school. International depth is not started.
 Tenancy + RLS, identity/auth/MFA, entitlements, config hierarchy, audit log, media/storage, consent,
 email notification (no SMTP on staging).
 
+**Platform billing** (branch `feat/platform-billing`, on top of `feat/m37-counselling`; not on staging yet): package
+`platform/billing`, `V2026_12_03_0052`, Studio `/billing` ("Schools & billing", platform admins only),
+`/print/tax-invoice`, a "Subscription" panel on `/plan` for school admins, check `billing-check.mjs`. Platform API
+`/api/platform/v1/billing/*` (`platform:manage`); the Studio bridge maps `platform/...` to it. School read API
+`/api/admin/v1/billing` (`school:manage`). Records: our seller details (one row), each school's billing details,
+subscription terms (plan, cycle, start and end date, list and agreed price, onboarding fee), GST tax invoices with
+lines, and payments (with TDS). Rules: `TermRules` puts a school on the plan of its running term (daily at 06:05 IST
+and after every change); 15 days' grace after the end date, then Web Free; a school without terms is never touched.
+Terms of one school never overlap. `GstRules`: CGST + SGST when the school's state equals ours, else IGST (half-up
+to the paisa); invoice numbers `<prefix>/26-27/0001`, gap-free per April-March year, at most 16 characters, dated in
+order; GSTIN check character verified. Invoices and their lines cannot be changed or deleted (triggers, DELETE
+revoked), only cancelled with a reason when unpaid; payments only voided; a period of a term is invoiced once.
+Invoices need our details (legal name, GSTIN, state, address, SAC) filled in `/billing` first.
+**Issued invoices are permanent and staging holds the real ones: the check issues invoices only with
+`BILLING_LOCAL=1` on a throwaway database.**
+Not in billing yet: credit notes, e-invoicing (IRN/QR, needed above ₹5 crore turnover), emailing invoices, online
+payment, automatic renewal reminders by email, custom domain set-up from the form.
+
 ### Front door & engagement
 
 | ID | Module | Package | Flyway | Studio | Public site / portal | Staging check (`e2e/`) |

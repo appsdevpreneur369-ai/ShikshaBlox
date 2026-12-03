@@ -1603,6 +1603,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/v1/billing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** This school's subscription and invoices */
+        get: operations["myBilling"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/v1/billing/invoices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of this school's invoices */
+        get: operations["myInvoice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/v1/certificates": {
         parameters: {
             query?: never;
@@ -12862,6 +12896,263 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/v1/billing/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tax invoices, newest first */
+        get: operations["listTaxInvoices"];
+        put?: never;
+        /** Issue a GST tax invoice */
+        post: operations["issueTaxInvoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/invoices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One tax invoice */
+        get: operations["getTaxInvoice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/invoices/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel an unpaid invoice */
+        post: operations["cancelTaxInvoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/invoices/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record a payment received */
+        post: operations["recordBillingPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/onboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Onboard a school: details, plan and term */
+        post: operations["onboardSchool"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/payments/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Void a payment recorded in error */
+        post: operations["voidBillingPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/schools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Schools with plan, term and dues */
+        get: operations["billingSchools"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/schools/{organizationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One school's billing */
+        get: operations["billingSchool"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/schools/{organizationId}/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save a school's billing details */
+        put: operations["saveBillingAccount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/schools/{organizationId}/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a plan term (new or renewal) */
+        post: operations["addSubscription"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/seller": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Our details as they appear on invoices */
+        get: operations["getBillingSeller"];
+        /** Save our invoice details */
+        put: operations["saveBillingSeller"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/states": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GST state codes */
+        get: operations["billingStates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/subscriptions/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a term with no invoice */
+        post: operations["cancelSubscription"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/subscriptions/{id}/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change a term's end date or notes */
+        post: operations["changeSubscription"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/v1/billing/subscriptions/{id}/draft-invoice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Proposed lines for the next unbilled period */
+        get: operations["draftInvoice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/v1/organizations": {
         parameters: {
             query?: never;
@@ -15610,6 +15901,28 @@ export interface components {
             positivePoints?: number;
             /** Format: uuid */
             studentId?: string;
+        };
+        "BillingController.ChangeTermRequest": {
+            /** Format: date */
+            endsOn?: string;
+            notes?: string;
+        };
+        "BillingController.OnboardRequest": {
+            account?: components["schemas"]["SubscriptionService.AccountInput"];
+            newName?: string;
+            newSlug?: string;
+            /** Format: uuid */
+            organizationId?: string;
+            subscription?: components["schemas"]["SubscriptionService.SubscriptionInput"];
+        };
+        "BillingController.ReasonRequest": {
+            reason?: string;
+        };
+        "BillingController.SchoolDetail": {
+            account?: components["schemas"]["SubscriptionService.Account"];
+            invoices?: components["schemas"]["InvoiceService.Invoice"][];
+            school?: components["schemas"]["SubscriptionService.School"];
+            subscriptions?: components["schemas"]["SubscriptionService.Subscription"][];
         };
         "BroadcastService.Broadcast": {
             ackRequired?: boolean;
@@ -19148,6 +19461,157 @@ export interface components {
             doneOn?: string;
             note?: string;
         };
+        "InvoiceService.Draft": {
+            lines?: components["schemas"]["InvoiceService.LineInput"][];
+            message?: string;
+            /** Format: uuid */
+            subscriptionId?: string;
+        };
+        "InvoiceService.Invoice": {
+            /** Format: int64 */
+            balancePaise?: number;
+            buyer?: {
+                [key: string]: unknown;
+            };
+            cancelReason?: string;
+            /** Format: int64 */
+            cgstPaise?: number;
+            /** Format: date */
+            dueOn?: string;
+            financialYear?: string;
+            /** Format: int32 */
+            gstRateBp?: number;
+            /** Format: uuid */
+            id?: string;
+            /** Format: int64 */
+            igstPaise?: number;
+            intraState?: boolean;
+            invoiceNo?: string;
+            /** Format: date */
+            issuedOn?: string;
+            lines?: components["schemas"]["InvoiceService.Line"][];
+            notes?: string;
+            /** Format: uuid */
+            organizationId?: string;
+            payments?: components["schemas"]["InvoiceService.Payment"][];
+            placeOfSupply?: string;
+            placeOfSupplyName?: string;
+            /** Format: int64 */
+            receivedPaise?: number;
+            seller?: {
+                [key: string]: unknown;
+            };
+            /** Format: int64 */
+            sgstPaise?: number;
+            status?: string;
+            /** Format: uuid */
+            subscriptionId?: string;
+            /** Format: int64 */
+            taxablePaise?: number;
+            totalInWords?: string;
+            /** Format: int64 */
+            totalPaise?: number;
+        };
+        "InvoiceService.InvoiceInput": {
+            /** Format: date */
+            dueOn?: string;
+            /** Format: date */
+            issuedOn?: string;
+            lines?: components["schemas"]["InvoiceService.LineInput"][];
+            notes?: string;
+            /** Format: uuid */
+            organizationId?: string;
+            /** Format: uuid */
+            requestId?: string;
+            /** Format: uuid */
+            subscriptionId?: string;
+        };
+        "InvoiceService.Line": {
+            description?: string;
+            /** Format: int32 */
+            lineNo?: number;
+            /** Format: date */
+            periodFrom?: string;
+            /** Format: date */
+            periodTo?: string;
+            planPeriod?: boolean;
+            sacCode?: string;
+            /** Format: int64 */
+            taxablePaise?: number;
+        };
+        "InvoiceService.LineInput": {
+            description?: string;
+            /** Format: date */
+            periodFrom?: string;
+            /** Format: date */
+            periodTo?: string;
+            planPeriod?: boolean;
+            sacCode?: string;
+            /** Format: int64 */
+            taxablePaise?: number;
+        };
+        "InvoiceService.Payment": {
+            /** Format: int64 */
+            amountPaise?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: uuid */
+            id?: string;
+            method?: string;
+            /** Format: date */
+            receivedOn?: string;
+            reference?: string;
+            status?: string;
+            /** Format: int64 */
+            tdsPaise?: number;
+            voidReason?: string;
+        };
+        "InvoiceService.PaymentInput": {
+            /** Format: int64 */
+            amountPaise?: number;
+            method?: string;
+            /** Format: date */
+            receivedOn?: string;
+            reference?: string;
+            /** Format: uuid */
+            requestId?: string;
+            /** Format: int64 */
+            tdsPaise?: number;
+        };
+        "InvoiceService.Seller": {
+            address?: string;
+            bankDetails?: string;
+            email?: string;
+            /** Format: int32 */
+            gstRateBp?: number;
+            gstin?: string;
+            invoicePrefix?: string;
+            legalName?: string;
+            missing?: string[];
+            pan?: string;
+            paymentTerms?: string;
+            phone?: string;
+            sacCode?: string;
+            stateCode?: string;
+            stateName?: string;
+            tradeName?: string;
+        };
+        "InvoiceService.SellerInput": {
+            address?: string;
+            bankDetails?: string;
+            email?: string;
+            /** Format: int32 */
+            gstRateBp?: number;
+            gstin?: string;
+            invoicePrefix?: string;
+            legalName?: string;
+            pan?: string;
+            paymentTerms?: string;
+            phone?: string;
+            sacCode?: string;
+            stateCode?: string;
+            tradeName?: string;
+        };
         "ItController.Answer": {
             reply?: string;
             status?: string;
@@ -21539,6 +22003,11 @@ export interface components {
             state?: string;
             type?: string;
         };
+        "SchoolBillingController.MyBilling": {
+            account?: components["schemas"]["SubscriptionService.Account"];
+            invoices?: components["schemas"]["InvoiceService.Invoice"][];
+            subscriptions?: components["schemas"]["SubscriptionService.Subscription"][];
+        };
         "SeatService.BillLine": {
             /** Format: int64 */
             amountPaise?: number;
@@ -22433,6 +22902,89 @@ export interface components {
             variantId?: string;
         };
         StreamingResponseBody: unknown;
+        "SubscriptionService.Account": {
+            address?: string;
+            contactEmail?: string;
+            contactName?: string;
+            contactPhone?: string;
+            gstin?: string;
+            legalName?: string;
+            notes?: string;
+            /** Format: uuid */
+            organizationId?: string;
+            pincode?: string;
+            stateCode?: string;
+            stateName?: string;
+        };
+        "SubscriptionService.AccountInput": {
+            address?: string;
+            contactEmail?: string;
+            contactName?: string;
+            contactPhone?: string;
+            gstin?: string;
+            legalName?: string;
+            notes?: string;
+            pincode?: string;
+            stateCode?: string;
+        };
+        "SubscriptionService.School": {
+            current?: components["schemas"]["SubscriptionService.Subscription"];
+            hasAccount?: boolean;
+            name?: string;
+            next?: components["schemas"]["SubscriptionService.Subscription"];
+            /** Format: uuid */
+            organizationId?: string;
+            /** Format: int64 */
+            outstandingPaise?: number;
+            plan?: string;
+            slug?: string;
+            status?: string;
+        };
+        "SubscriptionService.Subscription": {
+            billingCycle?: string;
+            cancelReason?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: int64 */
+            daysLeft?: number;
+            discountNote?: string;
+            /** Format: date */
+            endsOn?: string;
+            /** Format: uuid */
+            id?: string;
+            /** Format: int64 */
+            listPricePaise?: number;
+            notes?: string;
+            /** Format: int64 */
+            onboardingFeePaise?: number;
+            /** Format: uuid */
+            organizationId?: string;
+            planCode?: string;
+            planName?: string;
+            /** Format: int64 */
+            pricePaise?: number;
+            /** Format: date */
+            startsOn?: string;
+            /** @enum {string} */
+            state?: "UPCOMING" | "ACTIVE" | "ENDING_SOON" | "GRACE" | "ENDED" | "CANCELLED";
+            status?: string;
+        };
+        "SubscriptionService.SubscriptionInput": {
+            billingCycle?: string;
+            discountNote?: string;
+            /** Format: date */
+            endsOn?: string;
+            /** Format: int64 */
+            listPricePaise?: number;
+            notes?: string;
+            /** Format: int64 */
+            onboardingFeePaise?: number;
+            planCode?: string;
+            /** Format: int64 */
+            pricePaise?: number;
+            /** Format: date */
+            startsOn?: string;
+        };
         "SupportController.Decision": {
             accept?: boolean;
             reply?: string;
@@ -25915,6 +26467,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BehaviourService.StudentRecord"];
+                };
+            };
+        };
+    };
+    myBilling: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBillingController.MyBilling"];
+                };
+            };
+        };
+    };
+    myInvoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Invoice"];
                 };
             };
         };
@@ -44663,6 +45257,410 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuthController.TokenPair"];
+                };
+            };
+        };
+    };
+    listTaxInvoices: {
+        parameters: {
+            query?: {
+                organizationId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Invoice"][];
+                };
+            };
+        };
+    };
+    issueTaxInvoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceService.InvoiceInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Invoice"];
+                };
+            };
+        };
+    };
+    getTaxInvoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Invoice"];
+                };
+            };
+        };
+    };
+    cancelTaxInvoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillingController.ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Invoice"];
+                };
+            };
+        };
+    };
+    recordBillingPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceService.PaymentInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Invoice"];
+                };
+            };
+        };
+    };
+    onboardSchool: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillingController.OnboardRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionService.School"];
+                };
+            };
+        };
+    };
+    voidBillingPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillingController.ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Invoice"];
+                };
+            };
+        };
+    };
+    billingSchools: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionService.School"][];
+                };
+            };
+        };
+    };
+    billingSchool: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingController.SchoolDetail"];
+                };
+            };
+        };
+    };
+    saveBillingAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscriptionService.AccountInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionService.Account"];
+                };
+            };
+        };
+    };
+    addSubscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscriptionService.SubscriptionInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionService.Subscription"];
+                };
+            };
+        };
+    };
+    getBillingSeller: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Seller"];
+                };
+            };
+        };
+    };
+    saveBillingSeller: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceService.SellerInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Seller"];
+                };
+            };
+        };
+    };
+    billingStates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    cancelSubscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillingController.ReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionService.Subscription"];
+                };
+            };
+        };
+    };
+    changeSubscription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillingController.ChangeTermRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionService.Subscription"];
+                };
+            };
+        };
+    };
+    draftInvoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceService.Draft"];
                 };
             };
         };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { CheckCircle2, Sparkles } from "lucide-react";
 import { api, currentUser } from "@/lib/session";
+import { SubscriptionPanel } from "./subscription-panel";
 
 export const metadata: Metadata = { title: "Plan & usage" };
 
@@ -348,6 +349,8 @@ export default async function PlanPage() {
           </p>
         ) : null}
       </section>
+
+      {(session.me.permissions ?? []).includes("school:manage") ? <SubscriptionPanel /> : null}
 
       <section
         aria-labelledby="usage-heading"

@@ -37,6 +37,17 @@ All 46 module checks passed on the development machine on 2026-12-01. That is no
 - [ ] Moriah's website: redeploy it when you are happy for it to change. Until then its public forms behave as before.
 - [ ] shikshablox.com: same. Before that release the address setting for Firebase Hosting must be checked.
 
+## Platform billing (onboarding form, plan dates, GST invoices), built 2026-12-03
+
+Branch `feat/platform-billing` (on top of `feat/m37-counselling`). Passed on the development machine; not on staging.
+
+- [ ] Give Claude: your GSTIN and registered state, the SAC code your CA wants, whether Moriah gets the founding
+      price (₹5,999 for year 1), and Moriah's GSTIN if it has one.
+- [ ] After it is deployed: Studio > Schools & billing > Our invoice details: fill them in.
+- [ ] Onboard Moriah: Schools & billing > Moriah > Onboard (Web Pro, start and end date, price).
+- [ ] Issue the first invoice from Moriah's term, open Print / PDF and check it with your CA before sending it.
+      An issued invoice can only be cancelled, never deleted, and its number stays used.
+
 ## Status at a glance
 
 | # | Module | Branch | Automated staging check | Your walkthrough | Merged to `main` |

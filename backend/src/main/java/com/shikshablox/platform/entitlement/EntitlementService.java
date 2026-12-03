@@ -216,6 +216,18 @@ public class EntitlementService {
     return module("WEBSITE").map(Entitlement::planCode);
   }
 
+  /** The plan a given school is on (platform operation; not inside a transaction). */
+  public Optional<String> planOf(UUID organizationId) {
+    return TenantContext.callAsSystem(
+        "plan of a school",
+        () ->
+            jdbc.sql(
+                    "select plan_code from entitlement where organization_id = ? and module_code = 'WEBSITE'")
+                .param(organizationId)
+                .query(String.class)
+                .optional());
+  }
+
   public boolean hasModule(String module) {
     return module(module).isPresent();
   }

@@ -3813,6 +3813,59 @@
         "tags" : [ "Behaviour and pastoral care" ]
       }
     },
+    "/api/admin/v1/billing" : {
+      "get" : {
+        "operationId" : "myBilling",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SchoolBillingController.MyBilling"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "This school's subscription and invoices",
+        "tags" : [ "Plan & entitlements" ]
+      }
+    },
+    "/api/admin/v1/billing/invoices/{id}" : {
+      "get" : {
+        "operationId" : "myInvoice",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Invoice"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "One of this school's invoices",
+        "tags" : [ "Plan & entitlements" ]
+      }
+    },
     "/api/admin/v1/certificates" : {
       "get" : {
         "operationId" : "certificateRegister",
@@ -31084,6 +31137,584 @@
         "tags" : [ "Auth" ]
       }
     },
+    "/api/platform/v1/billing/invoices" : {
+      "get" : {
+        "operationId" : "listTaxInvoices",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "organizationId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/InvoiceService.Invoice"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Tax invoices, newest first",
+        "tags" : [ "Platform billing" ]
+      },
+      "post" : {
+        "operationId" : "issueTaxInvoice",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/InvoiceService.InvoiceInput"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Invoice"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Issue a GST tax invoice",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/invoices/{id}" : {
+      "get" : {
+        "operationId" : "getTaxInvoice",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Invoice"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "One tax invoice",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/invoices/{id}/cancel" : {
+      "post" : {
+        "operationId" : "cancelTaxInvoice",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BillingController.ReasonRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Invoice"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Cancel an unpaid invoice",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/invoices/{id}/payments" : {
+      "post" : {
+        "operationId" : "recordBillingPayment",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/InvoiceService.PaymentInput"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Invoice"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Record a payment received",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/onboard" : {
+      "post" : {
+        "operationId" : "onboardSchool",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BillingController.OnboardRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SubscriptionService.School"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Onboard a school: details, plan and term",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/payments/{id}/void" : {
+      "post" : {
+        "operationId" : "voidBillingPayment",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BillingController.ReasonRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Invoice"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Void a payment recorded in error",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/schools" : {
+      "get" : {
+        "operationId" : "billingSchools",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SubscriptionService.School"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Schools with plan, term and dues",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/schools/{organizationId}" : {
+      "get" : {
+        "operationId" : "billingSchool",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "organizationId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BillingController.SchoolDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "One school's billing",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/schools/{organizationId}/account" : {
+      "put" : {
+        "operationId" : "saveBillingAccount",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "organizationId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SubscriptionService.AccountInput"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SubscriptionService.Account"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Save a school's billing details",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/schools/{organizationId}/subscriptions" : {
+      "post" : {
+        "operationId" : "addSubscription",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "organizationId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SubscriptionService.SubscriptionInput"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SubscriptionService.Subscription"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Add a plan term (new or renewal)",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/seller" : {
+      "get" : {
+        "operationId" : "getBillingSeller",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Seller"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Our details as they appear on invoices",
+        "tags" : [ "Platform billing" ]
+      },
+      "put" : {
+        "operationId" : "saveBillingSeller",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/InvoiceService.SellerInput"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Seller"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Save our invoice details",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/states" : {
+      "get" : {
+        "operationId" : "billingStates",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "GST state codes",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/subscriptions/{id}/cancel" : {
+      "post" : {
+        "operationId" : "cancelSubscription",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BillingController.ReasonRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SubscriptionService.Subscription"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Cancel a term with no invoice",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/subscriptions/{id}/change" : {
+      "post" : {
+        "operationId" : "changeSubscription",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BillingController.ChangeTermRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SubscriptionService.Subscription"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Change a term's end date or notes",
+        "tags" : [ "Platform billing" ]
+      }
+    },
+    "/api/platform/v1/billing/subscriptions/{id}/draft-invoice" : {
+      "get" : {
+        "operationId" : "draftInvoice",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/InvoiceService.Draft"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "bearer" : [ ]
+        } ],
+        "summary" : "Proposed lines for the next unbilled period",
+        "tags" : [ "Platform billing" ]
+      }
+    },
     "/api/platform/v1/organizations" : {
       "get" : {
         "operationId" : "listOrganizations",
@@ -38166,6 +38797,70 @@
           "studentId" : {
             "type" : "string",
             "format" : "uuid"
+          }
+        }
+      },
+      "BillingController.ChangeTermRequest" : {
+        "type" : "object",
+        "properties" : {
+          "endsOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "notes" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BillingController.OnboardRequest" : {
+        "type" : "object",
+        "properties" : {
+          "account" : {
+            "$ref" : "#/components/schemas/SubscriptionService.AccountInput"
+          },
+          "newName" : {
+            "type" : "string"
+          },
+          "newSlug" : {
+            "type" : "string"
+          },
+          "organizationId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "subscription" : {
+            "$ref" : "#/components/schemas/SubscriptionService.SubscriptionInput"
+          }
+        }
+      },
+      "BillingController.ReasonRequest" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BillingController.SchoolDetail" : {
+        "type" : "object",
+        "properties" : {
+          "account" : {
+            "$ref" : "#/components/schemas/SubscriptionService.Account"
+          },
+          "invoices" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InvoiceService.Invoice"
+            }
+          },
+          "school" : {
+            "$ref" : "#/components/schemas/SubscriptionService.School"
+          },
+          "subscriptions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SubscriptionService.Subscription"
+            }
           }
         }
       },
@@ -47505,6 +48200,381 @@
           }
         }
       },
+      "InvoiceService.Draft" : {
+        "type" : "object",
+        "properties" : {
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InvoiceService.LineInput"
+            }
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "subscriptionId" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }
+      },
+      "InvoiceService.Invoice" : {
+        "type" : "object",
+        "properties" : {
+          "balancePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "buyer" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "cancelReason" : {
+            "type" : "string"
+          },
+          "cgstPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "dueOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "financialYear" : {
+            "type" : "string"
+          },
+          "gstRateBp" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "igstPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "intraState" : {
+            "type" : "boolean"
+          },
+          "invoiceNo" : {
+            "type" : "string"
+          },
+          "issuedOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InvoiceService.Line"
+            }
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "organizationId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "payments" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InvoiceService.Payment"
+            }
+          },
+          "placeOfSupply" : {
+            "type" : "string"
+          },
+          "placeOfSupplyName" : {
+            "type" : "string"
+          },
+          "receivedPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "seller" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "sgstPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "subscriptionId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "taxablePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalInWords" : {
+            "type" : "string"
+          },
+          "totalPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "InvoiceService.InvoiceInput" : {
+        "type" : "object",
+        "properties" : {
+          "dueOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "issuedOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "lines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InvoiceService.LineInput"
+            }
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "organizationId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "requestId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "subscriptionId" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }
+      },
+      "InvoiceService.Line" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "lineNo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "periodFrom" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "periodTo" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "planPeriod" : {
+            "type" : "boolean"
+          },
+          "sacCode" : {
+            "type" : "string"
+          },
+          "taxablePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "InvoiceService.LineInput" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "periodFrom" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "periodTo" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "planPeriod" : {
+            "type" : "boolean"
+          },
+          "sacCode" : {
+            "type" : "string"
+          },
+          "taxablePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "InvoiceService.Payment" : {
+        "type" : "object",
+        "properties" : {
+          "amountPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "receivedOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "reference" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "tdsPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "voidReason" : {
+            "type" : "string"
+          }
+        }
+      },
+      "InvoiceService.PaymentInput" : {
+        "type" : "object",
+        "properties" : {
+          "amountPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "receivedOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "reference" : {
+            "type" : "string"
+          },
+          "requestId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "tdsPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "InvoiceService.Seller" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "bankDetails" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "gstRateBp" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "gstin" : {
+            "type" : "string"
+          },
+          "invoicePrefix" : {
+            "type" : "string"
+          },
+          "legalName" : {
+            "type" : "string"
+          },
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "pan" : {
+            "type" : "string"
+          },
+          "paymentTerms" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "sacCode" : {
+            "type" : "string"
+          },
+          "stateCode" : {
+            "type" : "string"
+          },
+          "stateName" : {
+            "type" : "string"
+          },
+          "tradeName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "InvoiceService.SellerInput" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "bankDetails" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "gstRateBp" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "gstin" : {
+            "type" : "string"
+          },
+          "invoicePrefix" : {
+            "type" : "string"
+          },
+          "legalName" : {
+            "type" : "string"
+          },
+          "pan" : {
+            "type" : "string"
+          },
+          "paymentTerms" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "sacCode" : {
+            "type" : "string"
+          },
+          "stateCode" : {
+            "type" : "string"
+          },
+          "tradeName" : {
+            "type" : "string"
+          }
+        }
+      },
       "ItController.Answer" : {
         "type" : "object",
         "properties" : {
@@ -53825,6 +54895,26 @@
           }
         }
       },
+      "SchoolBillingController.MyBilling" : {
+        "type" : "object",
+        "properties" : {
+          "account" : {
+            "$ref" : "#/components/schemas/SubscriptionService.Account"
+          },
+          "invoices" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InvoiceService.Invoice"
+            }
+          },
+          "subscriptions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SubscriptionService.Subscription"
+            }
+          }
+        }
+      },
       "SeatService.BillLine" : {
         "type" : "object",
         "properties" : {
@@ -56176,6 +57266,214 @@
         }
       },
       "StreamingResponseBody" : { },
+      "SubscriptionService.Account" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
+            "type" : "string"
+          },
+          "gstin" : {
+            "type" : "string"
+          },
+          "legalName" : {
+            "type" : "string"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "organizationId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "pincode" : {
+            "type" : "string"
+          },
+          "stateCode" : {
+            "type" : "string"
+          },
+          "stateName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SubscriptionService.AccountInput" : {
+        "type" : "object",
+        "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
+            "type" : "string"
+          },
+          "gstin" : {
+            "type" : "string"
+          },
+          "legalName" : {
+            "type" : "string"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "pincode" : {
+            "type" : "string"
+          },
+          "stateCode" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SubscriptionService.School" : {
+        "type" : "object",
+        "properties" : {
+          "current" : {
+            "$ref" : "#/components/schemas/SubscriptionService.Subscription"
+          },
+          "hasAccount" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "next" : {
+            "$ref" : "#/components/schemas/SubscriptionService.Subscription"
+          },
+          "organizationId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "outstandingPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "plan" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SubscriptionService.Subscription" : {
+        "type" : "object",
+        "properties" : {
+          "billingCycle" : {
+            "type" : "string"
+          },
+          "cancelReason" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "daysLeft" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "discountNote" : {
+            "type" : "string"
+          },
+          "endsOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "listPricePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "onboardingFeePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "organizationId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "planCode" : {
+            "type" : "string"
+          },
+          "planName" : {
+            "type" : "string"
+          },
+          "pricePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startsOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "UPCOMING", "ACTIVE", "ENDING_SOON", "GRACE", "ENDED", "CANCELLED" ]
+          },
+          "status" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SubscriptionService.SubscriptionInput" : {
+        "type" : "object",
+        "properties" : {
+          "billingCycle" : {
+            "type" : "string"
+          },
+          "discountNote" : {
+            "type" : "string"
+          },
+          "endsOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "listPricePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "onboardingFeePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "planCode" : {
+            "type" : "string"
+          },
+          "pricePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startsOn" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
       "SupportController.Decision" : {
         "type" : "object",
         "properties" : {

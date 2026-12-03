@@ -6,8 +6,9 @@ import { StudioNav, type NavItem } from "@/components/studio-nav";
 import { logout } from "../login/actions";
 import { ToastProvider } from "@/components/kit";
 
-function navItems(permissions: string[], hasSchool: boolean): NavItem[] {
+function navItems(permissions: string[], hasSchool: boolean, platformAdmin: boolean): NavItem[] {
   const items: NavItem[] = [{ href: "/dashboard", label: "Dashboard" }];
+  if (platformAdmin) items.push({ href: "/billing", label: "Schools & billing" });
   if (hasSchool) {
     items.push({ href: "/pages", label: "Pages" });
     items.push({ href: "/content", label: "Content" });
@@ -184,7 +185,13 @@ export default async function StudioLayout({ children }: { children: ReactNode }
           </div>
         </div>
       </header>
-      <StudioNav items={navItems(me.permissions ?? [], Boolean(me.activeOrganization))} />
+      <StudioNav
+        items={navItems(
+          me.permissions ?? [],
+          Boolean(me.activeOrganization),
+          Boolean(me.platformAdmin),
+        )}
+      />
       <main className="mx-auto max-w-6xl px-4 py-8">
         <ToastProvider>{children}</ToastProvider>
       </main>
