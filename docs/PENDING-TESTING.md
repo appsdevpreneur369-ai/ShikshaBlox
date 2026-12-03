@@ -39,7 +39,7 @@ All 46 module checks passed on the development machine on 2026-12-01. That is no
 
 ## Platform billing (onboarding form, plan dates, GST invoices), built 2026-12-03
 
-Branch `feat/platform-billing` (on top of `feat/m37-counselling`). Passed on the development machine; not on staging.
+Branch `feat/platform-billing` (on top of `feat/m37-counselling`). Passed on the development machine. On staging since v64 (API and Studio, 2026-12-03); the database change was applied there.
 
 - [ ] Give Claude: your GSTIN and registered state, the SAC code your CA wants, whether Moriah gets the founding
       price (₹5,999 for year 1), and Moriah's GSTIN if it has one.

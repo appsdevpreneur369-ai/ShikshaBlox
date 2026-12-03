@@ -84,7 +84,7 @@ Depth built: small and medium school. International depth is not started.
 Tenancy + RLS, identity/auth/MFA, entitlements, config hierarchy, audit log, media/storage, consent,
 email notification (no SMTP on staging).
 
-**Platform billing** (branch `feat/platform-billing`, on top of `feat/m37-counselling`; not on staging yet): package
+**Platform billing** (branch `feat/platform-billing`, on top of `feat/m37-counselling`; on staging since v64, 2026-12-03): package
 `platform/billing`, `V2026_12_03_0052`, Studio `/billing` ("Schools & billing", platform admins only),
 `/print/tax-invoice`, a "Subscription" panel on `/plan` for school admins, check `billing-check.mjs`. Platform API
 `/api/platform/v1/billing/*` (`platform:manage`); the Studio bridge maps `platform/...` to it. School read API
@@ -128,7 +128,7 @@ payment, automatic renewal reminders by email, custom domain set-up from the for
 | M31 | Early years | `earlyyears` | 0020 | Early years | "Today at school" | `early-years-check.mjs` |
 | M45 | External exam entries (Standard/Global) | `externalexams` | 0021 | Board entries | "Board & external exams" | `external-exams-check.mjs` |
 
-Latest merged staging release: v50 (M06), staging check passed on 2026-11-30. Latest staging deployment: v63 (all 46
+Latest merged staging release: v50 (M06), staging check passed on 2026-11-30. Latest staging deployment: v64 (platform billing on top of v63: all 46
 modules, from `feat/m37-counselling`, not merged).
 
 ### Finance & administration
