@@ -36,6 +36,12 @@ All 46 module checks passed on the development machine on 2026-12-01. That is no
       the merge.
 - [ ] Moriah's website: redeploy it when you are happy for it to change. Until then its public forms behave as before.
 - [ ] shikshablox.com: same. Before that release the address setting for Firebase Hosting must be checked.
+- [ ] Separate production database for live schools, when you want it (added 2026-12-04). Moriah School is live on
+      https://moriaheducation.in, but it still runs on the staging API and the staging database `sb-staging-pg`, as
+      does the demo form on shikshablox.com. Until a production stack exists: never delete `sb-staging-pg`, and remember
+      that every staging API deploy (and any staging test data) also touches Moriah's live site. A production
+      database and API would add a monthly bill (Cloud SQL), so tell us when to set it up; Moriah's data would then be
+      moved across and its website pointed at the new API.
 
 ## Platform billing (onboarding form, plan dates, GST invoices), built 2026-12-03
 
