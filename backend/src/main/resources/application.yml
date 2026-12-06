@@ -106,6 +106,12 @@ shikshablox:
     # Per-school public site URLs where schools have no platform subdomain yet (staging), e.g.
     # "moriah=https://moriah.example.run.app,greenfield=https://...". Used for message links.
     public-urls: ${SITE_PUBLIC_URLS:}
+  jobs:
+    # false on Cloud Run with CPU only during requests: Cloud Scheduler calls POST /internal/jobs/tick instead.
+    in-process: ${SB_JOBS_IN_PROCESS:true}
+    # Google ID token the tick must carry: audience (the API URL) and the scheduler's service account.
+    oidc-audience: ${SB_JOBS_OIDC_AUDIENCE:}
+    oidc-email: ${SB_JOBS_OIDC_EMAIL:}
   mail:
     from: ${MAIL_FROM:ShikshaBlox <no-reply@shikshablox.localhost>}
   seed:

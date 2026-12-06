@@ -1,0 +1,4 @@
+# Cloud Build uploads: same exclusions as .dockerignore
+.gcloudignore
+target/
+.idea/

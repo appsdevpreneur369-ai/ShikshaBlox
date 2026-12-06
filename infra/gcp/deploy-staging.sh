@@ -38,11 +38,16 @@ PROXY_SECRET=${PROXY_SECRET:-site-revalidate-secret}
 UNSIGNED_HOSTS=${UNSIGNED_HOSTS-$SITE_HOST,$MORIAH_DOMAIN,sb-sales.shikshablox.app}
 
 # API: one instance and a small pool fit the db-f1-micro connection limit (~25).
+# Cost (2026-12-06): CPU only during requests, no always-on instance (was ~Rs 4,600/month with
+# --no-cpu-throttling --min-instances 1). So the @Scheduled jobs run from Cloud Scheduler: job
+# "sb-jobs-tick" calls POST /internal/jobs/tick every minute with a Google ID token for $SCHED_SA,
+# which also keeps the instance warm. One-time setup: infra/gcp/setup-job-tick.sh.
+SCHED_SA="sb-scheduler@$P.iam.gserviceaccount.com"
 if want api; then
   echo "== API"
   gcloud run deploy shikshablox-api --project "$P" --region "$R" --image "$IMG/api:$TAG" \
     --service-account "$API_SA" --allow-unauthenticated --port 8080 \
-    --cpu 1 --memory 1Gi --min-instances 1 --max-instances 1 --no-cpu-throttling \
+    --cpu 1 --memory 1Gi --min-instances 0 --max-instances 1 --cpu-throttling \
     --add-cloudsql-instances "$SQL" \
     --set-env-vars "^@^SPRING_PROFILES_ACTIVE=staging,docker@DB_URL=$JDBC@DB_APP_USER=sb_app@DB_OWNER_USER=sb_owner@DB_POOL_SIZE=4\
 @STORAGE_PROVIDER=gcs@S3_PUBLIC_BUCKET=sb-stg-$N-public@S3_PRIVATE_BUCKET=sb-stg-$N-private\
@@ -50,17 +55,21 @@ if want api; then
 @SITE_REVALIDATE_URL=$SITE_URL/api/revalidate@ADMIN_BASE_URL=$ADMIN_URL\
 @SEED_ENABLED=true@SEED_EXTRA_DOMAINS=moriah=$SITE_HOST,moriah=$MORIAH_DOMAIN,greenfield=$DEMO_HOST@SB_BASE_DOMAIN=shikshablox.app\
 @SITE_PUBLIC_URLS=moriah=$MORIAH_URL,greenfield=$DEMO_URL\
-@SB_UNSIGNED_CLIENT_IP_HOSTS=$UNSIGNED_HOSTS" \
+@SB_UNSIGNED_CLIENT_IP_HOSTS=$UNSIGNED_HOSTS\
+@SB_JOBS_IN_PROCESS=false@SB_JOBS_OIDC_AUDIENCE=$API_URL@SB_JOBS_OIDC_EMAIL=$SCHED_SA" \
     --set-secrets "DB_APP_PASSWORD=db-app-password:latest,DB_OWNER_PASSWORD=db-owner-password:latest,JWT_SECRET=jwt-secret:latest,SB_DATA_KEY=sb-data-key:latest,SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SEED_PASSWORD=seed-password:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest" \
     --timeout 300 \
     --quiet
 fi
 
+# Moriah and Studio scale to zero when idle (min 1 cost ~Rs 1,150/month each, 2026-12-06).
+# Cloud Scheduler job "sb-moriah-warm" opens Moriah's home page every 10 minutes so visitors rarely
+# meet a cold start; idle time between requests is not billed.
 if want site; then
   echo "== Site (Moriah)"
   gcloud run deploy moriah --project "$P" --region "$R" --image "$IMG/site:$TAG" \
     --service-account "$WEB_SA" --allow-unauthenticated --port 3000 \
-    --cpu 1 --memory 1Gi --min-instances 1 --max-instances 3 \
+    --cpu 1 --memory 1Gi --min-instances 0 --max-instances 3 \
     --set-env-vars "API_INTERNAL_URL=$API_URL,SB_BASE_DOMAIN=shikshablox.app,SB_SITE_PROTOCOL=https" \
     --set-secrets "SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest" \
     --quiet
@@ -77,7 +86,7 @@ if want studio; then
   echo "== Studio"
   gcloud run deploy shikshablox-studio --project "$P" --region "$R" --image "$IMG/admin:$TAG" \
     --service-account "$WEB_SA" --allow-unauthenticated --port 3000 \
-    --cpu 1 --memory 1Gi --min-instances 1 --max-instances 3 \
+    --cpu 1 --memory 1Gi --min-instances 0 --max-instances 3 \
     --set-env-vars "^@^API_INTERNAL_URL=$API_URL@SB_BASE_DOMAIN=shikshablox.app@SB_SITE_URLS=moriah=$MORIAH_URL,greenfield=$DEMO_URL" \
     --set-secrets "SB_PROXY_SECRET=$PROXY_SECRET:latest" \
     --quiet

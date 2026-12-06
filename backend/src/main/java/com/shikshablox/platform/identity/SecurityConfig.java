@@ -33,6 +33,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.InvalidBearerTokenException;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
@@ -53,6 +55,16 @@ class SecurityConfig {
     return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();
   }
 
+  /** Must equal {@code JobTickController.PATH}. */
+  static final String JOBS_TICK_PATH = "/internal/jobs/tick";
+
+  /** The job tick carries a Google ID token, not one of ours: keep it away from our decoder. */
+  private static BearerTokenResolver bearerTokenResolver() {
+    DefaultBearerTokenResolver standard = new DefaultBearerTokenResolver();
+    return request ->
+        JOBS_TICK_PATH.equals(request.getRequestURI()) ? null : standard.resolve(request);
+  }
+
   @Bean
   SecurityFilterChain securityFilterChain(
       HttpSecurity http, TokenService tokens, UserRepository users) throws Exception {
@@ -67,9 +79,10 @@ class SecurityConfig {
                     csp -> csp.policyDirectives("default-src 'none'; frame-ancestors 'none'"))
                 .referrerPolicy(r -> r.policy(ReferrerPolicy.NO_REFERRER)))
         .oauth2ResourceServer(o ->
-            o.jwt(j ->
-                j.decoder(tokens.accessTokenDecoder())
-                    .jwtAuthenticationConverter(new PermissionConverter(users))))
+            o.bearerTokenResolver(bearerTokenResolver())
+                .jwt(j ->
+                    j.decoder(tokens.accessTokenDecoder())
+                        .jwtAuthenticationConverter(new PermissionConverter(users))))
         .addFilterAfter(new TenantContextFilter(), BearerTokenAuthenticationFilter.class)
         .authorizeHttpRequests(auth ->
             auth.requestMatchers(EndpointRequest.to(HealthEndpoint.class, InfoEndpoint.class))
@@ -79,6 +92,10 @@ class SecurityConfig {
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
                 .permitAll()
                 .requestMatchers("/api/public/**")
+                .permitAll()
+                // Cloud Scheduler job tick: the controller checks the caller's Google ID token
+                // itself.
+                .requestMatchers(HttpMethod.POST, JOBS_TICK_PATH)
                 .permitAll()
                 .requestMatchers(
                     HttpMethod.POST,

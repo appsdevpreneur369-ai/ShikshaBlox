@@ -34795,6 +34795,33 @@
         "summary" : "Liveness check for clients",
         "tags" : [ "System" ]
       }
+    },
+    "/internal/jobs/tick" : {
+      "post" : {
+        "operationId" : "tick",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "Authorization",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : { }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "job-tick-controller" ]
+      }
     }
   },
   "components" : {
