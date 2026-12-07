@@ -43,6 +43,16 @@ UNSIGNED_HOSTS=${UNSIGNED_HOSTS-$SITE_HOST,$MORIAH_DOMAIN,sb-sales.shikshablox.a
 # "sb-jobs-tick" calls POST /internal/jobs/tick every minute with a Google ID token for $SCHED_SA,
 # which also keeps the instance warm. One-time setup: infra/gcp/setup-job-tick.sh.
 SCHED_SA="sb-scheduler@$P.iam.gserviceaccount.com"
+# Outgoing email: Gmail SMTP with an app password (Secret Manager "smtp-app-password"). Sent from
+# MAIL_USERNAME (Gmail only sends from the signed-in account or its verified aliases). Leave
+# MAIL_USERNAME empty to keep email off. Demo records' reserved test domains are never sent to.
+MAIL_USERNAME=${MAIL_USERNAME-}
+MAIL_ENV=""
+MAIL_SECRETS=""
+if [ -n "$MAIL_USERNAME" ]; then
+  MAIL_ENV="@SPRING_MAIL_HOST=smtp.gmail.com@SPRING_MAIL_PORT=587@SPRING_MAIL_USERNAME=$MAIL_USERNAME@SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true@SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED=true@MAIL_FROM=ShikshaBlox <$MAIL_USERNAME>@MAIL_SKIP_TEST_ADDRESSES=true"
+  MAIL_SECRETS=",SPRING_MAIL_PASSWORD=smtp-app-password:latest"
+fi
 if want api; then
   echo "== API"
   gcloud run deploy shikshablox-api --project "$P" --region "$R" --image "$IMG/api:$TAG" \
@@ -56,8 +66,8 @@ if want api; then
 @SEED_ENABLED=true@SEED_EXTRA_DOMAINS=moriah=$SITE_HOST,moriah=$MORIAH_DOMAIN,greenfield=$DEMO_HOST@SB_BASE_DOMAIN=shikshablox.app\
 @SITE_PUBLIC_URLS=moriah=$MORIAH_URL,greenfield=$DEMO_URL\
 @SB_UNSIGNED_CLIENT_IP_HOSTS=$UNSIGNED_HOSTS\
-@SB_JOBS_IN_PROCESS=false@SB_JOBS_OIDC_AUDIENCE=$API_URL@SB_JOBS_OIDC_EMAIL=$SCHED_SA" \
-    --set-secrets "DB_APP_PASSWORD=db-app-password:latest,DB_OWNER_PASSWORD=db-owner-password:latest,JWT_SECRET=jwt-secret:latest,SB_DATA_KEY=sb-data-key:latest,SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SEED_PASSWORD=seed-password:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest" \
+@SB_JOBS_IN_PROCESS=false@SB_JOBS_OIDC_AUDIENCE=$API_URL@SB_JOBS_OIDC_EMAIL=$SCHED_SA$MAIL_ENV" \
+    --set-secrets "DB_APP_PASSWORD=db-app-password:latest,DB_OWNER_PASSWORD=db-owner-password:latest,JWT_SECRET=jwt-secret:latest,SB_DATA_KEY=sb-data-key:latest,SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SEED_PASSWORD=seed-password:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest$MAIL_SECRETS" \
     --timeout 300 \
     --quiet
 fi

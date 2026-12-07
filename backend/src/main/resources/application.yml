@@ -31,6 +31,14 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  # Outgoing mail is off unless SPRING_MAIL_HOST is set (see EmailConfig). On Cloud Run: Gmail SMTP
+  # (smtp.gmail.com:587, an app password from Secret Manager), set by infra/gcp/deploy-staging.sh.
+  mail:
+    properties:
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 15000
+      mail.smtp.writetimeout: 15000
   jackson:
     default-property-inclusion: non_null
     serialization:
@@ -114,6 +122,8 @@ shikshablox:
     oidc-email: ${SB_JOBS_OIDC_EMAIL:}
   mail:
     from: ${MAIL_FROM:ShikshaBlox <no-reply@shikshablox.localhost>}
+    # true on Cloud Run: demo records use reserved test domains (greenfield.test etc.); never send to them.
+    skip-test-addresses: ${MAIL_SKIP_TEST_ADDRESSES:false}
   seed:
     # Creates the platform admin and demo schools on startup (idempotent). Never real people.
     enabled: ${SEED_ENABLED:false}

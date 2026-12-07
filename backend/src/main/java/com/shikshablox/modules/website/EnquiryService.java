@@ -2,6 +2,8 @@ package com.shikshablox.modules.website;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.shikshablox.platform.audit.AuditService;
+import com.shikshablox.platform.config.ConfigKey;
+import com.shikshablox.platform.config.ConfigService;
 import com.shikshablox.platform.notification.NotificationService;
 import com.shikshablox.platform.shared.RateLimiter;
 import com.shikshablox.platform.shared.web.ApiException;
@@ -66,6 +68,7 @@ public class EnquiryService {
   private final NotificationService notifications;
   private final SiteService sites;
   private final ApplicationEventPublisher events;
+  private final ConfigService config;
   private final String adminBaseUrl;
 
   EnquiryService(
@@ -77,6 +80,7 @@ public class EnquiryService {
       NotificationService notifications,
       SiteService sites,
       ApplicationEventPublisher events,
+      ConfigService config,
       @Value("${shikshablox.admin-base-url:http://admin.shikshablox.localhost}")
           String adminBaseUrl) {
     this.resolver = resolver;
@@ -87,6 +91,7 @@ public class EnquiryService {
     this.notifications = notifications;
     this.sites = sites;
     this.events = events;
+    this.config = config;
     this.adminBaseUrl = adminBaseUrl;
   }
 
@@ -149,7 +154,7 @@ public class EnquiryService {
         .start(() -> {
           try (var ignored = TenantContext.forTenant(e.organizationId(), null)) {
             Enquiry q = get(e.enquiryId());
-            Set<String> to = new LinkedHashSet<>(adminEmails(e.organizationId()));
+            Set<String> to = new LinkedHashSet<>(recipients(e.organizationId()));
             sites
                 .find(e.organizationId())
                 .map(sv -> sv.profile().path("email").asText(""))
@@ -179,6 +184,26 @@ public class EnquiryService {
             log.warn("Enquiry alert failed: {}", ex.getMessage());
           }
         });
+  }
+
+  /**
+   * The addresses the school chose in "enquiry.notification_emails"; when it chose none, its active
+   * school administrators.
+   */
+  private List<String> recipients(UUID org) {
+    List<String> chosen = new ArrayList<>();
+    config.effectiveFor(org).stream()
+        .filter(c -> c.key() == ConfigKey.ENQUIRY_NOTIFICATION_EMAILS)
+        .findFirst()
+        .ifPresent(c ->
+            c.value()
+                .forEach(n -> {
+                  String a = n.asText("").trim();
+                  if (EMAIL.matcher(a).matches()) {
+                    chosen.add(a);
+                  }
+                }));
+    return chosen.isEmpty() ? adminEmails(org) : chosen;
   }
 
   private List<String> adminEmails(UUID org) {

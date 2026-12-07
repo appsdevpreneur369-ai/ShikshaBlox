@@ -1,0 +1,578 @@
+{
+  "_note": "One-time update of the live Moriah site (MoriahSiteUpdates). Applied once per id; each step is skipped when already done. Content of the policy pages: Moriah Family Handbook 2026-27.",
+  "id": "2026-12-07-handbook-gallery",
+  "removeStaff": [
+    "Adam Kondru",
+    "Seshagiri"
+  ],
+  "images": {
+    "school-premises-1.jpeg": {
+      "alt": "Moriah School building and courtyard, with students studying outdoors",
+      "students": true
+    },
+    "school-premises-2.jpeg": {
+      "alt": "Students and teachers in the Moriah School courtyard",
+      "students": true
+    },
+    "computer-lab-1.jpeg": {
+      "alt": "Moriah School computer lab",
+      "students": false
+    },
+    "computer-lab-2.jpeg": {
+      "alt": "Laptops and seating in the Moriah School computer lab",
+      "students": false
+    },
+    "computer-lab-3.jpeg": {
+      "alt": "Computer lab at Moriah School",
+      "students": false
+    },
+    "study-room.jpeg": {
+      "alt": "Study area at Moriah School",
+      "students": true
+    },
+    "study-room-1.jpeg": {
+      "alt": "Students reading together at a table in the study area",
+      "students": true
+    },
+    "study-room-2.jpeg": {
+      "alt": "Students studying in the Moriah School study area",
+      "students": true
+    },
+    "graduation-day-celebs.jpeg": {
+      "alt": "Kindergarten graduates in caps with their certificates and medals",
+      "students": true
+    },
+    "graduation-day-celebs-1.jpeg": {
+      "alt": "Graduation Day celebration at Moriah School",
+      "students": true
+    },
+    "graduation-day-celebs-2.jpeg": {
+      "alt": "Graduation Day celebration at Moriah School",
+      "students": true
+    },
+    "graduation-day-celebs-3.jpeg": {
+      "alt": "Graduation Day celebration at Moriah School",
+      "students": true
+    },
+    "graduation-day-celebs-4.jpeg": {
+      "alt": "Graduation Day celebration at Moriah School",
+      "students": true
+    },
+    "graduation-day-celebs-5.jpeg": {
+      "alt": "Graduation Day celebration at Moriah School",
+      "students": true
+    },
+    "graduation-day-celebs-6.jpeg": {
+      "alt": "Graduation Day celebration at Moriah School",
+      "students": true
+    },
+    "graduates.jpeg": {
+      "alt": "Moriah School graduates",
+      "students": true
+    },
+    "school-awards-1.jpeg": {
+      "alt": "Certificate of Merit: first prize in the Green Guntur Painting Competition, Guntur Municipal Corporation",
+      "students": false
+    },
+    "school-awards-2.jpeg": {
+      "alt": "First prize trophy, GMC Green Guntur, awarded to Moriah High School",
+      "students": false
+    },
+    "honoring-guests.jpeg": {
+      "alt": "Moriah School staff welcoming guests with flowers",
+      "students": false
+    },
+    "honouring-guests-2.jpeg": {
+      "alt": "Honouring guests at Moriah School",
+      "students": false
+    },
+    "medical-camp.jpeg": {
+      "alt": "Doctors' Day free medical camp at Moriah School",
+      "students": false
+    },
+    "medical-camp-2.jpeg": {
+      "alt": "Doctors' Day free medical camp at Moriah School",
+      "students": false
+    },
+    "medical-camp-3.jpeg": {
+      "alt": "Doctors' Day free medical camp at Moriah School",
+      "students": false
+    },
+    "science-exhibition.jpeg": {
+      "alt": "Moriah students presenting their project to guests at a science exhibition",
+      "students": true
+    },
+    "teachers.jpeg": {
+      "alt": "The teachers of Moriah School, 2026–27",
+      "students": false
+    },
+    "school-staff.jpeg": {
+      "alt": "Moriah School teachers and staff",
+      "students": false
+    }
+  },
+  "albums": [
+    {
+      "title": "Our campus & facilities",
+      "summary": "The school building and courtyard, the computer lab and the study area.",
+      "images": [
+        "school-premises-1.jpeg",
+        "school-premises-2.jpeg",
+        "computer-lab-1.jpeg",
+        "computer-lab-2.jpeg",
+        "computer-lab-3.jpeg",
+        "study-room-1.jpeg",
+        "study-room-2.jpeg",
+        "study-room.jpeg"
+      ]
+    },
+    {
+      "title": "Graduation Day",
+      "summary": "Our kindergarten graduates celebrate with caps, certificates and medals.",
+      "images": [
+        "graduation-day-celebs.jpeg",
+        "graduation-day-celebs-1.jpeg",
+        "graduation-day-celebs-2.jpeg",
+        "graduation-day-celebs-3.jpeg",
+        "graduation-day-celebs-4.jpeg",
+        "graduation-day-celebs-5.jpeg",
+        "graduation-day-celebs-6.jpeg",
+        "graduates.jpeg"
+      ]
+    },
+    {
+      "title": "Awards & achievements",
+      "summary": "First prize in the Green Guntur Painting Competition, Guntur Municipal Corporation.",
+      "date": "2026-07-25",
+      "images": [
+        "school-awards-2.jpeg",
+        "school-awards-1.jpeg"
+      ]
+    },
+    {
+      "title": "Honouring our guests",
+      "summary": "Welcoming guests and friends of the school.",
+      "images": [
+        "honoring-guests.jpeg",
+        "honouring-guests-2.jpeg"
+      ]
+    },
+    {
+      "title": "Doctors' Day medical camp",
+      "summary": "A free medical camp held at the school on Doctors' Day.",
+      "images": [
+        "medical-camp.jpeg",
+        "medical-camp-2.jpeg",
+        "medical-camp-3.jpeg"
+      ]
+    },
+    {
+      "title": "Science exhibition",
+      "summary": "Moriah students present their projects to visiting guests.",
+      "images": [
+        "science-exhibition.jpeg"
+      ]
+    },
+    {
+      "title": "Our teachers & staff",
+      "summary": "The teachers and staff of Moriah School.",
+      "images": [
+        "teachers.jpeg",
+        "school-staff.jpeg"
+      ]
+    }
+  ],
+  "pages": {
+    "faculty": {
+      "replaceText": [
+        [
+          "Moriah School is led by <strong>Head Master Adam Kondru</strong>, supported by around 15 teachers and staff.",
+          "Moriah School is led by <strong>Acting Headmistress Mrs. B. Sundara Devi</strong> and <strong>Chief Administrator Mrs. C. Prasanna</strong>, supported by around 15 teachers and staff."
+        ]
+      ],
+      "setProps": {
+        "intro": {
+          "imageId": "@img:teachers.jpeg"
+        }
+      }
+    },
+    "leadership": {
+      "replaceText": [
+        [
+          "Led in the classroom by Head Master Adam Kondru",
+          "Led by Acting Headmistress Mrs. B. Sundara Devi"
+        ]
+      ]
+    },
+    "facilities": {
+      "insertAfter": {
+        "intro": [
+          {
+            "id": "campus",
+            "type": "cards",
+            "props": {
+              "heading": "Our campus",
+              "columns": 3,
+              "items": [
+                {
+                  "title": "School building & courtyard",
+                  "text": "A two-storey school building around a shaded courtyard, where classes sometimes study outdoors.",
+                  "imageId": "@img:school-premises-1.jpeg"
+                },
+                {
+                  "title": "Computer lab",
+                  "text": "A computer lab with laptops where students learn to use technology at age-appropriate levels.",
+                  "imageId": "@img:computer-lab-2.jpeg"
+                },
+                {
+                  "title": "Study area",
+                  "text": "Quiet tables where students read and work together.",
+                  "imageId": "@img:study-room-1.jpeg"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "gallery": {
+      "insertAfter": {
+        "albums": [
+          {
+            "id": "cat-campus",
+            "type": "galleryStrip",
+            "props": {
+              "heading": "Our campus & facilities",
+              "intro": "The school building and courtyard, the computer lab and the study area.",
+              "layout": "grid",
+              "imageIds": [
+                "@img:school-premises-1.jpeg",
+                "@img:school-premises-2.jpeg",
+                "@img:computer-lab-1.jpeg",
+                "@img:computer-lab-2.jpeg",
+                "@img:computer-lab-3.jpeg",
+                "@img:study-room-1.jpeg",
+                "@img:study-room-2.jpeg",
+                "@img:study-room.jpeg"
+              ]
+            }
+          },
+          {
+            "id": "cat-graduation",
+            "type": "galleryStrip",
+            "props": {
+              "heading": "Graduation Day",
+              "intro": "Our kindergarten graduates celebrate.",
+              "layout": "grid",
+              "imageIds": [
+                "@img:graduation-day-celebs.jpeg",
+                "@img:graduation-day-celebs-1.jpeg",
+                "@img:graduation-day-celebs-2.jpeg",
+                "@img:graduation-day-celebs-3.jpeg",
+                "@img:graduation-day-celebs-4.jpeg",
+                "@img:graduation-day-celebs-5.jpeg",
+                "@img:graduation-day-celebs-6.jpeg",
+                "@img:graduates.jpeg"
+              ]
+            },
+            "settings": {
+              "background": "muted"
+            }
+          },
+          {
+            "id": "cat-events",
+            "type": "galleryStrip",
+            "props": {
+              "heading": "Awards, guests & events",
+              "intro": "Prizes won, guests honoured, the Doctors' Day medical camp and our science exhibition.",
+              "layout": "grid",
+              "imageIds": [
+                "@img:school-awards-2.jpeg",
+                "@img:school-awards-1.jpeg",
+                "@img:honoring-guests.jpeg",
+                "@img:honouring-guests-2.jpeg",
+                "@img:medical-camp.jpeg",
+                "@img:medical-camp-2.jpeg",
+                "@img:medical-camp-3.jpeg",
+                "@img:science-exhibition.jpeg"
+              ]
+            }
+          },
+          {
+            "id": "cat-staff",
+            "type": "galleryStrip",
+            "props": {
+              "heading": "Our teachers & staff",
+              "layout": "grid",
+              "imageIds": [
+                "@img:teachers.jpeg",
+                "@img:school-staff.jpeg"
+              ]
+            },
+            "settings": {
+              "background": "muted"
+            }
+          }
+        ]
+      },
+      "setProps": {
+        "best": {
+          "heading": "More moments at Moriah"
+        }
+      }
+    }
+  },
+  "newPages": {
+    "school-policies": {
+      "title": "School Policies",
+      "seo": {
+        "metaDescription": "Moriah School policies from the Family Handbook 2026–27: attendance, academics, homework, uniform, discipline, communication and health."
+      },
+      "blocks": [
+        {
+          "id": "intro",
+          "type": "hero",
+          "props": {
+            "variant": "centered",
+            "eyebrow": "Moriah Family Handbook · 2026–27",
+            "heading": "School Policies",
+            "subheading": "How Moriah School works day to day: attendance, academics, uniform, discipline, communication and health. Please read these with your child.",
+            "primaryCta": {
+              "label": "Terms & Conditions",
+              "href": "/terms-and-conditions"
+            },
+            "secondaryCta": {
+              "label": "Contact the office",
+              "href": "/contact"
+            }
+          }
+        },
+        {
+          "id": "about",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Our vision</h2><p>Moriah School discovers and nurtures the best in every child in a vibrant, inclusive, Christian culture. In response to God's love for all humanity (shown in the life, death and resurrection of Jesus Christ), Moriah strives to develop students into deep thinkers and effective communicators with a challenging programme that promotes academic excellence in order to serve their neighbours.</p><h2>Our philosophy</h2><p>At Moriah School, we:</p><ul><li>Reflect God's love for all people by teaching students about His Word</li><li>Explore the wonders of God's creation with rigorous academics</li><li>Provide a strong, vibrant and modern curriculum</li><li>Focus on deep understanding of foundational concepts and ideas</li><li>Teach skilful handling and extension of foundational concepts and ideas</li><li>Combine thoughtful innovation with timeless best practices</li><li>Provide a hands-on programme that encourages curiosity, fosters independence and uses embodied learning to engage both mind and body</li><li>Integrate technology for learning at age-appropriate levels</li><li>Foster fruitful partnerships between school and parents for child success</li><li>Understand that every member of our community is made in God's image</li><li>Believe everyone deserves respect, safety and opportunity</li><li>Know that the very best learning is challenging, fun, engaging and joyful</li></ul><h2>Our statement on religious conversion</h2><p>Dr. Martin Luther states that the Third Article of the Apostles' Creed means:</p><blockquote>“I believe that I cannot believe or come to Jesus Christ as my Lord by my own reason or strength; but the Holy Spirit called me by the gospel, enlightened me with his gifts, sanctified and kept me in the true faith; He calls, gathers, enlightens and sanctifies the whole Christian church on earth, and even keeps it in one true faith of Jesus Christ; in the Christian Church, he forgives me and all believers daily and abundantly all sins and will raise me and all the dead at the last day and give eternal life to me and all who believe in Christ. This is most definitely true.”</blockquote><p>With Dr. Luther, Moriah believes people cannot convert themselves into Christians. We also deny any human ability for one human to convert another into a Christian. Moreover, it is neither our responsibility nor duty to convert others. Our faith simply requires us to share and explain God's Word to whoever is willing to listen. God is solely responsible for conversion because only He can create the requisite faith in His Word and promises.</p><p>Together with Indians of all religions, we are thankful that our Constitution protects our rights to share and teach what we believe to be true. We do not believe that it is possible to convert anyone genuinely through force, coercion or bribery. Although it is possible to force or tempt people to say or do certain outward things, true conversion is a matter of the heart. Since only God has the power to change a person's heart, that ability belongs to Him exclusively.</p><p>Next, we rebuke those who wish to violate the freedom of religion and speech rights belonging to fellow Indians with vague, frivolous and formulaic accusations of “forced” conversions. Their verbal games, ritualistic and unprincipled accusations neither diminish the rights of Indian citizens nor obscure the plain language and history of the Indian Constitution.</p><p>Finally, Moriah does not discriminate against anyone because of their religion. Every teacher on our staff is treated with the same respect as any other teacher. Every student is given the same education as every other student. As Christians, we are under a divine command to love <strong>all</strong> our neighbours because “God so loved the world, He gave his only begotten Son, that whoever believes in him should not perish but have eternal life.” (John 3:16)</p>"
+          }
+        },
+        {
+          "id": "administration",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>School administration</h2><ul><li><strong>Mrs. B. Sundara Devi</strong>, Acting Headmistress</li><li><strong>Mrs. C. Prasanna</strong>, Chief Administrator</li></ul><h3>Administration's responsibilities</h3><ul><li>Ensure the operation and safety of the Moriah campus</li><li>Plan, implement and evaluate instruction</li><li>Establish clear lines of communication with parents, students, guardians and the community</li><li>Train, supervise and evaluate school personnel</li></ul><p>The goal of Moriah Administration is to serve students, teachers and parents by listening to their concerns, gathering information, and making decisions consistent with the philosophy and purpose of Moriah School.</p><h3>Lower School and Upper School</h3><p>“Lower School” means pre-kindergarten (“nursery” or “Pre-K”) through Fifth Class. “Upper School” means Sixth through Tenth Classes.</p><h3>School calendar</h3><p>Moriah's academic year is the same as Andhra Pradesh government schools. The academic year is divided into 2 semesters: June to November and December to April.</p><h3>School day</h3><p>The school day is from 8:30 am to 5:00 pm.</p><h3>Adverse weather policy</h3><p>Moriah makes all decisions for closings, late starts and early dismissals.</p><p>In case of severe weather or other calamity, Moriah will be closed. Our parent alert system is used to update parents about school closings or reopenings. The Chief Administrator makes the final decision in consultation with Management.</p><p>If there is no announcement, school will be open and operate on a regular schedule. Even if the school is open, parents should use their best judgment in assessing travel conditions.</p>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "daily-life",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Daily life at school</h2><h3>Student arrival</h3><p>The school day begins promptly at 9:00 am. That means students must be seated and ready to learn without any delay. We ask that students do not arrive at school earlier than 8:30 am.</p><h3>Dismissal of the student</h3><p>If a student must leave school before the end of the school day, parents must submit a written notice stating why the student must leave early and sign it in the school office before leaving campus.</p><h3>Visitor registration</h3><p>Moriah monitors all visitors. All visitors must present themselves at the office with a government-issued photo ID card and register as a visitor. A “visitor” badge shall be worn by all visitors while on campus.</p><h3>Visitor policy</h3><p>Parents are welcome to visit their child's classroom for school parties, eat lunch with their child, or help the teachers with special projects. Parents should not visit the classroom during instruction time to avoid distraction. If parents wish to observe, please set up an appointment with school administration.</p><h3>Messages for students</h3><p>If a parent needs to send a message to their child, call the school office and it will be relayed between classes. Only in case of emergency will we interrupt a class to deliver a message. Students are allowed to use the office phone to call home during lunch and breaks if needed. Do not text or call your child during the school day (including pick-up).</p><h3>Closed campus policy</h3><p>Moriah is a closed campus. Except with parents or guardians, no student is allowed to leave the school grounds after arriving on campus. During the school day, parents must sign students in and out of school at the school office. We appreciate your cooperation and consideration in these matters.</p><h3>Classroom food and drink</h3><ul><li>All students may have water bottles in class during class times.</li><li>The school encourages students to drink plenty of water all day, but there is no chewing gum during school hours.</li></ul><h3>Lunch</h3><p>Students bring their own lunch.</p><h3>Classroom disruptions</h3><p>Any forgotten items such as lunches, books or clothing should be left in the school office. Office staff do their best to deliver items to students; however, collecting personal belongings is the ultimate responsibility of the student. Please do not disrupt the classroom after the school day begins. Appointments with teachers should be scheduled before or after school hours.</p><h3>Lost and found</h3><p>Please label student sweaters, shirts and other belongings with the student's name. Lost items are kept in the office. All unclaimed articles are donated at the end of each semester.</p><h3>Birthdays</h3><p>Classrooms celebrate all the birthdays that fall in a month on one designated day.</p><h3>Field trips</h3><p>At various times throughout the year, classes may take field trips around the Guntur area. Travel is by school bus. A nominal charge may be assessed to cover the cost of the bus and driver.</p><h3>Upper School social functions</h3><p>Moriah organises social activities throughout the school year for Upper School students. These events include sports activities and/or movie nights. These events are for Moriah students only.</p><h3>Parent participation</h3><p>We encourage all parents to be involved in school activities. Please contact the classroom teacher to ask how and when you can best participate.</p>"
+          }
+        },
+        {
+          "id": "attendance",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Attendance</h2><h3>Promotion policy</h3><p>A student will <strong>not</strong> be promoted to the next class the following year if his or her attendance is less than 90% for the current year. All tardies and unexcused absences count against attendance.</p><p>It is very important that the Administration has the cooperation of parents in attendance. The Moriah classroom functions best when students are on time, in class and ready to work each day. It is imperative that Moriah students attend school every day: this is the student's “job” at this point in their life. Academic progress and achievement, as well as work and study habits, depend on prompt, regular attendance. Tardies and absences also disrupt the class. According to Andhra Pradesh state law, school attendance is mandatory. Failure to maintain proper attendance may result in loss of government benefits and any Moriah financial aid to your child.</p><p>If a student is not promoted to the next class due to violation of the attendance policy, that student will be ineligible for financial aid for the following one (1) full academic year.</p><p>All requests for scheduled excused absences must be made in writing and communicated to the teacher <strong>and</strong> to Moriah Administration. Oral requests for scheduled absences are not valid. Appropriate forms are available at the office.</p><h3>Late arrival</h3><p>Students should be in the classroom by 9:00 am and ready to start the day, with all necessary school materials. Students may be dropped off from 8:30 am. Any student who enters the school after 9:00 am (except when the school bus is late) will be considered tardy. Parents must sign in all Pre-Kindergarten to 5th class students arriving at the front office later than 9:00 am. Students will be marked as late.</p><p>Upper School students who arrive after 9:00 am must sign in at the office to receive a tardy slip and then go to class. Parents will be contacted if students are late.</p><p>The following disciplinary action will be taken if the child is persistently late:</p><ul><li>1st time: the student is given a verbal warning</li><li>2nd to 4th unexcused tardy: note to parents</li><li>5th unexcused tardy: meeting with the Headmaster, teacher and parents. After that, unexcused tardies count as days of absence.</li><li>Seven or more tardies in a semester may lead to failure in class and may affect the student's re-enrolment for the following year.</li></ul><p>Students who have a doctor's appointment at any time during school hours must provide a doctor's note so that the appointment does not count against their attendance record. If a doctor's note is presented and the student attends before or after the appointment during the school day, the student will be counted as present for the day.</p><h3>Absence</h3><p>More than five unexcused absent days per semester may result in a reduction of a grade in the class, may result in course failure or may affect the student's re-enrolment the following year.</p><ul><li>Absences should be reported to the school office by 9:00 am. If a student is absent, a written excuse must be submitted by the parent within three days of the student's return to school. A student will be given an unexcused absence if the note is not received within three days of returning. The note should include the dates of absence, the reason for absence, and the parent's signature and date.</li><li>If the office does not receive a call about the student's absence, the office will call you.</li></ul><p>Students who arrive after 9:00 am or leave before 2:00 pm will be considered absent for half a day. Students coming after 11:00 am will count as one full day of absence. When a student arrives or leaves campus outside normal times, parents should come to the school office, sign the student in or out and state the reason. Any student arriving after 9:00 am must have a parent present at the school office. Students who leave before the end of the school day will be assessed a half-day absence. This absence may or may not be excused.</p><h3>Excused absence</h3><ul><li>Illness is an excused absence. However, if a student is absent for four or more consecutive days, a doctor's note must be provided to the school office.</li><li>Examples of non-medical excused absences include weddings, funerals or family functions.</li><li>For a scheduled absence to be approved, the student must be in good academic standing and have a good attendance record.</li><li>Parents of students who are scheduled to be absent should notify Moriah Administration <strong>and</strong> classroom teachers at least one week before the absence.</li></ul><h3>Unexcused absence</h3><ul><li>Unexcused absences commonly include missing school on the two days immediately before or after official holidays, not including Sundays.</li><li>Teachers are not required to provide work in advance to students going on vacation.</li></ul><h3>Early dismissal</h3><p>Parents should notify teachers and the school office of the time and reason for early dismissal. Students who need to leave school early should sign out in the office. All students must wait at the school office for their parents.</p><h3>Lower School (Pre-K to 5th) absent due to illness</h3><ul><li>Teachers should have the missing assignment sheet completed, and the student's books gathered, by 3 pm. Parents may pick up the assignment sheet and any books from the front office.</li><li>Teachers will set aside times during the school day for students to complete missed quizzes and tests.</li></ul><h3>Upper School (6th to 10th) absent due to illness</h3><ul><li>Ultimately, it is the student's responsibility to collect make-up work. Moriah administration does not collect make-up homework for absent Upper School students.</li><li>First-period teachers should ensure that a classmate of the absent student records the day's homework in the Homework Diary.</li><li>Absent students should call classmates or their teacher for assignments.</li><li>After returning from an absence, Upper School students should check with their teachers.</li><li>Students should be prepared to take tests on the day they return after an excused absence, unless other arrangements have been made directly with the teacher.</li><li>It is the prerogative of the teacher to allow or not allow a make-up test or quiz in case of absence.</li><li>Students are responsible for completing tests and quizzes by the date set by their teachers. Students who do not complete make-up work on time, despite reminders, may fail the missed assignments.</li></ul>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "academics",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Academics</h2><h3>Pre-Kindergarten to 5th class</h3><ul><li><strong>English</strong>: phonics, grammar, reading, talking, writing</li><li><strong>Mathematics</strong>: calculation, numbers, arithmetic operations, fractions and decimals, problem solving</li><li><strong>Physical education</strong>: gross and fine motor skills; exercise, dance and sports</li><li><strong>Science (EVS and other)</strong>: observation, wonder, hypothesis, designing and conducting experiments, collecting and recording data, interpreting data, refining hypotheses</li><li><strong>Hindi</strong>: listening and speaking, reading and writing</li><li><strong>Telugu</strong>: speaking standard Telugu, reading and writing</li></ul><h3>6th to 10th classes</h3><ul><li><strong>English</strong>: listening, reading, speaking, writing</li><li><strong>Mathematics</strong>: arithmetic, geometry, algebra</li><li><strong>Social Studies</strong>: geography and history; civics and economics</li><li><strong>Life Science</strong>: biology</li><li><strong>Physical Science</strong>: chemistry, physics</li><li><strong>Hindi</strong>: reading and speaking, writing</li><li><strong>Telugu</strong>: speaking (like an educated person), reading, writing</li></ul><h3>Faith instruction</h3><p>In keeping with the purpose of the School, studying God's Word is an essential part of the entire educational programme. All children enrolled at Moriah are expected to participate in Story, Songs and Catechesis. Throughout India's history, millions of non-Christian students have attended Christian schools while retaining their own faiths. Moreover, an educated person should know about the religious beliefs of others. Just as Christians ought to know what non-Christians believe, non-Christians should also know what Christians believe. That is what makes a person educated in a broad sense. Education that prepares a student only for a job or higher studies is also an education, but only in a narrow sense.</p><p>Parents are encouraged, but not forced, to be active members of the Christian community. If you do not have a church affiliation, you are welcome to join Bible Faith Lutheran Church. Please contact the church office for more details.</p><p>Curriculum and syllabus are more than just the textbooks used or the instruction given in the classroom. They are made up of the entire experience of a student while studying in our school.</p><h3>Recognition</h3><p>Moriah is recognised by the Andhra Pradesh Government through 2025.</p>"
+          }
+        },
+        {
+          "id": "educational",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Educational policies</h2><h3>Educational integrity</h3><p>Moriah expects the highest standards of academic integrity from all students. Students should conduct themselves with a character appropriate to the ideals that define our school. Academic dishonesty includes cheating, lying, plagiarism, or assisting another to engage in such activities. Students who show a lack of academic integrity in any way are subject to disciplinary action or expulsion.</p><p>Moriah expects all its staff, students and parents to be honest and completely truthful in all matters. Telling lies and partial truths is a violation of the school's Code of Conduct and is subject to disciplinary action up to and including dismissal.</p><h3>Academic probation</h3><p>A student whose academic performance falls below acceptable standards, as determined by the classroom teacher and administration, will be placed on academic probation. A student will be placed on academic probation if he or she has a D or lower (or a U mark) in any course. The student's parent(s) will be notified and will be required to meet with the teacher and/or the Headmaster. The following may result:</p><ul><li>Required tutoring, summer studies and assessments as directed by the teacher (additional fees may apply)</li><li>Disqualification from Moriah co-curricular activities and field trips, or loss of other privileges</li><li>Loss of financial aid and other forms of assistance</li></ul><p>Upon satisfactory completion of the required courses, the probationary period ends. Failure to achieve satisfactory remediation may result in not being promoted to the next class.</p><h3>Disciplinary probation</h3><p>A student whose behaviour and conduct fall below acceptable standards will be placed on disciplinary probation, as determined by the classroom teacher and Moriah administration, whenever their behaviour warrants it. The student's parent(s) will be notified and will be required to meet with the teacher and/or the Headmaster. The following may result:</p><ul><li>A list of actions to be performed or avoided, set by the school administration, to correct the behaviour</li><li>Ineligibility to participate in Moriah co-curricular activities and field trips, or loss of other privileges</li><li>Loss of financial aid and other forms of assistance</li></ul><p>Upon satisfactory completion of the required steps, the probationary period ends. Repeated disciplinary action may result in suspension, up to and including expulsion or dismissal from school.</p><h3>Homework policy (Pre-K to 10th)</h3><p>Homework is an integral part of the educational process at Moriah. Assignments are targeted learning of the content taught in class. There is no need to assign lengthy homework in all subjects regularly.</p><p>Moriah students ought to complete as much work as possible in class. Best practice is work completed in class under the supervision and guidance of a teacher. Homework is given to reinforce material taught in class and should be a review.</p><p>Students are responsible for completing homework. A teacher should not give homework if it is going to be only spot-checked.</p><p>Students in 3rd to 5th class must have a homework diary. Assigned work is written and signed by the teacher before dismissal for the next day. The parent should sign the homework diary daily, indicating that they are aware of the assignments. Upper School students also have homework diaries, which they are responsible for maintaining.</p><p>Exam preparation should be timed to train students in good study habits and proper pacing. Teachers give students practical instructions on how to study.</p><p>Teachers will communicate with families and students to gather feedback about the length of homework assignments.</p><h3>Upper School homework</h3><p>Students should work hard in every class period. Teachers should not feel obliged to give homework at night if class time is used productively. Homework should reinforce and practise material already taught in class. Teachers rely on their knowledge and judgment to assign an appropriate amount, not the maximum allowed.</p><p>Homework may be assigned on weeknights with the following time commitments:</p><ul><li>English: each student should <strong>read out loud</strong> (with no mistakes) for at least 20 minutes a day.</li><li>Mathematics: about 40 minutes of homework.</li><li>Science: about a quarter of a class period on assignments (around 20 minutes).</li><li>All other subjects: no specific homework.</li></ul><h3>Other activities</h3><p>While academics will always be at the forefront at Moriah, it is important for students to learn life skills outside the classroom and textbooks. To learn new skills and the ability to work with others and resolve disputes amicably, Moriah offers various extracurricular activities as students show interest, for example clubs for maths, chess, singing and dancing. Any official club at Moriah must have a faculty adviser and student officers, who plan and organise activities appropriate to that club. To take part in extracurricular activities, students must be in good standing (not on academic or disciplinary probation) and must not have outstanding fees.</p><h3>School-sponsored social and co-curricular activities</h3><p>Although the academic requirements of the school always come before co-curricular activities, we recognise the value of well-designed co-curricular programmes. We introduce co-curricular and social opportunities with care and discretion, so as not to disrupt the school's culture or values. We urge parents to support the educational priorities of the school.</p>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "uniform",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Uniform and grooming</h2><h3>Uniform policy</h3><p>Moriah has a unique culture of discipline, tradition and excellence. Our uniform policy and dress code are designed to support and reinforce these values. Ensuring that your child complies with the Uniform Policy helps us in this task.</p><p>Moriah has a uniform policy for students in Pre-Kindergarten to 10th class. Students are required to wear the official uniform every day of the week unless exceptions are communicated.</p><p>If a student does not comply with the Uniform Policy, that student <strong>cannot</strong> ride the school bus or participate in classroom activities. A bus driver does not have the authority to board a child who is not in the school's official uniform.</p><p>For current uniform specifications, please contact the Moriah office.</p><h3>Uniform non-compliance</h3><p>For not wearing the proper uniform, the following actions will be taken:</p><ul><li>Pre-K to 10th classes: non-compliant students who ride the bus will not be allowed to board the bus. No exceptions. Any parental attempt to plead for an exception or stop a bus is a violation of School Policy.</li><li>Pre-K to 10th classes: non-compliant students who do not ride a bus will be separated from their class and will not be allowed to participate in that day's classroom activities.</li></ul><p><strong>No refund</strong> of transportation fees is given for the days a student cannot ride the bus because of a Uniform Policy violation.</p><h3>Grooming standards</h3><ul><li><strong>All students</strong>: students should bathe daily and wear clean uniforms out of self-respect and school policy.</li><li><strong>Boys</strong>: hair should be cut, combed and above the collar. Sideburns cannot be longer than the middle of the ear. Boys may not have earrings, tattoos or facial hair (including moustaches and beards).</li><li><strong>Girls</strong>: display modesty and good taste. Hair should be neat, away from the face and not unnaturally coloured. Hair accessories, jewellery and make-up (Upper School only) should be non-distracting and appropriate for the school setting.</li></ul><p>Teachers and administration reserve the right to ask students to change any aspect of dress that may be inconsistent with school culture.</p>"
+          }
+        },
+        {
+          "id": "discipline",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Discipline and conduct</h2><h3>School discipline policy</h3><p>Teachers and administrators recognise that maintaining a well-disciplined classroom is critical to learning. We believe “Knowledge without virtue is a dangerous thing.” Encouraging virtuous behaviour is therefore as important as encouraging excellence in Mathematics and English. A student's behaviour, attitude and physical disposition should contribute positively to the classroom environment and Moriah's culture of excellence in character. To that end, students are expected to uphold the Student Code of Conduct and the School Expectations below.</p><h3>Student code of conduct</h3><p>Students taking part in the following on or off campus may jeopardise their privilege to attend Moriah:</p><ul><li>Undermining the School's philosophy and goals</li><li>Leaving campus or any school-sponsored activity without proper permission</li><li>Defiance, wilful disrespect or disobedience of any school or classroom policy, or towards any staff, faculty or adult during any school activity or event</li><li>Using obscene or vulgar language; inappropriate behaviour with persons of the same or opposite sex; obscene behaviour or suggestive activities; keeping or displaying obscene literature, images or articles</li><li>Possessing or using weapons of any size, firearms, matches, lighters, explosives of any kind, or any instrument to threaten or injure others while on campus</li><li>Vandalism and/or careless use of school property or that of another student</li><li>Tampering with school equipment, and unauthorised use of keys and facilities</li><li>Gambling and/or betting</li><li>Possessing, using or providing to others, on or off campus, any form of tobacco, alcoholic beverages or other intoxicants, illegal drugs, or drug paraphernalia</li><li>Dishonesty and/or cheating in any form, including lying, stealing, cheating on exams, classwork or any phase of school business</li><li>Conspiracy in, or participation in, abetment, initiation or commission of, any act injurious, degrading or insulting to a fellow student or staff member</li></ul><h3>School expectations</h3><ul><li>We are always in our uniform</li><li>We are always on time</li><li>We respect ourselves, our classmates and our school property</li><li>We treat pastors, teachers, staff and our parents with respect</li><li>We take responsibility for our academic success</li></ul><h3>Parental grievance policy and procedure</h3><p>Parents' complaints should be brought to the school administration first. Any attempt by parents to resolve a grievance through verbal abuse, intimidation or violence without bringing it to the school administration will result in immediate expulsion of the student, regardless of the merits of the grievance.</p><p>Once the complaint is properly brought to the attention of the administration, Moriah will investigate the matter promptly and fairly, and then resolve the complaint in a fair and equitable manner. All parties are expected to cooperate fully with any investigation and to tell the truth, the whole truth and nothing but the truth.</p><h3>School discipline</h3><blockquote>“No discipline seems pleasant at the time, but painful. Later on, however, it produces a harvest of righteousness and peace for those who have been trained by it.” (Hebrews 12:11)<br>“The fear of the Lord is the beginning of wisdom, but fools hate wisdom and discipline.” (Proverbs 1:7)</blockquote><p>Moriah is established by the grace and blessing of God for imparting knowledge about God's Word and God's world to students.</p><p>Moriah upholds the philosophy that all people live by the grace and mercy of our Almighty God and receive love and forgiveness from Him, even if we do not deserve it. This is because of the redemptive work of Jesus Christ. Just as God loves and forgives us, we are to love and forgive one another (Colossians 3:12-13).</p><p>At Moriah, we believe and teach that our responsibility in raising children in the “training and instruction of the Lord” (Ephesians 6:4) is to teach and maintain a standard of behaviour consistent with that biblical training and instruction. All students of Moriah, in accordance with the principles laid down in Romans 12, are expected to conduct themselves at all times in a manner pleasing to God and to be an example of “living sacrifices”.</p><p>The goal of all classroom discipline is to accompany parents' discipline of their children in the training and admonition of the Lord. To this end, teachers strive to train students to develop habits that promote learning and order in the classroom, as well as Christ-likeness in the student. Discipline issues are mostly handled by the teacher at the classroom level. Moriah seeks to teach and train children to show their love for God by showing respect and obedience to their parents, teachers and all other authorities placed in their lives.</p><h3>What we expect of every student</h3><ul><li>Follow written behaviour expectations as distributed and explained by the teacher</li><li>Treat school staff with courtesy and respect</li><li>Address adults by their given names with appropriate titles, for example “Pastor Shalem”, “Mr. Elia”, “Miss Saraswathi” and “Mrs. Prasanna”, and answer questions with “Yes, sir” or “No, ma'am”</li><li>Treat school property and the property of others with respect</li><li>Do not take or use the property of others without explicit prior permission</li><li>Complete their own work and be honest in all situations</li><li>Do not steal</li><li>Avoid interrupting learning</li><li>Be respectful and kind to other students (Ephesians 4:29, 32)</li><li>Follow instructions promptly and cheerfully, even when no one is watching (Hebrews 13:17)</li></ul><h3>Disciplinary procedure and consequences</h3><p>The classroom teacher may use any of the following methods, at their discretion and depending on the situation:</p><ul><li><strong>Verbal discipline</strong>: admonition, correction, warnings and reprimands. In all cases of misbehaviour, students are reprimanded, directed to the Ten Commandments, and required to repent.</li><li><strong>Denial of privileges</strong>: a misbehaving student may be denied various privileges (recess, etc.).</li><li><strong>Withdrawal</strong>: a student may be removed from the classroom, especially students who seek attention through misbehaviour.</li><li><strong>Restoration</strong>: used in cases of theft or destruction of property, after payment of adequate replacement and/or compensation.</li></ul><p>In communicating discipline issues with the student's parent(s), the teacher should try to communicate only with the father or head of the household. Confidentiality of disciplinary matters must be maintained at all times. When children have parents or relatives as guardians, only parents and such guardians should be involved in any communication about disciplinary matters. Non-relative guardians may be involved at the Administration's discretion. Such confidentiality is important because children mature as they grow, and their earlier behaviour due to immaturity should not affect their future reputation or opportunities. In applying any of these methods, the teacher is expected to remind the student that submission to discipline is a manifestation of God's grace towards him or her.</p><p>Because of the changing maturity of students, teachers set appropriate consequences; however, the following school-wide policy applies:</p><ul><li>First time: a warning from the teacher to the student</li><li>Second time: appropriate consequences for the student</li><li>Third time: appropriate consequences for the student, and parents are notified</li><li>Fourth time or severe disruption: the father (head of the household) is called immediately and the child is sent home</li></ul><h3>Headmaster involvement</h3><p>The Headmaster is involved in the classroom discipline process or steps in when teachers need additional support. To address students' offences and behaviour, the Headmaster meets with students and teachers, calls parents (the head of the household) and discusses matters with teachers and parents as necessary.</p><p>In case of repetition, when there are patterns of disobedience or disrespect, or when student behaviour is seriously inconsistent with Scripture, the Headmaster may apply any of the consequences listed above. Discipline is based on the individual student's problem, attitude and other relevant information. All discipline is based on Scripture (confession, repentance and absolution).</p><p><strong>Moriah School does not administer corporal punishment.</strong></p><p>Moriah families are expected to support our faculty and the School's cultural values. Teachers communicate consistently with the office about issues with students, and the Administration works with teachers to determine all consequences for misbehaviour. When family and school behavioural expectations conflict, the administration takes action to protect the integrity of the school culture.</p><p>Teachers solve problems in a formal and professional manner. They document academic and behavioural problems to ensure accurate communication with parents.</p><p>Student behaviour that harms Moriah or Moriah students through spreading gossip, bullying, threatening or other forms of harassment will result in disciplinary action. This includes all forms of electronic communication.</p><p>The following five behaviours always require discipline from the Headmaster, not from the teacher. The Headmaster decides the discipline based on the offence:</p><ul><li>Dishonesty in any situation, including lying, cheating and stealing while at school</li><li>Rebelliousness, i.e. complete disobedience in response to instructions</li><li>Fighting with intent to harm another student, i.e. hitting in anger</li><li>Profane, obscene or vulgar language or content</li><li>Bringing dangerous objects, weapons or illegal substances to school</li></ul><h3>Social media</h3><p>Moriah teachers and students should not interact with each other through social networking sites (Facebook, WhatsApp, TikTok, Instagram and similar).</p><h3>Inclusion and school culture</h3><p>Moriah's environment is one for staff, families and students alike. Protecting Moriah's culture requires the support of parents and students as well as teachers. Exclusive relationships among students involve only a few students and are defined by who they leave out, for example friendships that prevent the inclusion of others. Regardless of society's norms, such exclusive relationships in a small school are harmful to the student and the school culture, because they take too much energy and attention and remove the possibility of friendly unity among many students. Moriah works to build cohesive, healthy relationships among all families and students.</p>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "communication",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Communication and student records</h2><h3>Communication between parents and teachers</h3><p>A student's successful experience at Moriah depends largely on open communication between families and the administration. This requires sustained effort by everyone, combined with mutual trust and respect. To that end, we ask parents to follow these guidelines.</p><p>Teachers communicate with parents through email, phone calls or personal contact. Parents can contact the teacher by email, by phone or by appointment, and should receive a response within 24 hours. Teachers and the administration give all parents respectful and welcoming opportunities to share their children's accomplishments and concerns. Parents should respect the teacher's time, be aware of appropriate times for consultation, and be respectful of the teacher when discussing a situation.</p><p>Parents with a classroom concern or question should speak to the teacher before meeting the Headmaster. If the situation cannot be resolved between the teacher and parent, a meeting will be scheduled with the teacher, parent and Headmaster. If you have concerns about the curriculum, school policy or philosophy, ask to speak to the Headmaster. It is important to read all communications from your child's teacher(s). At no time should an individual student's problem be discussed with uninvolved parties. In most cases, if you work patiently and sincerely with the teacher or the Headmaster, you will find a satisfactory resolution.</p><h3>Communication from the school office</h3><p>Email and WhatsApp are the main forms of communication from the school office, and group emails or WhatsApp messages are sent when necessary. Occasionally, a special parent alert will be sent to your email and phone in emergencies (for example, school closings due to weather). Please read all communications from the school office.</p><h3>Student records</h3><p>Parents or legal guardians have the right to inspect their child's permanent record file, by appointment and in the presence of the Headmaster. Moriah gives parents the right to inspect and correct their child's cumulative file. The files themselves are kept at school and are never handed over to parents or students.</p>"
+          }
+        },
+        {
+          "id": "health",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Health and student welfare</h2><h3>Illness</h3><ul><li>If your child is ill and absent from school, please call the school office by 9:00 am.</li><li>A written excuse must accompany your child when returning to school after any absence.</li><li>A student with a fever above 37 °C or vomiting must be kept at home.</li><li>If your child is sick, including with a cold or flu, please keep him or her at home until fully recovered.</li><li>Your child must be fever-free for 72 hours without medication before returning to school. Colds, flu and other viruses are highly contagious and spread rapidly in the classroom.</li><li>Children who contract highly contagious diseases such as measles, mumps, chicken pox, head lice or conjunctivitis (pink eye) may not return to school until the infectious phase has completely passed, or with written permission from a physician.</li><li>If you take your child to a doctor or dentist during the school day and bring them back to school, you must have a signed doctor's note (please give it to the front office).</li></ul><h3>Illness or injury at school</h3><p>Minor cuts and scrapes are treated by teachers or office staff when they occur. If a child is seriously injured or has a medical emergency, we will arrange emergency medical treatment and transport to the nearest emergency facility while contacting the parent or guardian for instructions.</p><h3>Vision and dental examination</h3><p>Moriah conducts an annual vision and dental check for every student.</p><h3>Infectious diseases and conditions</h3><p>To prevent the spread of disease, students should not attend school with any of the following:</p><ul><li>Vomiting in the previous 24 hours</li><li>Fever in the previous 24 hours</li><li>Severe cold with runny nose</li><li>Irritation</li><li>Diarrhoea</li><li>Hives</li><li>Purulent conjunctivitis (pink eye), until 24 hours after treatment begins</li></ul><h3>Student welfare and child abuse reporting</h3><p>When a student's academic, physical, mental or emotional well-being is at risk, the school communicates its concern to parents. We reserve the right to require appropriate outside professional help as a condition of continuing at Moriah. Known or suspected cases of abuse, neglect or gross neglect of a child's welfare by parents or guardians are reported to the authorities concerned. The school reserves the right to assist teachers, counsellors and administration in working with students.</p>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "more",
+          "type": "cta",
+          "props": {
+            "heading": "Questions about a policy?",
+            "text": "The school office is happy to help. The English version of the Family Handbook is authoritative; a Telugu version is available for parents' convenience.",
+            "primary": {
+              "label": "Contact the school",
+              "href": "/contact"
+            },
+            "secondary": {
+              "label": "Terms & Conditions",
+              "href": "/terms-and-conditions"
+            }
+          }
+        }
+      ]
+    },
+    "terms-and-conditions": {
+      "title": "Terms & Conditions",
+      "seo": {
+        "metaDescription": "Moriah School terms and conditions from the Family Handbook 2026–27: admission, fees, transport, withdrawal and the Parental Agreement."
+      },
+      "blocks": [
+        {
+          "id": "intro",
+          "type": "hero",
+          "props": {
+            "variant": "centered",
+            "eyebrow": "Moriah Family Handbook · 2026–27",
+            "heading": "Terms & Conditions",
+            "subheading": "The terms families agree to when they enrol a child at Moriah School: admission, fees, transport, withdrawal and the Parental Agreement.",
+            "primaryCta": {
+              "label": "School Policies",
+              "href": "/school-policies"
+            },
+            "secondaryCta": {
+              "label": "Admissions",
+              "href": "/admissions"
+            }
+          }
+        },
+        {
+          "id": "purpose",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Statement of purpose, policy and responsibility</h2><p>Moriah School (“Moriah” or “the School”) operates in the interest of its students, their parents, its employees and the community. It is the responsibility of the Administration to balance these interests.</p><p>It is the School's intent, in the administration of these policies, that everyone is treated fairly and that the policies are applied uniformly. Accordingly, Moriah expects you to follow all the policies and procedures. They enable the School to operate effectively and to provide quality education in a nurturing environment for our students.</p><p>While Moriah believes wholeheartedly in the policies and procedures described in the Family Handbook, in light of the rapid pace of changes in the law, our economy and the needs of the students, the School retains the right to modify, revoke, suspend, terminate or change any or all of the plans, policies or procedures in effect at Moriah, including those set out in the Handbook, with or without advance notice. All efforts will be made to give advance notice and discussion of changes when possible. However, it is the obligation of families to comply with the latest copy of the Handbook. All policies are binding on families even if they do not physically possess the latest copy.</p><p>Handbook policies are principles of administration and are stated in definitive language. In some areas, the language is less restrictive and allows latitude after careful consideration of the facts. Despite the diversity of conditions under which Moriah may operate, consistency in applying these policies is a goal. In certain cases, for compelling reasons, it may be necessary to vary from the stated policies. However, any such variance must conform with the policy's overall purpose and must be approved by the Management.</p><p>The principal objective of the Handbook is the smooth functioning of Moriah to achieve its Vision through its Philosophy, while giving clear guidance to all interested parties.</p><h3>Family Handbook and language</h3><p>Moriah has a Family Handbook to inform students, parents, teachers and the general public about Moriah School policies and procedures. The Handbook is issued in both English and Telugu. The English version is authoritative: in cases of ambiguity or contradiction between the Telugu and English versions, the English version governs all matters. The Telugu version is provided solely for parents' convenience.</p><h3>Non-discrimination policy</h3><p>Moriah School admits students of any race, religion, caste or tribe to all the rights, privileges, programmes and activities generally accorded or made available to students at the school. Moriah does not discriminate on the basis of religion or caste in the administration of its educational and admissions policies, financial aid and other school-administered programmes.</p>"
+          }
+        },
+        {
+          "id": "registration",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Admission and registration</h2><p>Parents seeking to enrol children at Moriah shall follow these procedures:</p><ul><li>An enrolment application is made and the family visits the school for a tour</li><li>Parents must submit Aadhaar cards for parents and students and all required paperwork</li><li>Acceptance does not guarantee the student will have a seat</li><li>Families read and understand the most recent Moriah Family Handbook</li><li>Families return a signed Moriah School Parental Agreement</li><li>Registration is incomplete until all documents are received and the non-refundable admission fee and first-semester fees are paid</li></ul><h3>Class placement</h3><p>Moriah reserves the right to place new and returning students in an appropriate class. A student's age is always considered, but final placement is based on promotion criteria, teacher assessment, standardised tests, previous records and curriculum content. This policy is intended to ensure that a student has adequate cognitive and emotional development to keep up with the pace and difficulty of the curriculum, instruction and lessons.</p><h3>Minimum age</h3><p>In accordance with the National Education Policy 2020, children must have completed three (3) years of age before 1 April to enrol in Pre-Kindergarten (“Nursery” or “Pre-K”). Children who have not completed three years of age by 1 April can still enrol at reduced fees; however, they will not be promoted to Lower Kindergarten and will have to repeat Pre-Kindergarten. This policy is strictly enforced with <strong>no exceptions</strong>. Please consult the office for the minimum ages for other classes.</p><h3>Enrolment</h3><p>Enrolment is not limited to Christians, but subjects of faith are taught exclusively according to the Bible and the Book of Concord.</p><p>Members of Bible Faith Lutheran Church and siblings of current students have enrolment priority.</p><p>Parents understand that a positive and constructive working relationship between parents and Moriah is essential, and that Moriah has the right to discontinue enrolment if Moriah concludes, in its sole discretion, that a parent's actions make such a relationship impossible or otherwise seriously interfere with the accomplishment of Moriah's goals.</p>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "fees",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>School fees</h2><h3>Fee agreement</h3><p>All families are required to complete the Enrolment and Fee Agreement upon acceptance. Once a student is enrolled, they are considered enrolled until they withdraw in writing or graduate from Moriah.</p><h3>Full-year liability</h3><p>The Fee Agreement obliges a family to pay all fees for the entire year. The fees may be paid over two semesters. However, the first-semester fees must be paid in full by <strong>30 June</strong>, and the second-semester fees must be paid in full by <strong>1 November</strong>.</p><p>If all fees are not paid in full by the due date, or a written payment plan is not signed and strictly followed, students will be ineligible to ride Moriah school buses and to participate in classroom and school activities until full payment is made. Failure to pay according to a signed written payment plan may result in additional late fees.</p><h3>Administrative hold</h3><p>If a student's fees are overdue, an Administrative Hold will be placed on that student. This Hold prevents the release of the student's records to another school. The Hold is released only when outstanding fees, along with any additional fees, are paid in full.</p><h3>How to pay</h3><p>Only fees paid to the Moriah Business Office and accompanied by an official receipt discharge Fee Agreement obligations. Fees paid to any teacher or other person do <strong>not</strong> discharge Fee Agreement obligations.</p>"
+          }
+        },
+        {
+          "id": "transport",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Transportation</h2><p>The Administration decides school bus routes, designated bus stops and schedules, for optimal safety and to transport your children to and from school efficiently. Bus drivers have no authority to stop their buses at places that are not designated stops, and drivers who do so will lose their jobs. A parent of a student who tries to stop a school bus at an undesignated place will forfeit the privilege of riding the school bus, with no refund of transportation fees.</p><p>It is the parents' responsibility to make sure their children are properly fed, groomed and dressed, and ready at the bus stop to be taken to and from school. Buses will not wait for families who are late. If you are not at the bus stop when the bus arrives, you will have to take your child to school at your own expense. Absence due to missing the school bus will be marked as an unexcused absence. Sometimes, because of traffic or conditions outside the School's control, a bus may be delayed.</p><p>Students who are not in the official school uniform cannot board the school bus, and no refund of transportation fees is given for those days (see the uniform policy).</p>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "withdrawal",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Withdrawal from school</h2><p>If you decide to withdraw from the School, the withdrawal fee varies depending on the time of withdrawal. Withdrawal fees are non-refundable and non-transferable.</p><p>Written notification of withdrawal must be received by the administration. Informing the teacher or any other individual is not adequate notification. A withdrawal form is available at the school office free of charge.</p>"
+          }
+        },
+        {
+          "id": "agreement",
+          "type": "richText",
+          "props": {
+            "width": "narrow",
+            "html": "<h2>Moriah School Parental Agreement</h2><p>Every family signs the Parental Agreement and returns it to the school office (a school copy and a family copy). By signing, the parent agrees to the following:</p><blockquote>I acknowledge the receipt of the Moriah Family Handbook. I pledge to support and follow all policies and procedures of Moriah School for the welfare of my child and the entire Moriah community. I specifically read and understand Our Statement On Conversions. I also specifically understand transportation policies. I enrol my child(ren) in Moriah School willingly and voluntarily with no reservations, mental or otherwise. I understand that any gross misconduct by a parent or student may jeopardise student enrolment in Moriah School. I have discussed the relevant policies and procedures of the handbook with my children and family.</blockquote><p>The agreement is signed by the student and a parent, with their names (and the student's Aadhaar card number on the family copy) and the date.</p>"
+          },
+          "settings": {
+            "background": "muted"
+          }
+        },
+        {
+          "id": "more",
+          "type": "cta",
+          "props": {
+            "heading": "Questions before you enrol?",
+            "text": "Talk to the school office about admissions, fees or transport.",
+            "primary": {
+              "label": "Contact the school",
+              "href": "/contact"
+            },
+            "secondary": {
+              "label": "School Policies",
+              "href": "/school-policies"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "footerAdd": [
+    {
+      "label": "School Policies",
+      "page": "school-policies"
+    },
+    {
+      "label": "Terms & Conditions",
+      "page": "terms-and-conditions"
+    }
+  ],
+  "config": {
+    "enquiry.notification_emails": [
+      "prasanna@moriah.school"
+    ]
+  }
+}
