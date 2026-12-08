@@ -19,6 +19,7 @@ import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -61,7 +62,7 @@ class SchoolSiteUpdates implements ApplicationRunner {
 
   /** Updates per school slug, applied in order. */
   static final Map<String, List<String>> UPDATES =
-      Map.of("moriah", List.of("2026-12-07-handbook-gallery"));
+      Map.of("moriah", List.of("2026-12-07-handbook-gallery", "2026-12-08-teachers"));
 
   static final String DONE_ACTION = "website.content_update";
 
@@ -194,6 +195,45 @@ class SchoolSiteUpdates implements ApplicationRunner {
                 .id();
       }
       images.put(file, existing);
+    }
+
+    // 2b. Staff cards, by name: an existing card gets the new role / photo, a new one is added
+    // (published) after the card named in "after", or at the end.
+    for (JsonNode st : spec.path("staff")) {
+      String title = st.path("title").asText();
+      List<ContentService.Item> staff = content.list("staff");
+      ContentService.Item existing =
+          staff.stream()
+              .filter(i -> title.equals(i.data().path("title").asText()))
+              .findFirst()
+              .orElse(null);
+      ObjectNode data =
+          existing == null ? json.createObjectNode() : (ObjectNode) existing.data().deepCopy();
+      data.put("title", title);
+      if (st.hasNonNull("role")) {
+        data.put("role", st.path("role").asText());
+      }
+      if (st.hasNonNull("image")) {
+        data.put("imageId", image(images, st.path("image").asText()).toString());
+      }
+      if (existing != null) {
+        content.update("staff", existing.id(), data);
+        continue;
+      }
+      UUID created = content.create("staff", data, true).id();
+      String after = st.path("after").asText(null);
+      if (after != null) {
+        List<UUID> order = new ArrayList<>();
+        for (ContentService.Item i : staff) {
+          order.add(i.id());
+          if (after.equals(i.data().path("title").asText())) {
+            order.add(created);
+          }
+        }
+        if (order.contains(created)) {
+          content.reorder("staff", order);
+        }
+      }
     }
 
     // 3. Albums, by title.

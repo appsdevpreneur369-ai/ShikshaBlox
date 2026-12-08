@@ -1,0 +1,14 @@
+{
+  "_note": "One-time update of the live Moriah site (SchoolSiteUpdates): teacher Ramesh added; new photos of Premalatha and Venkatesh. Photos from the school, 2026-12-08.",
+  "id": "2026-12-08-teachers",
+  "images": {
+    "teacher-ramesh.jpeg": { "alt": "Ramesh, teacher at Moriah School", "students": false },
+    "teacher-premalatha.jpeg": { "alt": "Premalatha, teacher at Moriah School", "students": false },
+    "teacher-venkatesh.jpeg": { "alt": "Venkatesh, teacher at Moriah School", "students": false }
+  },
+  "staff": [
+    { "title": "Ramesh", "role": "Teacher", "image": "teacher-ramesh.jpeg", "after": "Rajkumari" },
+    { "title": "Premalatha", "image": "teacher-premalatha.jpeg" },
+    { "title": "Venkatesh", "image": "teacher-venkatesh.jpeg" }
+  ]
+}

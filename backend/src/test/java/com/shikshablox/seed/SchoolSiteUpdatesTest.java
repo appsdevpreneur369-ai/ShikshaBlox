@@ -32,6 +32,10 @@ class SchoolSiteUpdatesTest {
         collect(spec.path("pages"), used);
         collect(spec.path("newPages"), used);
         spec.path("albums").forEach(a -> a.path("images").forEach(n -> used.add(n.asText())));
+        spec.path("staff")
+            .forEach(st -> {
+              if (st.hasNonNull("image")) used.add(st.path("image").asText());
+            });
         assertThat(used).allSatisfy(f -> assertThat(spec.path("images").has(f)).as(f).isTrue());
 
         // Footer links point at pages the update creates or that every site has.
