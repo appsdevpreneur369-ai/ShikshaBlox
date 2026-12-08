@@ -1,0 +1,8 @@
+{
+  "_note": "One-time update of the live Moriah site (SchoolSiteUpdates): Premalatha's card uses a head-and-shoulders crop of the school's photo, like the other teachers.",
+  "id": "2026-12-08-premalatha-closeup",
+  "images": {
+    "teacher-premalatha-closeup.jpeg": { "alt": "Premalatha, teacher at Moriah School", "students": false }
+  },
+  "staff": [{ "title": "Premalatha", "image": "teacher-premalatha-closeup.jpeg" }]
+}

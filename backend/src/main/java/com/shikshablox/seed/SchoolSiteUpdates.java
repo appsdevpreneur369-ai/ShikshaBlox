@@ -62,7 +62,12 @@ class SchoolSiteUpdates implements ApplicationRunner {
 
   /** Updates per school slug, applied in order. */
   static final Map<String, List<String>> UPDATES =
-      Map.of("moriah", List.of("2026-12-07-handbook-gallery", "2026-12-08-teachers"));
+      Map.of(
+          "moriah",
+          List.of(
+              "2026-12-07-handbook-gallery",
+              "2026-12-08-teachers",
+              "2026-12-08-premalatha-closeup"));
 
   static final String DONE_ACTION = "website.content_update";
 
