@@ -45,12 +45,13 @@ UNSIGNED_HOSTS=${UNSIGNED_HOSTS-$SITE_HOST,$MORIAH_DOMAIN,sb-sales.shikshablox.a
 SCHED_SA="sb-scheduler@$P.iam.gserviceaccount.com"
 # Outgoing email: Gmail SMTP with an app password (Secret Manager "smtp-app-password"). Sent from
 # MAIL_USERNAME (Gmail only sends from the signed-in account or its verified aliases). Leave
-# MAIL_USERNAME empty to keep email off. Demo records' reserved test domains are never sent to.
+# MAIL_USERNAME empty to keep email off. The API env list uses "|" as its delimiter (gcloud ^|^
+# syntax) because e-mail addresses contain "@". Demo records' reserved test domains are never sent to.
 MAIL_USERNAME=${MAIL_USERNAME-}
 MAIL_ENV=""
 MAIL_SECRETS=""
 if [ -n "$MAIL_USERNAME" ]; then
-  MAIL_ENV="@SPRING_MAIL_HOST=smtp.gmail.com@SPRING_MAIL_PORT=587@SPRING_MAIL_USERNAME=$MAIL_USERNAME@SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true@SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED=true@MAIL_FROM=ShikshaBlox <$MAIL_USERNAME>@MAIL_SKIP_TEST_ADDRESSES=true"
+  MAIL_ENV="|SPRING_MAIL_HOST=smtp.gmail.com|SPRING_MAIL_PORT=587|SPRING_MAIL_USERNAME=$MAIL_USERNAME|SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true|SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED=true|MAIL_FROM=ShikshaBlox <$MAIL_USERNAME>|MAIL_SKIP_TEST_ADDRESSES=true"
   MAIL_SECRETS=",SPRING_MAIL_PASSWORD=smtp-app-password:latest"
 fi
 if want api; then
@@ -59,14 +60,14 @@ if want api; then
     --service-account "$API_SA" --allow-unauthenticated --port 8080 \
     --cpu 1 --memory 1Gi --min-instances 0 --max-instances 1 --cpu-throttling \
     --add-cloudsql-instances "$SQL" \
-    --set-env-vars "^@^SPRING_PROFILES_ACTIVE=staging,docker@DB_URL=$JDBC@DB_APP_USER=sb_app@DB_OWNER_USER=sb_owner@DB_POOL_SIZE=4\
-@STORAGE_PROVIDER=gcs@S3_PUBLIC_BUCKET=sb-stg-$N-public@S3_PRIVATE_BUCKET=sb-stg-$N-private\
-@MEDIA_PUBLIC_BASE_URL=https://storage.googleapis.com/sb-stg-$N-public\
-@SITE_REVALIDATE_URL=$SITE_URL/api/revalidate@ADMIN_BASE_URL=$ADMIN_URL\
-@SEED_ENABLED=true@SEED_EXTRA_DOMAINS=moriah=$SITE_HOST,moriah=$MORIAH_DOMAIN,greenfield=$DEMO_HOST@SB_BASE_DOMAIN=shikshablox.app\
-@SITE_PUBLIC_URLS=moriah=$MORIAH_URL,greenfield=$DEMO_URL\
-@SB_UNSIGNED_CLIENT_IP_HOSTS=$UNSIGNED_HOSTS\
-@SB_JOBS_IN_PROCESS=false@SB_JOBS_OIDC_AUDIENCE=$API_URL@SB_JOBS_OIDC_EMAIL=$SCHED_SA$MAIL_ENV" \
+    --set-env-vars "^|^SPRING_PROFILES_ACTIVE=staging,docker|DB_URL=$JDBC|DB_APP_USER=sb_app|DB_OWNER_USER=sb_owner|DB_POOL_SIZE=4\
+|STORAGE_PROVIDER=gcs|S3_PUBLIC_BUCKET=sb-stg-$N-public|S3_PRIVATE_BUCKET=sb-stg-$N-private\
+|MEDIA_PUBLIC_BASE_URL=https://storage.googleapis.com/sb-stg-$N-public\
+|SITE_REVALIDATE_URL=$SITE_URL/api/revalidate|ADMIN_BASE_URL=$ADMIN_URL\
+|SEED_ENABLED=true|SEED_EXTRA_DOMAINS=moriah=$SITE_HOST,moriah=$MORIAH_DOMAIN,greenfield=$DEMO_HOST|SB_BASE_DOMAIN=shikshablox.app\
+|SITE_PUBLIC_URLS=moriah=$MORIAH_URL,greenfield=$DEMO_URL\
+|SB_UNSIGNED_CLIENT_IP_HOSTS=$UNSIGNED_HOSTS\
+|SB_JOBS_IN_PROCESS=false|SB_JOBS_OIDC_AUDIENCE=$API_URL|SB_JOBS_OIDC_EMAIL=$SCHED_SA$MAIL_ENV" \
     --set-secrets "DB_APP_PASSWORD=db-app-password:latest,DB_OWNER_PASSWORD=db-owner-password:latest,JWT_SECRET=jwt-secret:latest,SB_DATA_KEY=sb-data-key:latest,SITE_REVALIDATE_SECRET=site-revalidate-secret:latest,SEED_PASSWORD=seed-password:latest,SB_PROXY_SECRET=$PROXY_SECRET:latest$MAIL_SECRETS" \
     --timeout 300 \
     --quiet
