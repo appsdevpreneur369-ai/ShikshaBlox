@@ -8,6 +8,7 @@ import { t } from "@/lib/types";
 import { Img } from "@/components/Img";
 import { SiteHeader, type NavItem } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { NavProgress } from "@/components/NavProgress";
 
 export default async function SiteLayout({
   children,
@@ -40,6 +41,7 @@ export default async function SiteLayout({
         id={site.logoId}
         media={site.media}
         priority
+        placeholder={false}
         sizes="240px"
         alt={site.name}
         className="h-11 w-auto max-w-[220px] object-contain"
@@ -65,6 +67,7 @@ export default async function SiteLayout({
       >
         Skip to content
       </a>
+      <NavProgress />
       <SiteHeader
         name={site.name}
         logo={logo}

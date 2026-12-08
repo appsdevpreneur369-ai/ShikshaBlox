@@ -97,7 +97,14 @@ function Hero({ b, ctx }: { b: BlockOf<"hero">; ctx: Ctx }) {
   if (p.variant === "fullBleed" && hasImage) {
     return (
       <section id={b.settings?.anchor} className="sb-hero-full">
-        <Img id={p.imageId} media={ctx.media} priority={ctx.first} sizes="100vw" />
+        <Img
+          id={p.imageId}
+          media={ctx.media}
+          priority={ctx.first}
+          // Phones show the whole photo at screen width; 75vw lets a 3x phone take the 960px copy
+          // (about half the bytes of the 1600px one) without visible softness.
+          sizes="(max-width: 1023px) 75vw, 100vw"
+        />
         <div className="sb-container pt-8 pb-12 lg:pt-40 lg:pb-24">
           <div className="max-w-3xl">
             {p.eyebrow && (

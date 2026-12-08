@@ -5,7 +5,7 @@
 # - service account sb-scheduler: Cloud Scheduler signs a Google ID token as it; the API accepts
 #   POST /internal/jobs/tick only with that token (SB_JOBS_OIDC_AUDIENCE / SB_JOBS_OIDC_EMAIL).
 # - job sb-jobs-tick: every minute -> API runs the due jobs (and stays warm).
-# - job sb-moriah-warm: every 10 minutes -> Moriah's home page, so the site rarely starts cold.
+# - job sb-moriah-warm: every 5 minutes -> Moriah's home page, so the site rarely starts cold.
 # Each job beyond the billing account's 3 free ones costs about Rs 9 / month.
 set -euo pipefail
 
@@ -37,6 +37,6 @@ upsert() { # name schedule uri [extra args...]
 
 upsert sb-jobs-tick "* * * * *" "$API_URL/internal/jobs/tick" \
   --http-method POST --oidc-service-account-email "$SA" --oidc-token-audience "$API_URL"
-upsert sb-moriah-warm "*/10 * * * *" "$MORIAH_URL" --http-method GET
+upsert sb-moriah-warm "*/5 * * * *" "$MORIAH_URL" --http-method GET
 
 gcloud scheduler jobs list --location "$R" --project "$P"

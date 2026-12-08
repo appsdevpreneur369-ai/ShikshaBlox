@@ -12,6 +12,11 @@ export const revalidate = 60;
 
 type Params = { host: string };
 
+// Built on first visit, then cached like the content pages (see [[...path]]/page.tsx).
+export async function generateStaticParams(): Promise<Params[]> {
+  return [];
+}
+
 /**
  * A school's own website page called "alumni" is kept: it introduces the forms where the school has
  * the alumni module, and stands alone where it does not.

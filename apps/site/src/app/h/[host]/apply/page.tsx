@@ -7,6 +7,11 @@ import { ApplicationForm } from "@/components/ApplicationForm";
 
 type Params = { host: string };
 
+// Built on first visit, then cached like the content pages (see [[...path]]/page.tsx).
+export async function generateStaticParams(): Promise<Params[]> {
+  return [];
+}
+
 export const revalidate = 300;
 
 async function load(params: Promise<Params>) {

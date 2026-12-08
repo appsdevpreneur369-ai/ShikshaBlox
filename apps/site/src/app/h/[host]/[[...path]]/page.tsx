@@ -10,6 +10,17 @@ type Params = { host: string; path?: string[] };
 
 export const revalidate = 300;
 
+/**
+ * No pages are built ahead of time, but returning a list (even an empty one) lets each page be
+ * built on its first visit and then served from cache (ISR) for `revalidate` seconds, with a
+ * `s-maxage` header so Firebase Hosting's CDN keeps it too. Without this every request was
+ * rendered afresh and sent `Cache-Control: no-store`. Publishing still refreshes the pages at once
+ * through the `host:<host>` tag (the CDN copy within `revalidate` seconds).
+ */
+export async function generateStaticParams(): Promise<Params[]> {
+  return [];
+}
+
 async function load(params: Promise<Params>) {
   const { host: rawHost, path = [] } = await params;
   const host = normaliseHost(decodeURIComponent(rawHost));

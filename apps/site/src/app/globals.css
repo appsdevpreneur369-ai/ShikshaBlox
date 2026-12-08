@@ -49,6 +49,52 @@ h4 {
 }
 
 @layer components {
+  /* ------------------------------------------------- page-change progress bar */
+  .sb-nav-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: 3px;
+    pointer-events: none;
+  }
+  .sb-nav-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--sb-color-accent);
+    box-shadow: 0 0 8px var(--sb-color-accent);
+    transform-origin: left;
+  }
+  .sb-nav-progress[data-state="loading"] > span {
+    animation: sb-nav-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+  }
+  .sb-nav-progress[data-state="done"] > span {
+    transform: scaleX(1);
+    opacity: 0;
+    transition:
+      transform 0.15s ease-out,
+      opacity 0.3s ease 0.1s;
+  }
+  @keyframes sb-nav-progress {
+    0% {
+      transform: scaleX(0.05);
+    }
+    100% {
+      transform: scaleX(0.9);
+    }
+  }
+
+  /* Page placeholder shown while the next page loads (app/h/[host]/[[...path]]/loading.tsx). */
+  .sb-skeleton {
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--sb-color-primary-soft) 70%, #e2e8f0);
+    animation: sb-skeleton 1.4s ease-in-out infinite;
+  }
+  @keyframes sb-skeleton {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
   /* ------------------------------------------------------------------ layout */
   .sb-container {
     width: 100%;

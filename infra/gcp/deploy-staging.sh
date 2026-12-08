@@ -73,7 +73,7 @@ if want api; then
 fi
 
 # Moriah and Studio scale to zero when idle (min 1 cost ~Rs 1,150/month each, 2026-12-06).
-# Cloud Scheduler job "sb-moriah-warm" opens Moriah's home page every 10 minutes so visitors rarely
+# Cloud Scheduler job "sb-moriah-warm" opens Moriah's home page every 5 minutes so visitors rarely
 # meet a cold start; idle time between requests is not billed.
 if want site; then
   echo "== Site (Moriah)"
