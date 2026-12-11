@@ -1,0 +1,67 @@
+{
+  "_note": "One-time update of the live Moriah site (SchoolSiteUpdates): Hindi and Science teachers added; Ramesh's card renamed to Swamy; Premalatha's new photo; morning prayer photos on the home page and as a gallery album. Photos from the school, 2026-12-11.",
+  "id": "2026-12-11-teachers-prayer",
+  "images": {
+    "teacher-hindi.jpeg": { "alt": "Hindi teacher at Moriah School", "students": false },
+    "teacher-science.jpeg": { "alt": "Science teacher at Moriah School", "students": false },
+    "teacher-swamy.jpeg": { "alt": "Swamy, teacher at Moriah School", "students": false },
+    "teacher-premalatha-2026-12.jpeg": { "alt": "Premalatha, teacher at Moriah School", "students": false },
+    "prayer-assembly.jpeg": {
+      "alt": "Students of all ages standing in rows at the morning prayer assembly in the Moriah School courtyard",
+      "students": true
+    },
+    "prayer-young-children.jpeg": {
+      "alt": "Young Moriah students saying the morning prayer",
+      "students": true
+    },
+    "prayer-girls.jpeg": {
+      "alt": "Girls from the junior and senior classes lined up at the morning assembly",
+      "students": true
+    },
+    "prayer-pledge.jpeg": {
+      "alt": "Senior and junior boys taking the pledge at the morning assembly",
+      "students": true
+    }
+  },
+  "staff": [
+    { "title": "Swamy", "renameFrom": "Ramesh", "image": "teacher-swamy.jpeg" },
+    { "title": "Premalatha", "image": "teacher-premalatha-2026-12.jpeg" },
+    { "title": "Hindi Teacher", "role": "Teacher", "image": "teacher-hindi.jpeg" },
+    { "title": "Science Teacher", "role": "Teacher", "image": "teacher-science.jpeg" }
+  ],
+  "albums": [
+    {
+      "title": "Morning prayer assembly",
+      "summary": "Every class, from the youngest to the seniors, begins the day together in prayer.",
+      "images": [
+        "prayer-assembly.jpeg",
+        "prayer-young-children.jpeg",
+        "prayer-girls.jpeg",
+        "prayer-pledge.jpeg"
+      ]
+    }
+  ],
+  "pages": {
+    "home": {
+      "insertAfter": {
+        "stats": [
+          {
+            "id": "prayer",
+            "type": "galleryStrip",
+            "props": {
+              "heading": "One school, together every morning",
+              "intro": "From our youngest children to our senior classes, Moriah begins each day together in prayer.",
+              "layout": "grid",
+              "imageIds": [
+                "@img:prayer-assembly.jpeg",
+                "@img:prayer-young-children.jpeg",
+                "@img:prayer-girls.jpeg",
+                "@img:prayer-pledge.jpeg"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -4,10 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.shikshablox.modules.website.ContentService;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
 
@@ -43,6 +45,43 @@ class SchoolSiteUpdatesTest {
             .forEach(l -> assertThat(spec.path("newPages").has(l.path("page").asText())).isTrue());
       }
     }
+  }
+
+  @Test
+  void aRenamedStaffCardIsFoundBeforeAndAfterTheRename() throws Exception {
+    JsonNode entry = json.readTree("{\"title\":\"Swamy\",\"renameFrom\":\"Ramesh\"}");
+    ContentService.Item ramesh = card("Ramesh");
+    ContentService.Item swamy = card("Swamy");
+
+    assertThat(SchoolSiteUpdates.staffCard(List.of(card("Devi"), ramesh), entry)).isSameAs(ramesh);
+    // A run that stopped half way must find the renamed card, not add a second one.
+    assertThat(SchoolSiteUpdates.staffCard(List.of(ramesh, swamy), entry)).isSameAs(swamy);
+    assertThat(SchoolSiteUpdates.staffCard(List.of(card("Devi")), entry)).isNull();
+  }
+
+  @Test
+  void theDecemberUpdateAddsTheTeachersAndShowsFourPrayerPhotos() throws Exception {
+    JsonNode spec = read("seed/moriah/updates/2026-12-11-teachers-prayer.json");
+
+    assertThat(spec.path("staff"))
+        .extracting(s -> s.path("title").asText())
+        .containsExactly("Swamy", "Premalatha", "Hindi Teacher", "Science Teacher");
+    JsonNode strip = spec.path("pages").path("home").path("insertAfter").path("stats").get(0);
+    assertThat(strip.path("props").path("imageIds")).hasSize(4);
+    assertThat(spec.path("albums").get(0).path("images")).hasSize(4);
+  }
+
+  private ContentService.Item card(String title) {
+    return new ContentService.Item(
+        UUID.randomUUID(),
+        "staff",
+        null,
+        "PUBLISHED",
+        json.createObjectNode().put("title", title),
+        0,
+        null,
+        null,
+        null);
   }
 
   private static void collect(JsonNode node, List<String> out) {

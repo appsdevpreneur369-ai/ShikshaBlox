@@ -67,7 +67,8 @@ class SchoolSiteUpdates implements ApplicationRunner {
           List.of(
               "2026-12-07-handbook-gallery",
               "2026-12-08-teachers",
-              "2026-12-08-premalatha-closeup"));
+              "2026-12-08-premalatha-closeup",
+              "2026-12-11-teachers-prayer"));
 
   static final String DONE_ACTION = "website.content_update";
 
@@ -203,15 +204,12 @@ class SchoolSiteUpdates implements ApplicationRunner {
     }
 
     // 2b. Staff cards, by name: an existing card gets the new role / photo, a new one is added
-    // (published) after the card named in "after", or at the end.
+    // (published) after the card named in "after", or at the end. "renameFrom" gives the card of
+    // that name the new title.
     for (JsonNode st : spec.path("staff")) {
       String title = st.path("title").asText();
       List<ContentService.Item> staff = content.list("staff");
-      ContentService.Item existing =
-          staff.stream()
-              .filter(i -> title.equals(i.data().path("title").asText()))
-              .findFirst()
-              .orElse(null);
+      ContentService.Item existing = staffCard(staff, st);
       ObjectNode data =
           existing == null ? json.createObjectNode() : (ObjectNode) existing.data().deepCopy();
       data.put("title", title);
@@ -327,6 +325,19 @@ class SchoolSiteUpdates implements ApplicationRunner {
       var e = ci.next();
       config.setForSchool(e.getKey(), e.getValue());
     }
+  }
+
+  /** The card with the entry's title, else the one still under its "renameFrom" name. */
+  static ContentService.Item staffCard(List<ContentService.Item> staff, JsonNode entry) {
+    for (String name :
+        new String[] {entry.path("title").asText(), entry.path("renameFrom").asText(null)}) {
+      for (ContentService.Item i : staff) {
+        if (name != null && name.equals(i.data().path("title").asText())) {
+          return i;
+        }
+      }
+    }
+    return null;
   }
 
   /** Applies replaceText, setProps and insertAfter to the published page, then republishes it. */
