@@ -71,6 +71,33 @@ class SchoolSiteUpdatesTest {
     assertThat(spec.path("albums").get(0).path("images")).hasSize(4);
   }
 
+  @Test
+  void theHomeChildrenUpdateNamesTheTeachersAndShowsThePhotosLarge() throws Exception {
+    JsonNode spec = read("seed/moriah/updates/2026-12-14-home-children.json");
+
+    assertThat(spec.path("staff"))
+        .extracting(s -> s.path("renameFrom").asText() + " > " + s.path("title").asText())
+        .containsExactly(
+            "Swamy > Narasimha Swamy",
+            "Hindi Teacher > Sri Lakshmi",
+            "Science Teacher > Bhagya Lakshmi");
+    assertThat(largePhotos(spec, "moriah-home", "about")).isEqualTo(spec.path("images").size());
+    assertThat(largePhotos(spec, "home", "story")).isEqualTo(3);
+    spec.path("images").forEach(i -> assertThat(i.path("students").asBoolean()).isTrue());
+  }
+
+  /** Counts the wide image blocks an update inserts after a block of a page. */
+  private static long largePhotos(JsonNode spec, String page, String after) {
+    long n = 0;
+    for (JsonNode b : spec.path("pages").path(page).path("insertAfter").path(after)) {
+      if ("image".equals(b.path("type").asText())) {
+        assertThat(b.path("props").path("size").asText()).isEqualTo("wide");
+        n++;
+      }
+    }
+    return n;
+  }
+
   private ContentService.Item card(String title) {
     return new ContentService.Item(
         UUID.randomUUID(),

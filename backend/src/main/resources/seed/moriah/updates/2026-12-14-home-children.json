@@ -1,0 +1,224 @@
+{
+  "_note": "One-time update of the live Moriah site (SchoolSiteUpdates): photos of the Moriah Home children, shown large on the Moriah Home and home pages and as a gallery album; teachers Swamy, Hindi Teacher and Science Teacher given their names. From the school, 2026-12-14. The courtyard photo is cropped to remove a finger over the lens.",
+  "id": "2026-12-14-home-children",
+  "images": {
+    "home-children-youngest.jpeg": {
+      "alt": "Five young girls of Moriah Home raising their hands around a reading table",
+      "students": true
+    },
+    "home-children-girls-reading.jpeg": {
+      "alt": "Girls of Moriah Home sitting together with story books",
+      "students": true
+    },
+    "home-children-senior-boys.jpeg": {
+      "alt": "Older boys of Moriah Home sitting in a circle in the courtyard, smiling with thumbs up",
+      "students": true
+    },
+    "home-children-courtyard.jpeg": {
+      "alt": "Boys of Moriah Home sitting in a large circle in the courtyard",
+      "students": true
+    },
+    "home-children-boys-circle.jpeg": {
+      "alt": "Six boys of Moriah Home sitting in a circle with thumbs up",
+      "students": true
+    },
+    "home-children-boys-books.jpeg": {
+      "alt": "Four boys of Moriah Home standing at a table with books",
+      "students": true
+    },
+    "home-children-senior-girls.jpeg": {
+      "alt": "Three older girls of Moriah Home sitting with books",
+      "students": true
+    }
+  },
+  "staff": [
+    {
+      "title": "Narasimha Swamy",
+      "renameFrom": "Swamy",
+      "imageAlt": "Narasimha Swamy, teacher at Moriah School"
+    },
+    {
+      "title": "Sri Lakshmi",
+      "renameFrom": "Hindi Teacher",
+      "role": "Hindi Teacher",
+      "imageAlt": "Sri Lakshmi, Hindi teacher at Moriah School"
+    },
+    {
+      "title": "Bhagya Lakshmi",
+      "renameFrom": "Science Teacher",
+      "role": "Science Teacher",
+      "imageAlt": "Bhagya Lakshmi, Science teacher at Moriah School"
+    }
+  ],
+  "albums": [
+    {
+      "title": "Children of Moriah Home",
+      "summary": "Reading, learning and time together at Moriah Home.",
+      "images": [
+        "home-children-youngest.jpeg",
+        "home-children-girls-reading.jpeg",
+        "home-children-senior-boys.jpeg",
+        "home-children-courtyard.jpeg",
+        "home-children-boys-circle.jpeg",
+        "home-children-boys-books.jpeg",
+        "home-children-senior-girls.jpeg"
+      ]
+    }
+  ],
+  "pages": {
+    "moriah-home": {
+      "insertAfter": {
+        "about": [
+          {
+            "id": "kids-heading",
+            "type": "richText",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "width": "narrow",
+              "html": "<h2>Our children</h2>"
+            }
+          },
+          {
+            "id": "kid-youngest",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-youngest.jpeg",
+              "caption": "Our youngest, ready with the answer",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "kid-girls-reading",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-girls-reading.jpeg",
+              "caption": "Reading together",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "kid-senior-boys",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-senior-boys.jpeg",
+              "caption": "Our senior boys",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "kid-courtyard",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-courtyard.jpeg",
+              "caption": "Time together in the courtyard",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "kid-boys-circle",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-boys-circle.jpeg",
+              "caption": "Friends in the courtyard",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "kid-boys-books",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-boys-books.jpeg",
+              "caption": "Learning with books",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "kid-senior-girls",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-senior-girls.jpeg",
+              "caption": "Our senior girls",
+              "size": "wide"
+            }
+          }
+        ]
+      }
+    },
+    "home": {
+      "insertAfter": {
+        "story": [
+          {
+            "id": "home-kids-heading",
+            "type": "richText",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "width": "narrow",
+              "html": "<h2>The children of Moriah Home</h2><p>Since 1985, Moriah Home has given children a safe, loving place to grow. <a href=\"/moriah-home\">Meet Moriah Home</a></p>"
+            }
+          },
+          {
+            "id": "home-kid-youngest",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-youngest.jpeg",
+              "caption": "Our youngest, ready with the answer",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "home-kid-girls-reading",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-girls-reading.jpeg",
+              "caption": "Reading together",
+              "size": "wide"
+            }
+          },
+          {
+            "id": "home-kid-senior-boys",
+            "type": "image",
+            "settings": {
+              "spacing": "compact"
+            },
+            "props": {
+              "imageId": "@img:home-children-senior-boys.jpeg",
+              "caption": "Our senior boys",
+              "size": "wide"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

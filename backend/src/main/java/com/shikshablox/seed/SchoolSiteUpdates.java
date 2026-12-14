@@ -68,7 +68,8 @@ class SchoolSiteUpdates implements ApplicationRunner {
               "2026-12-07-handbook-gallery",
               "2026-12-08-teachers",
               "2026-12-08-premalatha-closeup",
-              "2026-12-11-teachers-prayer"));
+              "2026-12-11-teachers-prayer",
+              "2026-12-14-home-children"));
 
   static final String DONE_ACTION = "website.content_update";
 
@@ -205,7 +206,7 @@ class SchoolSiteUpdates implements ApplicationRunner {
 
     // 2b. Staff cards, by name: an existing card gets the new role / photo, a new one is added
     // (published) after the card named in "after", or at the end. "renameFrom" gives the card of
-    // that name the new title.
+    // that name the new title; "imageAlt" rewrites the description of the card's photo.
     for (JsonNode st : spec.path("staff")) {
       String title = st.path("title").asText();
       List<ContentService.Item> staff = content.list("staff");
@@ -218,6 +219,12 @@ class SchoolSiteUpdates implements ApplicationRunner {
       }
       if (st.hasNonNull("image")) {
         data.put("imageId", image(images, st.path("image").asText()).toString());
+      }
+      if (st.hasNonNull("imageAlt") && data.hasNonNull("imageId")) {
+        media.update(
+            UUID.fromString(data.path("imageId").asText()),
+            new MediaService.MetadataUpdate(
+                st.path("imageAlt").asText(), null, null, null, null, false));
       }
       if (existing != null) {
         content.update("staff", existing.id(), data);
