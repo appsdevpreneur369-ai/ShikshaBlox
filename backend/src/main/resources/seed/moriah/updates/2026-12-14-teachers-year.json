@@ -1,0 +1,14 @@
+{
+  "_note": "One-time update of the live Moriah site (SchoolSiteUpdates): the Teachers page names the 2026–27 year. Asked by the owner, 2026-12-14.",
+  "id": "2026-12-14-teachers-year",
+  "pages": {
+    "faculty": {
+      "replaceText": [
+        [
+          "The teachers of Moriah School, 2025–26.",
+          "The teachers of Moriah School, 2026–27."
+        ]
+      ]
+    }
+  }
+}

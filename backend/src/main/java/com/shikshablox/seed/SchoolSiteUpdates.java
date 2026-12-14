@@ -69,7 +69,8 @@ class SchoolSiteUpdates implements ApplicationRunner {
               "2026-12-08-teachers",
               "2026-12-08-premalatha-closeup",
               "2026-12-11-teachers-prayer",
-              "2026-12-14-home-children"));
+              "2026-12-14-home-children",
+              "2026-12-14-teachers-year"));
 
   static final String DONE_ACTION = "website.content_update";
 
