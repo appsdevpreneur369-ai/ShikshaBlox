@@ -48,10 +48,10 @@ import org.springframework.stereotype.Component;
  * later change made in Studio is not undone). Each step also checks whether it is already done, so
  * an update that stopped half way can safely run again.
  *
- * <p>Steps: remove staff entries by name; upload photos; add photo albums; edit pages (replace
- * text, set block properties, insert blocks after a block); create pages; add footer links; set
- * school settings. Photos are named {@code @img:<file>} in blocks and resolved to the uploaded
- * media.
+ * <p>Steps: remove staff entries by name; upload photos; change staff cards and news pictures; add
+ * photo albums; edit pages (replace text, set block properties, insert blocks after a block);
+ * create pages; add footer links; set school settings. Photos are named {@code @img:<file>} in
+ * blocks and resolved to the uploaded media.
  */
 @Component
 @Order(21)
@@ -70,7 +70,8 @@ class SchoolSiteUpdates implements ApplicationRunner {
               "2026-12-08-premalatha-closeup",
               "2026-12-11-teachers-prayer",
               "2026-12-14-home-children",
-              "2026-12-14-teachers-year"));
+              "2026-12-14-teachers-year",
+              "2026-12-14-training-news-photo"));
 
   static final String DONE_ACTION = "website.content_update";
 
@@ -243,6 +244,18 @@ class SchoolSiteUpdates implements ApplicationRunner {
         }
         if (order.contains(created)) {
           content.reorder("staff", order);
+        }
+      }
+    }
+
+    // 2c. News stories, by title: a new picture.
+    for (JsonNode story : spec.path("news")) {
+      String title = story.path("title").asText();
+      for (ContentService.Item i : content.list("news")) {
+        if (title.equals(i.data().path("title").asText())) {
+          ObjectNode data = (ObjectNode) i.data().deepCopy();
+          data.put("imageId", image(images, story.path("image").asText()).toString());
+          content.update("news", i.id(), data);
         }
       }
     }

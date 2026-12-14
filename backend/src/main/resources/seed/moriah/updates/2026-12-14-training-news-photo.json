@@ -1,0 +1,16 @@
+{
+  "_note": "One-time update of the live Moriah site (SchoolSiteUpdates): the teacher training news story gets one picture made of today's teacher photos (from the Teachers page), in place of the old group photo. Asked by the owner, 2026-12-14.",
+  "id": "2026-12-14-training-news-photo",
+  "images": {
+    "teachers-collage.jpeg": {
+      "alt": "The teachers of Moriah School: thirteen portraits arranged in a grid",
+      "students": false
+    }
+  },
+  "news": [
+    {
+      "title": "Teachers complete early childhood training",
+      "image": "teachers-collage.jpeg"
+    }
+  ]
+}

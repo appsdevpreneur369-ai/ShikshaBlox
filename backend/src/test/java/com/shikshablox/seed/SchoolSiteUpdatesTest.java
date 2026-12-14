@@ -38,6 +38,7 @@ class SchoolSiteUpdatesTest {
             .forEach(st -> {
               if (st.hasNonNull("image")) used.add(st.path("image").asText());
             });
+        spec.path("news").forEach(n -> used.add(n.path("image").asText()));
         assertThat(used).allSatisfy(f -> assertThat(spec.path("images").has(f)).as(f).isTrue());
 
         // Footer links point at pages the update creates or that every site has.
